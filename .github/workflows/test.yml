@@ -1,6 +1,16 @@
 name: Test
 
-on: [push, pull_request]
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['v*.*.*']
+  pull_request:
+  workflow_call:
+    inputs:
+      package_artifact:
+        description: Run the consumer tests against this release artifact
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -12,12 +22,19 @@ jobs:
       RAG_TEST_DATABASE_URL: postgres://rag_test:rag_test@127.0.0.1:55432/rag_test
       RAG_TEST_REDIS_URL: redis://127.0.0.1:56379
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - if: inputs.package_artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ inputs.package_artifact }}
+          path: ${{ runner.temp }}/rag-release
       - run: npm run typecheck
       - run: npm run test:services:up
       - run: npm test
+        env:
+          RAG_TEST_PACKAGE_TARBALL: ${{ inputs.package_artifact && format('{0}/rag-release/package.tgz', runner.temp) || '' }}

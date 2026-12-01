@@ -41,7 +41,7 @@ async function consumerDependencies(archive: string): Promise<Record<string, str
 export async function withPackedConsumer<T>(run: (directory: string) => Promise<T>): Promise<T> {
   const directory = await mkdtemp(join(tmpdir(), 'nestarc-rag-consumer-'))
   try {
-    const archive = await packPackage(directory)
+    const archive = process.env.RAG_TEST_PACKAGE_TARBALL || await packPackage(directory)
     const consumer = join(directory, 'consumer')
     await mkdir(consumer)
     const dependencies = await consumerDependencies(archive)
@@ -53,7 +53,7 @@ export async function withPackedConsumer<T>(run: (directory: string) => Promise<
       cwd: consumer,
     })
     await copyFile(join(import.meta.dirname, 'scenario.mjs'), join(consumer, 'scenario.mjs'))
-    await copyFile(join(repository, 'examples', 'answer-question.mjs'), join(consumer, 'answer-question.mjs'))
+    await copyFile(join(consumer, 'node_modules', packageName, 'examples', 'answer-question.mjs'), join(consumer, 'answer-question.mjs'))
     return await run(consumer)
   } finally {
     await rm(directory, { recursive: true, force: true })

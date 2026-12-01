@@ -129,4 +129,4 @@ npm run test:services:down
 
 The integration tests exercise tenant permissions, document revisions, and worker races. The end-to-end tests install the packed tarball in a temporary NestJS application and index documents through BullMQ.
 
-[Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+[Changelog](CHANGELOG.md) · [Release process](https://github.com/nestarc/nestjs-rag/blob/main/RELEASING.md) · [MIT license](LICENSE)
