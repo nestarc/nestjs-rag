@@ -1,7 +1,27 @@
 {
   "name": "@nestarc/rag",
   "version": "0.0.0",
-  "description": "RAG module for NestJS with tenant-scoped retrieval, versioned indexing, and document lifecycle management.",
+  "description": "Multi-tenant RAG for NestJS. Index versioned documents in PostgreSQL with pgvector and retrieve passages with citations from authorized knowledge bases.",
+  "keywords": [
+    "nestjs",
+    "rag",
+    "retrieval-augmented-generation",
+    "multi-tenancy",
+    "knowledge-base",
+    "vector-search",
+    "document-indexing",
+    "postgresql",
+    "pgvector",
+    "bullmq"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nestarc/nestjs-rag.git"
+  },
+  "homepage": "https://github.com/nestarc/nestjs-rag#readme",
+  "bugs": {
+    "url": "https://github.com/nestarc/nestjs-rag/issues"
+  },
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
@@ -9,7 +29,10 @@
   "exports": "./dist/index.js",
   "files": [
     "dist",
-    "examples"
+    "examples",
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "llms.txt"
   ],
   "engines": {
     "node": "^24.22.3 || >=26.13.1"

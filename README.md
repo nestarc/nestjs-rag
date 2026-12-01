@@ -1,67 +1,123 @@
-# nestjs-rag
+# @nestarc/rag — Multi-tenant RAG for NestJS
 
-`@nestarc/rag` adds tenant-scoped document retrieval to an existing NestJS app. It indexes text and Markdown in PostgreSQL with pgvector and returns passages with their source revision and location.
+`@nestarc/rag` handles document indexing and retrieval for retrieval-augmented generation (RAG) in NestJS. It stores text and Markdown in PostgreSQL and uses pgvector to search the knowledge bases the current user can read. Each result includes the source document, revision, and exact passage so your application can cite it in a generated answer.
 
-## Register the module
+[Run your first search](#quickstart-for-tenant-scoped-search) · [Add to a NestJS app](#add-to-an-existing-nestjs-app) · [Troubleshooting](#troubleshooting)
 
-From this checkout, run `nvm install`, `npm ci`, and `npm pack` to build a tarball for installation in a NestJS 11 app. The app supplies a `pg.Pool` and a `RagEmbedder` implementing `embedDocuments(texts, indexing)` and `embedQuery(query, indexing)`. Both methods must use the requested model and return nonzero vectors of the configured dimension.
+**Integrating with a coding agent?** Give it the [agent adoption guide](AGENTS.md) to check your project's dependencies, wire in its authorization policy, and verify tenant isolation. The [agent documentation index](llms.txt) links to the setup and examples shipped with the package.
 
-Install pgvector on the database server. Run `await migrateRag(migrationPool)` from `@nestarc/rag` in your deployment migration step, with privileges to enable the `vector` extension and create tables in the target schema. Set the migration and application pools' search paths to the target schema followed by the extension schema (normally `public`).
+## Quickstart for tenant-scoped search
+
+Acme and Orbit both have a document called `manual/refund`. Acme allows refunds for 14 days and Orbit allows 30. The example asks the same question under each tenant's permissions so you can see exactly what each customer would retrieve.
+
+Start in the root of this checkout. You'll need Docker with Compose and Node.js 24.23.0. If you use nvm, run `nvm install` here to select that version. The example uses a small local keyword embedder and needs no model download or API key.
+
+```sh
+npm ci
+npm run build
+npm run test:services:up
+node examples/quickstart.mjs
+```
+
+The search returns one passage for each tenant.
+
+```text
+Acme | manual/refund | revision 1 | Refunds are available for 14 days.
+Orbit | manual/refund | revision 1 | Refunds are available for 30 days.
+```
+
+The example starts a Nest application, submits both documents, waits for BullMQ to finish indexing, then searches PostgreSQL using each tenant's read scope. You can run it again while the services are up. [Read the runnable example](examples/quickstart.mjs)
+
+When you're done, run `npm run test:services:down` to remove the disposable PostgreSQL and Redis containers and their demo data.
+
+## Add to an existing NestJS app
+
+### Install the package
+
+From this checkout, run `npm ci` and `npm pack`. The second command builds the package and prints the tarball name. In your NestJS 11 application, install that file alongside the PostgreSQL driver and BullMQ. Replace the example path with the one on your machine.
+
+```sh
+npm install /path/to/nestjs-rag/nestarc-rag-0.0.0.tgz pg@8 'bullmq@^5.76.2'
+```
+
+### Configure PostgreSQL, embeddings, and background indexing
+
+1. Install pgvector on your PostgreSQL server. In your deployment migration, import `migrateRag` from `@nestarc/rag` and run `await migrateRag(migrationPool)`. The migration role needs permission to enable the `vector` extension and create tables. If you use a dedicated schema, set both pools' search paths to that schema followed by the extension schema (usually `public`).
+2. Supply a `RagEmbedder` for your embedding model. Its `embedDocuments(texts, indexing)` method returns one vector per input passage, in order. Its `embedQuery(query, indexing)` method returns one vector for the question. Use the same model for both and return finite, nonzero vectors of the configured dimension.
+3. Register the module with your application's `pg.Pool`, embedder, and Redis URL. The function below returns a module you can add to your Nest module's `imports`. Set `model` and `dimensions` to match your embedder.
 
 ```ts
-import { Module } from '@nestjs/common'
-import { RagModule } from '@nestarc/rag'
-import { pool, embedder, redisUrl } from './infrastructure.js'
+import { RagModule, type RagEmbedder } from '@nestarc/rag'
+import type { Pool } from 'pg'
 
-@Module({
-  imports: [RagModule.register({
+export function knowledgeSearch(pool: Pool, embedder: RagEmbedder, redisUrl: string) {
+  return RagModule.register({
     pool,
     embedder,
     indexing: { model: 'manuals-v1', dimensions: 768, chunkSize: 1000 },
-    queue: { type: 'bullmq', url: redisUrl, prefix: 'manuals', name: 'index', attempts: 3 },
-  })],
-})
-export class KnowledgeModule {}
-```
-
-Set the model identifier and dimensions to match your embedder. For this configuration install the BullMQ 5 peer dependency. Nest starts the BullMQ worker at application bootstrap. Processes sharing a Redis queue name and prefix must use the same database, schema, and embedding configuration. The app owns the PostgreSQL pool and closes it on shutdown.
-
-## Index a document and retrieve evidence
-
-Inject `RagService` into a provider. Derive each `RagScope` on the server from the authenticated principal's tenant, allowed knowledge base IDs, and write permission. The module applies that scope to status, search, writes, and deletes. Recalculate the scope when permissions change.
-
-```ts
-// writeScope comes from the host application's authorization check.
-const target = { tenantId: writeScope.tenantId, knowledgeBaseId: 'support', sourceId: 'manual/refund' }
-const submission = await rag.upsertDocument({
-  ...target, scope: writeScope, revision: 1, format: 'markdown',
-  title: 'Refund policy', text: 'Customers can request a refund within 14 days.',
-})
-
-// Poll from the app using the caller's current read scope.
-const status = await rag.getDocumentStatus({ ...target, scope: readScope })
-if (status?.jobId === submission.jobId && status.state === 'ready') {
-  const evidence = await rag.retrieve({ scope: readScope, query: 'When can I request a refund?', topK: 5 })
-  // Each hit includes documentId, sourceId, revision, title, text and location.
-  // Pass the passages to your answer generator and retain their source references.
+    queue: { type: 'bullmq', url: redisUrl, name: 'index', prefix: 'manuals', attempts: 3 },
+  })
 }
 ```
 
-The [answer generation example](examples/answer-question.mjs) passes the retrieved passages to a host-provided generator and returns the evidence references alongside its answer.
+Nest starts the BullMQ worker at application bootstrap. Processes sharing a Redis queue name and prefix must use the same database, schema, and embedding configuration. Your application owns the PostgreSQL pool and closes it on shutdown.
 
-- **Updates.** A document is identified by tenant, knowledge base, and source ID. Increase the source revision when changing its title, format, or body. Submitting the latest revision again with identical content and current settings returns the same job ID. Older revisions and conflicting edits raise `REVISION_CONFLICT`.
-- **Visibility.** Status describes the latest submitted version and can be `pending`, `processing`, `ready`, or `failed`. While a newer version is indexing, search can still return the previous active version. All chunks of the new version become visible in a single transaction.
-- **Reindexing.** Submit the same source revision with new `indexing` settings to create another indexing job. For a given revision, the last settings submitted win, including a switch back to an earlier configuration. Search ranks compatible active chunks by cosine distance within the caller's scope. The model identifier and dimensions must match the query embedder. Each hit's `location.start` and `location.end` are UTF-16 offsets suitable for `originalText.slice(start, end)`.
-- **Deletion.** `await rag.deleteDocument({ ...target, scope: writeScope })` removes the document, its stored revisions, chunks, and vectors. A delayed job for a deleted version cannot republish it. Earlier revisions stay in storage until the document is deleted.
-- **Delivery.** PostgreSQL records the new version before enqueueing. If dispatch fails or a job exhausts its attempts, submit the same input to dispatch that version ID again. A custom `RagQueue` implements `enqueue({ id }, retryFailed?)` and delivers `{ id }` to the Nest-injected `RagWorker` instance's `process` method. When `retryFailed` is true, ensure the retry survives even if the queue is still acknowledging a failed attempt. The host queue controls durable delivery and retries.
+### Index a document and search it
 
-## Running the acceptance tests
+Inject `RagService` into your Nest provider as `rag`. For every call, build a `RagScope` on the server from the authenticated user's tenant, granted knowledge base IDs, and write permission. For example, an Acme reader might receive `{ tenantId: 'acme', knowledgeBaseIds: ['support'], writable: false }`. Only grant `writable: true` after authorizing an edit.
 
-The development runtime is Node.js 24.23.0 LTS. Run `nvm install` in the repository to select the version from `.nvmrc`, then install dependencies with `npm ci`. Run `npm run typecheck` and `npm run test:harness` to check the test code and its queue and embedding controls.
+In a write handler, submit the document using the writer's scope.
 
-The 16 acceptance cases cover permissions (S01–S04), document lifecycle (D01–D05), worker races (R01–R05), and packed-package consumers (E01–E02). Regression tests also exercise queue recovery, Unicode chunk boundaries, and isolation between embedding models.
+```ts
+const target = { tenantId: writeScope.tenantId, knowledgeBaseId: 'support', sourceId: 'manual/refund' }
+const submission = await rag.upsertDocument({
+  ...target,
+  scope: writeScope,
+  revision: 1,
+  title: 'Refund policy',
+  format: 'text',
+  text: 'Refunds are available for 14 days.',
+})
+```
 
-Run the full suite against disposable PostgreSQL/pgvector and Redis services. `npm test` builds the package before running the tests.
+Indexing runs in the background. To show progress, call `rag.getDocumentStatus({ ...target, scope: readScope })`. It reports the **latest submission**. To confirm this particular update is searchable, check that its `jobId` matches `submission.jobId` and its state is `ready`. The [quickstart](examples/quickstart.mjs) shows how to wait with a timeout.
+
+In a search handler, pass the reader's current scope with the question.
+
+```ts
+const hits = await rag.retrieve({
+  scope: readScope,
+  query: 'How long do I have to request a refund?',
+  topK: 5,
+})
+```
+
+Each hit contains `text`, `title`, `tenantId`, `knowledgeBaseId`, `documentId`, `sourceId`, `revision`, and `location`. To highlight a citation, use `originalText.slice(location.start, location.end)` on that source revision. To generate an answer, pass the retrieved passages to your language model and return the source references alongside it. [See the answer generation example](examples/answer-question.mjs)
+
+## Document updates, reindexing, and deletion
+
+| When you need to… | What to do |
+| --- | --- |
+| Edit a document | Keep its tenant, knowledge base, and source ID. Increase `revision` when the title, format, or body changes. The previous active revision stays searchable until the replacement is ready. |
+| Retry a submission | Resubmit the latest revision with identical content and indexing settings. You get the same job ID, including after a queue dispatch error. Older revisions or different content at the same revision raise `REVISION_CONFLICT`. |
+| Change the embedding model or chunk size | Resubmit the same source revision with new `indexing` settings. The last settings submitted for that revision win. Retrieval compares only active chunks matching the query model and dimensions. |
+| Delete a source | Call `await rag.deleteDocument({ ...target, scope: writeScope })`. This removes the document and its stored revisions, chunks, and vectors. A delayed job cannot restore it. |
+
+To use your own queue, pass a `RagQueue` to `RagModule.register`. Implement `enqueue({ id }, retryFailed?)` and deliver each job to the worker with `app.get(RagWorker).process({ id })`. Your adapter owns durable delivery and retries. When `retryFailed` is true, preserve that retry even if the queue is still acknowledging the failed attempt.
+
+## Troubleshooting
+
+| Symptom | What to check |
+| --- | --- |
+| The example cannot import `dist/index.js` | Run `npm run build` from the checkout before starting the example. |
+| PostgreSQL or Redis refuses the connection | Run `npm run test:services:up` with Docker running. The demo uses local ports `55432` for PostgreSQL and `56379` for Redis. |
+| `SCOPE_REQUIRED` or `FORBIDDEN` | Supply a server-derived scope. Check that the target tenant and knowledge base are granted and that writes have `writable: true`. |
+| The first search returns `[]` | Check that the submitted job is `ready`, the reader has access to its knowledge base, and the query model and dimensions match the index. |
+| Indexing reports `failed` | Check the worker error. For `INVALID_EMBEDDING`, verify the vector count, dimensions, and values. After fixing the embedder, resubmit the same document. |
+
+## Run the tests
+
+From this checkout, run `npm run typecheck` and `npm run test:harness` for the TypeScript and test harness checks. For the full suite, use the disposable PostgreSQL/pgvector and Redis services.
 
 ```sh
 npm run test:services:up
@@ -71,4 +127,6 @@ npm test
 npm run test:services:down
 ```
 
-Each database test migrates its own PostgreSQL schema. Integration tests deliver work to the Nest worker through a manual queue. E2E tests install the npm tarball in a temporary app and observe real BullMQ deliveries. Both use deterministic embeddings.
+The integration tests exercise tenant permissions, document revisions, and worker races. The end-to-end tests install the packed tarball in a temporary NestJS application and index documents through BullMQ.
+
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE)

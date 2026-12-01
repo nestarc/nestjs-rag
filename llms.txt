@@ -1,0 +1,17 @@
+# @nestarc/rag
+
+> Multi-tenant retrieval-augmented generation (RAG) for NestJS applications. Search text and Markdown by embedding similarity in PostgreSQL with pgvector, restricted to the caller's tenant and knowledge bases. Each passage carries its source revision and offsets for citations.
+
+## Adopt in an existing project
+
+- [Coding agent guide for host integration and acceptance checks](./AGENTS.md)
+- [Package manifest with supported Node.js versions and NestJS, pg, and BullMQ peer dependencies](./package.json)
+- [Install and register the NestJS RAG module](./README.md#add-to-an-existing-nestjs-app)
+- [Package changelog](./CHANGELOG.md)
+
+## Examples and behavior
+
+- [Run a local two-tenant retrieval example](./README.md#quickstart-for-tenant-scoped-search)
+- [NestJS example with a local embedder and a BullMQ worker](./examples/quickstart.mjs)
+- [Pass retrieved evidence and source references to an answer generator](./examples/answer-question.mjs)
+- [Update, reindex, and delete source documents](./README.md#document-updates-reindexing-and-deletion)
