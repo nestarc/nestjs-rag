@@ -5,32 +5,46 @@
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": "./dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "examples"
   ],
   "engines": {
     "node": "^24.22.3 || >=26.13.1"
   },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
     "test": "node --test --test-concurrency=1 --test-timeout=90000 test/support/*.test.ts test/integration/*.spec.ts test/e2e/*.spec.ts",
     "test:harness": "node --test --test-timeout=15000 test/support/*.test.ts",
+    "pretest:integration": "npm run build",
     "test:integration": "node --test --test-concurrency=1 --test-timeout=90000 test/integration/*.spec.ts",
+    "pretest:e2e": "npm run build",
     "test:e2e": "node --test --test-concurrency=1 --test-timeout=90000 test/e2e/*.spec.ts",
     "typecheck": "tsc --noEmit",
     "test:services:up": "docker compose -f test/compose.yml up -d --wait",
     "test:services:down": "docker compose -f test/compose.yml down"
   },
+  "dependencies": {
+    "@types/pg": "8.23.1"
+  },
   "peerDependencies": {
     "@nestjs/common": "^11.0.0",
-    "@nestjs/core": "^11.0.0"
+    "@nestjs/core": "^11.0.0",
+    "pg": "^8.0.0",
+    "bullmq": "^5.76.2"
+  },
+  "peerDependenciesMeta": {
+    "bullmq": { "optional": true }
   },
   "devDependencies": {
     "@nestjs/common": "11.2.8",
     "@nestjs/core": "11.2.8",
     "@nestjs/testing": "11.2.8",
     "@types/node": "24.19.2",
-    "@types/pg": "8.23.1",
     "bullmq": "5.76.2",
     "pg": "8.23.1",
     "reflect-metadata": "0.2.2",

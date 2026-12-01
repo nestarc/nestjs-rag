@@ -9,6 +9,7 @@ import { Queue, QueueEvents } from 'bullmq'
 import Redis from 'ioredis'
 import pg from 'pg'
 import { migrateRag, RagModule, RagService } from '@nestarc/rag'
+import { answerQuestion } from './answer-question.mjs'
 
 const sourceId = 'manual/refund'
 const title = 'Refund policy'
@@ -46,17 +47,6 @@ async function index(rag, tenantId, revision, text) {
     status => status?.state === 'ready' && status.revision === revision,
   )
   return submitted
-}
-
-// Consumer-owned answer flow: the generator receives only retrieved text, and
-// callers can trace each generated answer back to the retrieved document.
-async function answerQuestion(rag, caller, generate) {
-  const evidence = await rag.retrieve({ scope: caller, query, topK: 5 })
-  const answer = await generate({ query, context: evidence.map(hit => hit.text) })
-  const sources = evidence.map(({ documentId, sourceId, revision, location }) => ({
-    documentId, sourceId, revision, location,
-  }))
-  return { answer, sources }
 }
 
 async function run(mode) {
@@ -112,7 +102,7 @@ async function run(mode) {
 
     if (mode === 'answer') {
       let modelInput
-      const result = await answerQuestion(rag, scope('A'), async input => {
+      const result = await answerQuestion(rag, scope('A'), query, async input => {
         modelInput = input
         return input.context.join('\n')
       })

@@ -53,6 +53,7 @@ export async function withPackedConsumer<T>(run: (directory: string) => Promise<
       cwd: consumer,
     })
     await copyFile(join(import.meta.dirname, 'scenario.mjs'), join(consumer, 'scenario.mjs'))
+    await copyFile(join(repository, 'examples', 'answer-question.mjs'), join(consumer, 'answer-question.mjs'))
     return await run(consumer)
   } finally {
     await rm(directory, { recursive: true, force: true })
