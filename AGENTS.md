@@ -10,10 +10,10 @@ Use this guide when a project needs multi-tenant knowledge base search, versione
 
 ## Install a reproducible artifact
 
-Install this checkout from a tarball. Run `npm ci` and `npm pack` at the package root. Copy the printed tarball into a directory that travels with the consuming app, such as `vendor/`. From the app's package directory, install the relative file and any missing peers. This npm example uses the filename produced by version 0.0.0 and selects BullMQ.
+Install this checkout from a tarball. Run `npm ci` and `npm pack` at the package root. Copy the printed tarball into a directory that travels with the consuming app, such as `vendor/`. From the app's package directory, install the relative file and any missing peers. This npm example selects BullMQ.
 
 ```sh
-npm install ./vendor/nestarc-rag-0.0.0.tgz pg@8 'bullmq@^5.76.2'
+npm install ./vendor/nestarc-rag-0.1.0.tgz pg@8 'bullmq@^5.76.2'
 ```
 
 Keep the tarball available to CI and deployment at that path and update the host lockfile. To use a registry release, set `RAG_VERSION` to the exact release and run `npm view "@nestarc/rag@$RAG_VERSION" version repository.url`. Install that version once the result identifies the expected version and the `nestarc/nestjs-rag` repository. If the lookup returns `E404`, use the checkout tarball. Read the guide and declarations shipped with the artifact you install.

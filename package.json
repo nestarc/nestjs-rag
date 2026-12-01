@@ -1,6 +1,6 @@
 {
   "name": "@nestarc/rag",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Multi-tenant RAG for NestJS. Index versioned documents in PostgreSQL with pgvector and retrieve passages with citations from authorized knowledge bases.",
   "keywords": [
     "nestjs",

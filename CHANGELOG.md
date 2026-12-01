@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.1.0 — 2026-12-01
+
 ### Added
 
 - NestJS applications can index text and Markdown in PostgreSQL with pgvector. Retrieval searches only the caller's tenant and granted knowledge bases. Each matching passage includes the source ID, revision, and offsets in the original text for citations.

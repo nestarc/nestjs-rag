@@ -37,7 +37,7 @@ When you're done, run `npm run test:services:down` to remove the disposable Post
 From this checkout, run `npm ci` and `npm pack`. The second command builds the package and prints the tarball name. In your NestJS 11 application, install that file alongside the PostgreSQL driver and BullMQ. Replace the example path with the one on your machine.
 
 ```sh
-npm install /path/to/nestjs-rag/nestarc-rag-0.0.0.tgz pg@8 'bullmq@^5.76.2'
+npm install /path/to/nestjs-rag/nestarc-rag-0.1.0.tgz pg@8 'bullmq@^5.76.2'
 ```
 
 ### Configure PostgreSQL, embeddings, and background indexing
