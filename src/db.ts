@@ -20,6 +20,35 @@ export async function transaction<T>(pool: Pool, work: (client: PoolClient) => P
   }
 }
 
+async function installRetrievalStatistics(client: PoolClient): Promise<void> {
+  const { rows: [server] } = await client.query<{ server_version_num: string }>('SHOW server_version_num')
+  if (Number(server.server_version_num) < 140000) return // Expression statistics require PostgreSQL 14.
+
+  const { rows } = await client.query<{ stxname: string }>(`
+    SELECT s.stxname FROM pg_statistic_ext s
+    JOIN pg_namespace n ON n.oid = s.stxnamespace
+    WHERE n.nspname = current_schema() AND (s.stxname, s.stxrelid) IN (
+      ('rag_versions_embedding_space_stats', 'rag_document_versions'::regclass),
+      ('rag_chunks_embedding_dims_stats', 'rag_chunks'::regclass)
+    )
+  `)
+  // Match the predicates in retrieve.ts. Collect each new statistic immediately on upgrades.
+  if (!rows.some(row => row.stxname === 'rag_versions_embedding_space_stats')) {
+    await client.query(`
+      CREATE STATISTICS rag_versions_embedding_space_stats (mcv, dependencies)
+        ON (indexing->>'model'), (indexing->'dimensions') FROM rag_document_versions;
+      ANALYZE rag_document_versions (indexing);
+    `)
+  }
+  if (!rows.some(row => row.stxname === 'rag_chunks_embedding_dims_stats')) {
+    await client.query(`
+      CREATE STATISTICS rag_chunks_embedding_dims_stats
+        ON (vector_dims(embedding)) FROM rag_chunks;
+      ANALYZE rag_chunks (embedding);
+    `)
+  }
+}
+
 /** Install pgvector and the RAG tables in the pool's current database and schema. */
 export async function migrateRag(pool: Pool): Promise<void> {
   await transaction(pool, async client => {
@@ -75,5 +104,6 @@ export async function migrateRag(pool: Pool): Promise<void> {
         `)
       }
     }
+    await installRetrievalStatistics(client)
   })
 }

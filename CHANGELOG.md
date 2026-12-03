@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- On PostgreSQL 14 and later, `migrateRag` installs planner statistics for the embedding model, configured dimensions, and stored vector dimensions used in retrieval. Rerun the migration on existing databases to collect them.
+
 ## 0.1.0 — 2026-12-01
 
 ### Added

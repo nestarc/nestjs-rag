@@ -62,6 +62,8 @@ export function knowledgeSearch(pool: Pool, embedder: RagEmbedder, redisUrl: str
 
 Nest starts the BullMQ worker at application bootstrap. Processes sharing a Redis queue name and prefix must use the same database, schema, and embedding configuration. Your application owns the PostgreSQL pool and closes it on shutdown.
 
+On PostgreSQL 14 and later, run `migrateRag` as the RAG table owner when upgrading an existing installation. It creates and collects statistics on embedding model and vector dimensions so PostgreSQL can estimate how many passages match a search. It samples existing data when it creates each statistics object. Subsequent refreshes use PostgreSQL's regular `ANALYZE` or autoanalyze.
+
 ### Index a document and search it
 
 Inject `RagService` into your Nest provider as `rag`. For every call, build a `RagScope` on the server from the authenticated user's tenant, granted knowledge base IDs, and write permission. For example, an Acme reader might receive `{ tenantId: 'acme', knowledgeBaseIds: ['support'], writable: false }`. Only grant `writable: true` after authorizing an edit.
