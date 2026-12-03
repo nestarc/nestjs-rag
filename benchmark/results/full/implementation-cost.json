@@ -1,0 +1,17 @@
+{
+  "A": {
+    "lines": 225,
+    "agentSeconds": 80,
+    "initialImplementationUtc": ["2026-12-02T11:23:51Z", "2026-12-02T11:25:11Z"],
+    "scope": "215 physical lines in direct.mjs, plus the seven-line Nest factory and three exclusive imports in host.mjs. The recorded agent interval covers direct.mjs through its syntax check only."
+  },
+  "B": {
+    "lines": 16,
+    "agentSeconds": 16,
+    "initialImplementationUtc": ["2026-12-02T11:24:43Z", "2026-12-02T11:24:59Z"],
+    "scope": "15 physical lines in package-adapter.mjs and one exclusive import in host.mjs. The recorded agent interval covers package-adapter.mjs through its syntax check only."
+  },
+  "commonHostLines": 171,
+  "humanHours": null,
+  "note": "Parallel AI implementations with access to the repository. The shared queue, test suite, troubleshooting, fixture preparation, integration and review are outside the two initial intervals. This is not a blinded human labor-cost study."
+}

@@ -1,0 +1,6256 @@
+{
+  "metadata": {
+    "profile": {
+      "name": "short",
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3
+    },
+    "modelInfo": {
+      "repository": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+      "dimensions": 384,
+      "pooling": "attention-mask mean, L2 normalized",
+      "runtime": {
+        "provider": "CPUExecutionProvider",
+        "onnxruntime": "1.23.2",
+        "tokenizers": "0.22.1",
+        "numpy": "2.3.5",
+        "python": "3.13.9",
+        "sha256": {
+          "model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+          "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        "intraOpThreads": 2,
+        "interOpThreads": 1
+      }
+    },
+    "indexing": {
+      "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+      "dimensions": 384,
+      "chunkSize": 800
+    },
+    "startedAt": "2026-12-02T11:31:05.673Z",
+    "node": "v24.23.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCpuCount": 10,
+    "totalHostMemory": 17179869184,
+    "db": {
+      "postgres": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "pgvector": "0.8.7"
+    },
+    "hashes": {
+      "../package-lock.json": "e94ac5c24bc52bf1f082103504825057bdc023d4f02d5fddd9a17f3abba52f57",
+      ".runtime/nestarc-rag-0.1.0.tgz": "b8538830314ea5db4012ea24eeed58454ef6046b3d1ea158f005dcf655b7c227",
+      "run.mjs": "e75880d7acf344164bc679a221c31316f049f2f8eaa697637a6dfe1b20a1e9b2",
+      "embedder.mjs": "ff55c6cde2b370b8f8744e49330dfd50451068558ab7e1b343856d85dc9c1d59",
+      "e5_worker.py": "d2189ad6637eae87a2acca6e0ad1ec57e9a0268fa28eb1d0ba3418cff398a064",
+      "host.mjs": "924daba6c66e0918be908f2706156e6595053fe011f5d6d1c7d1c749d57bfbe9",
+      "direct.mjs": "0178b6df841d3a8f359937286e7ec255363caa7914b8a1bbc6a9347e85ae7353",
+      "package-adapter.mjs": "9a6f80ae6e96fce41c355babede4c5750c9de2de2072f47197d2b0d2f33d2b7d",
+      "load.mjs": "436cd4e6aedcdf9903d7c0ac3f0d1babb360acc05a79b83f3d6b4034c426e36f",
+      "load-worker.mjs": "1b973535bc225719846a9add4abfde4e2a17e65e2a0c83b705d331aca7e2d529"
+    },
+    "repositoryHead": "916018af45188e41afc447b2e86655a878b83d8d",
+    "maxPool": 8,
+    "queueConcurrency": 2,
+    "traceRotationPerTrial": 73,
+    "finishedAt": "2026-12-02T11:59:51.655Z",
+    "snapshots": {
+      "a10000": {
+        "snapshotHash": "59a1bb71d9cf89e585a3c88083352a82a64d6f22296a3ed4e30a9a7afac86a20",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 1007
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 3993
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          }
+        ],
+        "prototypes": 128,
+        "count": 10000
+      },
+      "b10000": {
+        "snapshotHash": "59a1bb71d9cf89e585a3c88083352a82a64d6f22296a3ed4e30a9a7afac86a20",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 1007
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 3993
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 211
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 53
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 210
+          }
+        ],
+        "prototypes": 128,
+        "count": 10000
+      },
+      "a100000": {
+        "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 10013
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 39987
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          }
+        ],
+        "prototypes": 128,
+        "count": 100000
+      },
+      "b100000": {
+        "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 10013
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 39987
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          }
+        ],
+        "prototypes": 128,
+        "count": 100000
+      }
+    },
+    "qualityFixtureSha256": "96f21f00b999c586da38bf5051b4ba05c16395dfbc1654ceabcabdb38b7d0676",
+    "qualitySource": "Fictional Korean support policies, authored queries, and contemporaneously assigned answer spans. No real tickets or independent human labels."
+  },
+  "costs": {
+    "A": {
+      "lines": 225,
+      "agentSeconds": 80,
+      "initialImplementationUtc": [
+        "2026-12-02T11:23:51Z",
+        "2026-12-02T11:25:11Z"
+      ],
+      "scope": "215 physical lines in direct.mjs, plus the seven-line Nest factory and three exclusive imports in host.mjs. The recorded agent interval covers direct.mjs through its syntax check only."
+    },
+    "B": {
+      "lines": 16,
+      "agentSeconds": 16,
+      "initialImplementationUtc": [
+        "2026-12-02T11:24:43Z",
+        "2026-12-02T11:24:59Z"
+      ],
+      "scope": "15 physical lines in package-adapter.mjs and one exclusive import in host.mjs. The recorded agent interval covers package-adapter.mjs through its syntax check only."
+    },
+    "commonHostLines": 171,
+    "humanHours": null,
+    "note": "Parallel AI implementations with access to the repository. The shared queue, test suite, troubleshooting, fixture preparation, integration and review are outside the two initial intervals. This is not a blinded human labor-cost study."
+  },
+  "acceptance": {
+    "A": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    },
+    "B": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "quality": {
+    "A": {
+      "answerable": 60,
+      "hits": 53,
+      "hitAt5": 0.8833333333333333,
+      "unanswerable": 16,
+      "unanswerableNonempty": 16,
+      "emptyGrant": 2,
+      "emptyCorrect": 2,
+      "compound": 4,
+      "compoundHits": 3,
+      "violations": 0,
+      "errors": 0,
+      "bySplit": {
+        "development": {
+          "answerable": 20,
+          "hits": 19,
+          "hitAt5": 0.95,
+          "unanswerable": 4,
+          "unanswerableNonempty": 4,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "final": {
+          "answerable": 60,
+          "hits": 53,
+          "hitAt5": 0.8833333333333333,
+          "unanswerable": 16,
+          "unanswerableNonempty": 16,
+          "emptyGrant": 2,
+          "emptyCorrect": 2,
+          "compound": 4,
+          "compoundHits": 3,
+          "violations": 0,
+          "errors": 0
+        }
+      },
+      "byTopic": {
+        "refund": {
+          "answerable": 12,
+          "hits": 9,
+          "hitAt5": 0.75,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "shipping": {
+          "answerable": 12,
+          "hits": 12,
+          "hitAt5": 1,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "plan": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "account": {
+          "answerable": 12,
+          "hits": 10,
+          "hitAt5": 0.8333333333333334,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "billing": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        }
+      }
+    },
+    "B": {
+      "answerable": 60,
+      "hits": 53,
+      "hitAt5": 0.8833333333333333,
+      "unanswerable": 16,
+      "unanswerableNonempty": 16,
+      "emptyGrant": 2,
+      "emptyCorrect": 2,
+      "compound": 4,
+      "compoundHits": 3,
+      "violations": 0,
+      "errors": 0,
+      "bySplit": {
+        "development": {
+          "answerable": 20,
+          "hits": 19,
+          "hitAt5": 0.95,
+          "unanswerable": 4,
+          "unanswerableNonempty": 4,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "final": {
+          "answerable": 60,
+          "hits": 53,
+          "hitAt5": 0.8833333333333333,
+          "unanswerable": 16,
+          "unanswerableNonempty": 16,
+          "emptyGrant": 2,
+          "emptyCorrect": 2,
+          "compound": 4,
+          "compoundHits": 3,
+          "violations": 0,
+          "errors": 0
+        }
+      },
+      "byTopic": {
+        "refund": {
+          "answerable": 12,
+          "hits": 9,
+          "hitAt5": 0.75,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "shipping": {
+          "answerable": 12,
+          "hits": 12,
+          "hitAt5": 1,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "plan": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "account": {
+          "answerable": 12,
+          "hits": 10,
+          "hitAt5": 0.8333333333333334,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "billing": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        }
+      }
+    }
+  },
+  "pairedQuality": {
+    "total": 60,
+    "bothHit": [
+      "refund/gift",
+      "refund/bank",
+      "refund/defect",
+      "refund/digital",
+      "refund/custom",
+      "refund/sale",
+      "refund/points",
+      "refund/pickup",
+      "refund/window",
+      "shipping/address",
+      "shipping/island",
+      "shipping/tracking",
+      "shipping/weekend",
+      "shipping/combine",
+      "shipping/split",
+      "shipping/missing",
+      "shipping/recipient",
+      "shipping/intl",
+      "shipping/change",
+      "shipping/military",
+      "shipping/gate",
+      "plan/upgrade",
+      "plan/downgrade",
+      "plan/seat",
+      "plan/family",
+      "plan/legacy",
+      "plan/appstore",
+      "plan/owner",
+      "plan/carry",
+      "plan/suspend",
+      "plan/student",
+      "plan/cancel",
+      "account/otp",
+      "account/email",
+      "account/lock",
+      "account/session",
+      "account/transfer",
+      "account/merge",
+      "account/nickname",
+      "account/phone",
+      "account/rejoin",
+      "account/mail",
+      "billing/invoice",
+      "billing/cash",
+      "billing/duplicate",
+      "billing/tax",
+      "billing/saved",
+      "billing/giftcard",
+      "billing/vatname",
+      "billing/limit",
+      "billing/proof",
+      "billing/date",
+      "billing/noauth"
+    ],
+    "onlyA": [],
+    "onlyB": [],
+    "neitherHit": [
+      "refund/annual",
+      "refund/opened",
+      "refund/postage",
+      "plan/pause",
+      "account/reset",
+      "account/backup",
+      "billing/instalment"
+    ],
+    "sameFinalRanks": 82,
+    "totalFinalQuestions": 82,
+    "difference": 0,
+    "tangoOneSided95Lower": -0.043146798593270294,
+    "confidenceIntervalScope": "Synthetic final fixture only; generalisation to real support traffic requires independent labelled inquiries."
+  },
+  "performance": [
+    {
+      "count": 10000,
+      "rate": 5,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 180,
+        "sent": 180,
+        "success": 180,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 34.997,
+        "p95": 51.929,
+        "p99": 54.526,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 180,
+        "sent": 180,
+        "success": 180,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 39.363,
+        "p95": 55.95,
+        "p99": 60.048,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.07855421686747,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:34:07.047Z",
+            "elapsedMs": 14853.462,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-5-1-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 36.871,
+            "p95": 51.875,
+            "p99": 53.337,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.011,
+                "p95": 0.029,
+                "p99": 0.067
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.065,
+                "p95": 0.13,
+                "p99": 0.248
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 30.898,
+                "p95": 45.478,
+                "p99": 47.466
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.811,
+              "p95": 2.82,
+              "p99": 4.361
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.491968
+          },
+          "B": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:34:22.174Z",
+            "elapsedMs": 14839.915,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-5-1-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 39.363,
+            "p95": 55.95,
+            "p99": 60.048,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.011,
+                "p95": 0.023,
+                "p99": 0.115
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.063,
+                "p95": 0.166,
+                "p99": 0.241
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 33.978,
+                "p95": 49.544,
+                "p99": 55.996
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.904,
+              "p95": 1.618,
+              "p99": 4.134
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.56248
+          },
+          "p95Ratio": 1.07855421686747
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:34:52.327Z",
+            "elapsedMs": 14833.861,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-5-2-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 34.903,
+            "p95": 51.929,
+            "p99": 63.197,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.013,
+                "p95": 0.042,
+                "p99": 0.102
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.065,
+                "p95": 0.148,
+                "p99": 0.522
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 29.361,
+                "p95": 46.135,
+                "p99": 48.513
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.792,
+              "p95": 2.42,
+              "p99": 3.931
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.490202
+          },
+          "B": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:34:37.251Z",
+            "elapsedMs": 14833.786,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-5-2-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 35.815,
+            "p95": 55.265,
+            "p99": 58.582,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.012,
+                "p95": 0.04,
+                "p99": 0.137
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.056,
+                "p95": 0.14,
+                "p99": 0.698
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 30.988,
+                "p95": 48.037,
+                "p99": 52.622
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.793,
+              "p95": 2.215,
+              "p99": 3.065
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.385877
+          },
+          "p95Ratio": 1.0642415605923472
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:35:07.365Z",
+            "elapsedMs": 14852.242,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-5-3-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 34.997,
+            "p95": 52.432,
+            "p99": 54.526,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.014,
+                "p95": 0.03,
+                "p99": 0.116
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.071,
+                "p95": 0.176,
+                "p99": 0.405
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 30.836,
+                "p95": 47.193,
+                "p99": 50.386
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.624,
+              "p95": 1.984,
+              "p99": 2.078
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.515609
+          },
+          "B": {
+            "count": 10000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:35:22.429Z",
+            "elapsedMs": 14839.773,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-5-3-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 40.129,
+            "p95": 58.224,
+            "p99": 62.115,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.014,
+                "p95": 0.023,
+                "p99": 0.061
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.063,
+                "p95": 0.101,
+                "p99": 0.842
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 34.973,
+                "p95": 52.442,
+                "p99": 58.418
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.505,
+              "p95": 2.524,
+              "p99": 3.32
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 2.793122
+          },
+          "p95Ratio": 1.1104668904485808
+        }
+      ]
+    },
+    {
+      "count": 10000,
+      "rate": 20,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 23.981,
+        "p95": 32.548,
+        "p99": 37.152,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 26.422,
+        "p95": 34.69,
+        "p99": 38.542,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.1021445591739474,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:35:52.645Z",
+            "elapsedMs": 14968.091,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 22.782,
+            "p95": 32.548,
+            "p99": 37.152,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.029,
+                "p99": 0.09
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.038,
+                "p95": 0.161,
+                "p99": 0.301
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 19.179,
+                "p95": 27.008,
+                "p99": 29.609
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.758,
+              "p95": 2.838,
+              "p99": 4.725
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.690524
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:35:37.470Z",
+            "elapsedMs": 14973.976,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 25.361,
+            "p95": 33.815,
+            "p99": 38.542,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.01,
+                "p95": 0.025,
+                "p99": 0.086
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.039,
+                "p95": 0.115,
+                "p99": 0.272
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 22.856,
+                "p95": 29.901,
+                "p99": 35.592
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.71,
+              "p95": 1.334,
+              "p99": 2.856
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.488924
+          },
+          "p95Ratio": 1.0389271230183112
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:36:07.816Z",
+            "elapsedMs": 14975.961,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 23.981,
+            "p95": 31.475,
+            "p99": 37.915,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.01,
+                "p95": 0.036,
+                "p99": 0.172
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.038,
+                "p95": 0.08,
+                "p99": 0.32
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 20.266,
+                "p95": 27.327,
+                "p99": 31.072
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.675,
+              "p95": 1.188,
+              "p99": 2.169
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.696418
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:36:22.980Z",
+            "elapsedMs": 14981.845,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 26.647,
+            "p95": 34.69,
+            "p99": 37.187,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.01,
+                "p95": 0.022,
+                "p99": 0.417
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.038,
+                "p95": 0.135,
+                "p99": 0.805
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 23.011,
+                "p95": 29.812,
+                "p99": 32.944
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.68,
+              "p95": 1.867,
+              "p99": 4.465
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.393825
+          },
+          "p95Ratio": 1.1021445591739474
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:36:53.348Z",
+            "elapsedMs": 14968.762,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 24.409,
+            "p95": 33.203,
+            "p99": 36.719,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.024,
+                "p99": 0.036
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.034,
+                "p95": 0.085,
+                "p99": 0.311
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 20.44,
+                "p95": 27.725,
+                "p99": 31.227
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.723,
+              "p95": 2.974,
+              "p99": 4.808
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.746652
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:36:38.175Z",
+            "elapsedMs": 14971.12,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 26.422,
+            "p95": 36.666,
+            "p99": 47.586,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.01,
+                "p95": 0.039,
+                "p99": 0.149
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.039,
+                "p95": 0.121,
+                "p99": 0.38
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 23.362,
+                "p95": 29.656,
+                "p99": 39.601
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.702,
+              "p95": 2.07,
+              "p99": 3.426
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.431261
+          },
+          "p95Ratio": 1.1042978044152636
+        }
+      ]
+    },
+    {
+      "count": 10000,
+      "rate": 50,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 1800,
+        "sent": 1800,
+        "success": 1800,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 21.89,
+        "p95": 28.637,
+        "p99": 33.473,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 1800,
+        "sent": 1800,
+        "success": 1800,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 24.241,
+        "p95": 31.607,
+        "p99": 36.501,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.1037119810035967,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:37:08.512Z",
+            "elapsedMs": 14999.363,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-50-1-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 21.629,
+            "p95": 28.098,
+            "p99": 30.26,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.008,
+                "p95": 0.014,
+                "p99": 0.073
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.028,
+                "p95": 0.075,
+                "p99": 0.248
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 19.049,
+                "p95": 24.456,
+                "p99": 26.467
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.559,
+              "p95": 2.221,
+              "p99": 4.009
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 12.073607
+          },
+          "B": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:37:23.723Z",
+            "elapsedMs": 15005.311,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-replay-search-50-1-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 23.893,
+            "p95": 30.631,
+            "p99": 34.854,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.008,
+                "p95": 0.022,
+                "p99": 0.098
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.028,
+                "p95": 0.07,
+                "p99": 0.196
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 21.494,
+                "p95": 27.095,
+                "p99": 29.424
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.573,
+              "p95": 1.898,
+              "p99": 4.512
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 14.337609
+          },
+          "p95Ratio": 1.0901487650366575
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:37:54.155Z",
+            "elapsedMs": 15001.943,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-50-2-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 21.89,
+            "p95": 28.637,
+            "p99": 33.473,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.008,
+                "p95": 0.021,
+                "p99": 0.062
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.026,
+                "p95": 0.09,
+                "p99": 0.369
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 18.996,
+                "p95": 24.18,
+                "p99": 26.616
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.759,
+              "p95": 4.565,
+              "p99": 7.883
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 12.207819
+          },
+          "B": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:37:38.930Z",
+            "elapsedMs": 15010.462,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-replay-search-50-2-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 24.241,
+            "p95": 31.607,
+            "p99": 36.501,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.009,
+                "p95": 0.013,
+                "p99": 0.149
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.028,
+                "p95": 0.055,
+                "p99": 0.12
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 21.654,
+                "p95": 26.992,
+                "p99": 31.796
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.643,
+              "p95": 2.723,
+              "p99": 4.594
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 14.344478
+          },
+          "p95Ratio": 1.1037119810035967
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:38:09.365Z",
+            "elapsedMs": 14993.865,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-50-3-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 22.013,
+            "p95": 28.757,
+            "p99": 35.464,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.008,
+                "p95": 0.021,
+                "p99": 0.088
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.026,
+                "p95": 0.081,
+                "p99": 0.388
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 19.135,
+                "p95": 24.124,
+                "p99": 27.762
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.673,
+              "p95": 2.759,
+              "p99": 4.926
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 12.102126
+          },
+          "B": {
+            "count": 10000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:38:24.586Z",
+            "elapsedMs": 15000.542,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-replay-search-50-3-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 600,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 50,
+            "p50": 24.616,
+            "p95": 32.122,
+            "p99": 37.172,
+            "components": {
+              "embedMs": {
+                "n": 600,
+                "p50": 0.009,
+                "p95": 0.02,
+                "p99": 0.117
+              },
+              "poolMs": {
+                "n": 600,
+                "p50": 0.027,
+                "p95": 0.076,
+                "p99": 0.221
+              },
+              "sqlMs": {
+                "n": 600,
+                "p50": 21.906,
+                "p95": 27.567,
+                "p99": 30.653
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.636,
+              "p95": 3.15,
+              "p99": 6.055
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 14.768451
+          },
+          "p95Ratio": 1.1170149876551796
+        }
+      ]
+    },
+    {
+      "count": 10000,
+      "rate": 20,
+      "mode": "live",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 31.131,
+        "p95": 41.564,
+        "p99": 49.79,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 33.738,
+        "p95": 43.573,
+        "p99": 52.27,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.050331445100639,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:38:55.026Z",
+            "elapsedMs": 14977.474,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-live-search-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 31.131,
+            "p95": 41.891,
+            "p99": 53.191,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 7.799,
+                "p95": 11.486,
+                "p99": 13.823
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.022,
+                "p95": 0.032,
+                "p99": 0.062
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 18.23,
+                "p95": 27.544,
+                "p99": 36.207
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.687,
+              "p95": 1.863,
+              "p99": 2.882
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.791283
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:38:39.831Z",
+            "elapsedMs": 14977.882,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/10000-live-search-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 33.334,
+            "p95": 42.536,
+            "p99": 47.19,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 7.899,
+                "p95": 10.674,
+                "p99": 12.953
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.022,
+                "p95": 0.03,
+                "p99": 0.053
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 19.05,
+                "p95": 29.677,
+                "p99": 34.75
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.737,
+              "p95": 2.567,
+              "p99": 5.636
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.403677
+          },
+          "p95Ratio": 1.015397102002817
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:39:10.199Z",
+            "elapsedMs": 14992.743,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-live-search-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 31.43,
+            "p95": 41.485,
+            "p99": 49.79,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 7.669,
+                "p95": 10.287,
+                "p99": 14.035
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.023,
+                "p95": 0.036,
+                "p99": 0.059
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 20.677,
+                "p95": 27.429,
+                "p99": 35.542
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.69,
+              "p95": 4.003,
+              "p99": 8.604
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.710761
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:39:25.390Z",
+            "elapsedMs": 14992.945,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/10000-live-search-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 34.025,
+            "p95": 43.573,
+            "p99": 54.056,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 8.059,
+                "p95": 11.963,
+                "p99": 14.816
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.022,
+                "p95": 0.031,
+                "p99": 0.037
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 22.422,
+                "p95": 29.905,
+                "p99": 36.564
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.573,
+              "p95": 2.199,
+              "p99": 3.741
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.558237
+          },
+          "p95Ratio": 1.050331445100639
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:39:55.750Z",
+            "elapsedMs": 14979.833,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-live-search-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 30.687,
+            "p95": 41.564,
+            "p99": 45.506,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 8.669,
+                "p95": 12.342,
+                "p99": 14.617
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.025,
+                "p95": 0.035,
+                "p99": 0.045
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 18.736,
+                "p95": 26.546,
+                "p99": 27.125
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.726,
+              "p95": 2.523,
+              "p99": 3.813
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 5.707119
+          },
+          "B": {
+            "count": 10000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:39:40.574Z",
+            "elapsedMs": 14980.967,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/10000-live-search-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 33.738,
+            "p95": 45.312,
+            "p99": 52.27,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 8.077,
+                "p95": 11.059,
+                "p99": 13.96
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.023,
+                "p95": 0.035,
+                "p99": 0.058
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 23.175,
+                "p95": 30.442,
+                "p99": 40.767
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.572,
+              "p95": 2.729,
+              "p99": 4.255
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 6.511316
+          },
+          "p95Ratio": 1.090174189202194
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 5,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 180,
+        "sent": 180,
+        "success": 180,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 87.178,
+        "p95": 215.599,
+        "p99": 230.576,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 180,
+        "sent": 180,
+        "success": 180,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 93.245,
+        "p95": 215.669,
+        "p99": 230.748,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 0.9939332659251768,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:49:44.528Z",
+            "elapsedMs": 14971.278,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-5-1-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 87.178,
+            "p95": 215.216,
+            "p99": 216.165,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.01,
+                "p95": 0.045,
+                "p99": 0.174
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.034,
+                "p95": 0.07,
+                "p99": 0.262
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 75.147,
+                "p95": 209.025,
+                "p99": 212.295
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.859,
+              "p95": 1.962,
+              "p99": 4.868
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 21.60239
+          },
+          "B": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:50:00.188Z",
+            "elapsedMs": 14971.277,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-5-1-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 99.328,
+            "p95": 206.647,
+            "p99": 211.537,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.009,
+                "p95": 0.055,
+                "p99": 0.143
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.037,
+                "p95": 0.096,
+                "p99": 0.22
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 95.715,
+                "p95": 203.939,
+                "p99": 207.103
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.797,
+              "p95": 3.262,
+              "p99": 4.004
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 23.540088
+          },
+          "p95Ratio": 0.96018418704929
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:50:31.339Z",
+            "elapsedMs": 14870.586,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-5-2-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 81.356,
+            "p95": 217.58,
+            "p99": 232.367,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.01,
+                "p95": 0.021,
+                "p99": 0.109
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.031,
+                "p95": 0.081,
+                "p99": 0.538
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 77.047,
+                "p95": 214.007,
+                "p99": 228.939
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.776,
+              "p95": 2.163,
+              "p99": 3.776
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 21.31935
+          },
+          "B": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:50:15.770Z",
+            "elapsedMs": 14890.629,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-5-2-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 89.617,
+            "p95": 216.26,
+            "p99": 240.895,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.01,
+                "p95": 0.132,
+                "p99": 2.824
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.035,
+                "p95": 0.068,
+                "p99": 0.387
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 84.564,
+                "p95": 211.365,
+                "p99": 235.027
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.817,
+              "p95": 2.01,
+              "p99": 5.211
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 23.255028
+          },
+          "p95Ratio": 0.9939332659251768
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:50:46.899Z",
+            "elapsedMs": 14966.882,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-5-3-A.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 91.66,
+            "p95": 215.599,
+            "p99": 230.576,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.01,
+                "p95": 0.024,
+                "p99": 0.07
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.039,
+                "p95": 0.09,
+                "p99": 0.148
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 76.512,
+                "p95": 211.119,
+                "p99": 225.655
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.689,
+              "p95": 2.342,
+              "p99": 4.915
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 21.45724
+          },
+          "B": {
+            "count": 100000,
+            "rate": 5,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:51:02.475Z",
+            "elapsedMs": 14977.966,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-5-3-B.jsonl.gz",
+            "scheduled": 60,
+            "sent": 60,
+            "success": 60,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 5,
+            "sentRps": 5,
+            "successRps": 5,
+            "p50": 93.245,
+            "p95": 215.669,
+            "p99": 230.748,
+            "components": {
+              "embedMs": {
+                "n": 60,
+                "p50": 0.01,
+                "p95": 0.021,
+                "p99": 0.096
+              },
+              "poolMs": {
+                "n": 60,
+                "p50": 0.03,
+                "p95": 0.064,
+                "p99": 0.106
+              },
+              "sqlMs": {
+                "n": 60,
+                "p50": 91.959,
+                "p95": 211.057,
+                "p99": 229.111
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.668,
+              "p95": 1.558,
+              "p99": 2.807
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 24.067334
+          },
+          "p95Ratio": 1.0003246768305976
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 239.115,
+        "p95": 671.127,
+        "p99": 812.28,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 607.574,
+        "p95": 1053.809,
+        "p99": 1185.166,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.5552340200273498,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:51:34.442Z",
+            "elapsedMs": 15209.756,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 239.115,
+            "p95": 680.07,
+            "p99": 812.28,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.02,
+                "p99": 0.072
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.027,
+                "p95": 28.895,
+                "p99": 78.039
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 233.996,
+                "p95": 676.914,
+                "p99": 808.735
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.646,
+              "p95": 2.224,
+              "p99": 3.284
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 128.477753
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:51:18.182Z",
+            "elapsedMs": 15601.968,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 607.574,
+            "p95": 1057.668,
+            "p99": 1232.109,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.016,
+                "p99": 0.05
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 243.514,
+                "p95": 367.947,
+                "p99": 401.34
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 362.93,
+                "p95": 820.031,
+                "p99": 911.559
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.806,
+              "p95": 2.015,
+              "p99": 4.776
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 140.207638
+          },
+          "p95Ratio": 1.5552340200273498
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:51:50.304Z",
+            "elapsedMs": 15162.98,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 234.644,
+            "p95": 539.955,
+            "p99": 619.588,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.027,
+                "p99": 0.148
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.029,
+                "p95": 0.079,
+                "p99": 0.455
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 231.697,
+                "p95": 536.925,
+                "p99": 615.39
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.665,
+              "p95": 1.794,
+              "p99": 3.417
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 127.31344
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:52:06.098Z",
+            "elapsedMs": 15567.851,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 623.458,
+            "p95": 1053.809,
+            "p99": 1185.166,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.017,
+                "p99": 0.034
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 243.485,
+                "p95": 393.404,
+                "p99": 424.288
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 383.767,
+                "p95": 799.083,
+                "p99": 903.015
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.72,
+              "p95": 1.843,
+              "p99": 3.33
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 138.636502
+          },
+          "p95Ratio": 1.9516607865470268
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:52:38.474Z",
+            "elapsedMs": 15313.326,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 261.706,
+            "p95": 671.127,
+            "p99": 852.02,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.041,
+                "p99": 0.138
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.029,
+                "p95": 46.345,
+                "p99": 76.838
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 251.853,
+                "p95": 658.108,
+                "p99": 766.98
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.686,
+              "p95": 1.739,
+              "p99": 3.444
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 128.058966
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:52:22.306Z",
+            "elapsedMs": 15528.674,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 518.652,
+            "p95": 972.002,
+            "p99": 1123.963,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.009,
+                "p95": 0.016,
+                "p99": 0.098
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 124.56,
+                "p95": 304.606,
+                "p99": 333.893
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 358.235,
+                "p95": 811.7,
+                "p99": 868.216
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.637,
+              "p95": 1.796,
+              "p99": 3.981
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 137.138696
+          },
+          "p95Ratio": 1.4483130614622866
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 50,
+      "mode": "replay",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 1800,
+        "sent": 1800,
+        "success": 26,
+        "errors": 2,
+        "timeouts": 1772,
+        "dropped": 0,
+        "p50": 4854.891,
+        "p95": 4989.456,
+        "p99": 4989.456,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0.99
+      },
+      "B": {
+        "scheduled": 1800,
+        "sent": 1800,
+        "success": 16,
+        "errors": 3,
+        "timeouts": 1781,
+        "dropped": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 1
+      },
+      "medianPairedP95Ratio": null,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:52:54.418Z",
+            "elapsedMs": 19980.101,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-50-1-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 13,
+            "errors": 1,
+            "timeouts": 586,
+            "dropped": 0,
+            "failureRate": 0.9783333333333334,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 1.0833333333333333,
+            "p50": 4854.891,
+            "p95": 4989.456,
+            "p99": 4989.456,
+            "components": {
+              "embedMs": {
+                "n": 13,
+                "p50": 0.009,
+                "p95": 0.017,
+                "p99": 0.017
+              },
+              "poolMs": {
+                "n": 13,
+                "p50": 4447.883,
+                "p95": 4708.143,
+                "p99": 4708.143
+              },
+              "sqlMs": {
+                "n": 13,
+                "p50": 358.644,
+                "p95": 505.711,
+                "p99": 505.711
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.818,
+              "p95": 2.327,
+              "p99": 4.633
+            },
+            "failedLatencyMs": {
+              "p50": 5001.596,
+              "p95": 5004.664,
+              "p99": 5006.531
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 177.901965
+          },
+          "B": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:53:15.343Z",
+            "elapsedMs": 19983.738,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-search-50-1-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 2,
+            "errors": 2,
+            "timeouts": 596,
+            "dropped": 0,
+            "failureRate": 0.9966666666666667,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 0.16666666666666666,
+            "p50": 4869.36,
+            "p95": 4878.523,
+            "p99": 4878.523,
+            "components": {
+              "embedMs": {
+                "n": 2,
+                "p50": 0.009,
+                "p95": 0.013,
+                "p99": 0.013
+              },
+              "poolMs": {
+                "n": 2,
+                "p50": 4568.358,
+                "p95": 4676.401,
+                "p99": 4676.401
+              },
+              "sqlMs": {
+                "n": 2,
+                "p50": 188.101,
+                "p95": 301.667,
+                "p99": 301.667
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.803,
+              "p95": 2.323,
+              "p99": 4.706
+            },
+            "failedLatencyMs": {
+              "p50": 5001.6,
+              "p95": 5004.654,
+              "p99": 5007.916
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 178.888352
+          },
+          "p95Ratio": 0.9777665140247754
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:53:57.083Z",
+            "elapsedMs": 19982.327,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-50-2-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 6,
+            "errors": 0,
+            "timeouts": 594,
+            "dropped": 0,
+            "failureRate": 0.99,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 0.5,
+            "p50": 4770.024,
+            "p95": 4998.349,
+            "p99": 4998.349,
+            "components": {
+              "embedMs": {
+                "n": 6,
+                "p50": 0.009,
+                "p95": 0.009,
+                "p99": 0.009
+              },
+              "poolMs": {
+                "n": 6,
+                "p50": 4548.088,
+                "p95": 4724.44,
+                "p99": 4724.44
+              },
+              "sqlMs": {
+                "n": 6,
+                "p50": 205.634,
+                "p95": 446.748,
+                "p99": 446.748
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.577,
+              "p95": 1.97,
+              "p99": 4.209
+            },
+            "failedLatencyMs": {
+              "p50": 5001.589,
+              "p95": 5004.294,
+              "p99": 5006.796
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 175.931089
+          },
+          "B": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:53:36.283Z",
+            "elapsedMs": 19982.133,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-search-50-2-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 14,
+            "errors": 1,
+            "timeouts": 585,
+            "dropped": 0,
+            "failureRate": 0.9766666666666667,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 1.1666666666666667,
+            "p50": 4785.736,
+            "p95": 4999.098,
+            "p99": 4999.098,
+            "components": {
+              "embedMs": {
+                "n": 14,
+                "p50": 0.009,
+                "p95": 0.01,
+                "p99": 0.01
+              },
+              "poolMs": {
+                "n": 14,
+                "p50": 4429.431,
+                "p95": 4760.312,
+                "p99": 4760.312
+              },
+              "sqlMs": {
+                "n": 14,
+                "p50": 234.907,
+                "p95": 409.116,
+                "p99": 409.116
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.823,
+              "p95": 2.397,
+              "p99": 4.385
+            },
+            "failedLatencyMs": {
+              "p50": 5001.549,
+              "p95": 5004.797,
+              "p99": 5007.819
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 179.322601
+          },
+          "p95Ratio": 1.0001498494802983
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:54:18.037Z",
+            "elapsedMs": 19983.316,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-50-3-A.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 7,
+            "errors": 1,
+            "timeouts": 592,
+            "dropped": 0,
+            "failureRate": 0.9883333333333333,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 0.5833333333333334,
+            "p50": 4886.648,
+            "p95": 4947.779,
+            "p99": 4947.779,
+            "components": {
+              "embedMs": {
+                "n": 7,
+                "p50": 0.007,
+                "p95": 0.03,
+                "p99": 0.03
+              },
+              "poolMs": {
+                "n": 7,
+                "p50": 4552.009,
+                "p95": 4732.554,
+                "p99": 4732.554
+              },
+              "sqlMs": {
+                "n": 7,
+                "p50": 269.872,
+                "p95": 438.015,
+                "p99": 438.015
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.843,
+              "p95": 2.236,
+              "p99": 4.263
+            },
+            "failedLatencyMs": {
+              "p50": 5001.622,
+              "p95": 5004.53,
+              "p99": 5007.163
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 178.002272
+          },
+          "B": {
+            "count": 100000,
+            "rate": 50,
+            "mixed": false,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:54:38.976Z",
+            "elapsedMs": 19982.394,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-search-50-3-B.jsonl.gz",
+            "scheduled": 600,
+            "sent": 600,
+            "success": 0,
+            "errors": 0,
+            "timeouts": 600,
+            "dropped": 0,
+            "failureRate": 1,
+            "offeredRps": 50,
+            "sentRps": 50,
+            "successRps": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "components": {
+              "embedMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "p99": null
+              },
+              "poolMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "p99": null
+              },
+              "sqlMs": {
+                "n": 0,
+                "p50": null,
+                "p95": null,
+                "p99": null
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.644,
+              "p95": 2.029,
+              "p99": 4.073
+            },
+            "failedLatencyMs": {
+              "p50": 5001.521,
+              "p95": 5003.874,
+              "p99": 5005.735
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 179.380273
+          },
+          "p95Ratio": null
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "replay",
+      "mixed": true,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 315.6,
+        "p95": 752.623,
+        "p99": 865.853,
+        "submittedUpdates": 18,
+        "readyUpdates": 18,
+        "medianTimeToReadyMs": 138,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 606.469,
+        "p95": 1062.546,
+        "p99": 1238.308,
+        "submittedUpdates": 18,
+        "readyUpdates": 18,
+        "medianTimeToReadyMs": 1116.5,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.411790498031551,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:55:16.375Z",
+            "elapsedMs": 15490.707,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-mixed-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 471.207,
+            "p95": 937.92,
+            "p99": 1104.903,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.02,
+                "p99": 0.078
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 87.719,
+                "p95": 247.852,
+                "p99": 302.241
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 346.073,
+                "p95": 804.273,
+                "p99": 939.078
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.524,
+              "p95": 1.587,
+              "p99": 1.93
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:16.375Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-02T11:55:16.447Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:18.375Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 305
+                },
+                "finishedAt": "2026-12-02T11:55:18.680Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:20.376Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 137
+                },
+                "finishedAt": "2026-12-02T11:55:20.513Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:22.375Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 276
+                },
+                "finishedAt": "2026-12-02T11:55:22.651Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:24.376Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 315
+                },
+                "finishedAt": "2026-12-02T11:55:24.691Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:26.376Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 597
+                },
+                "finishedAt": "2026-12-02T11:55:26.973Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:28.375Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 688
+                },
+                "finishedAt": "2026-12-02T11:55:29.063Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:30.376Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 992
+                },
+                "finishedAt": "2026-12-02T11:55:31.369Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 135.591283
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:54:59.741Z",
+            "elapsedMs": 15995.446,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-replay-mixed-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 832.989,
+            "p95": 1277.94,
+            "p99": 1530.367,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.019,
+                "p99": 0.072
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 424.119,
+                "p95": 723.611,
+                "p99": 746.067
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 389.057,
+                "p95": 813.942,
+                "p99": 927.531
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.615,
+              "p95": 1.845,
+              "p99": 2.675
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:54:59.741Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 84
+                },
+                "finishedAt": "2026-12-02T11:54:59.825Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:01.742Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 346
+                },
+                "finishedAt": "2026-12-02T11:55:02.090Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:03.742Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 662
+                },
+                "finishedAt": "2026-12-02T11:55:04.404Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:05.742Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1127
+                },
+                "finishedAt": "2026-12-02T11:55:06.869Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:07.742Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1363
+                },
+                "finishedAt": "2026-12-02T11:55:09.105Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:09.743Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1771
+                },
+                "finishedAt": "2026-12-02T11:55:11.514Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:11.742Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1882
+                },
+                "finishedAt": "2026-12-02T11:55:13.625Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:13.741Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1757
+                },
+                "finishedAt": "2026-12-02T11:55:15.498Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 141.05125
+          },
+          "p95Ratio": 1.3625255885363359
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:55:32.500Z",
+            "elapsedMs": 15348.678,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-mixed-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 315.6,
+            "p95": 752.623,
+            "p99": 865.853,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.016,
+                "p99": 0.038
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.031,
+                "p95": 102.293,
+                "p99": 136.105
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 276.968,
+                "p95": 740.677,
+                "p99": 840.212
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.613,
+              "p95": 1.326,
+              "p99": 2.365
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:32.500Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-02T11:55:32.572Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:34.502Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 94
+                },
+                "finishedAt": "2026-12-02T11:55:34.596Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:36.501Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 85
+                },
+                "finishedAt": "2026-12-02T11:55:36.586Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:38.501Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 86
+                },
+                "finishedAt": "2026-12-02T11:55:38.587Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:40.501Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 94
+                },
+                "finishedAt": "2026-12-02T11:55:40.594Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:42.500Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 240
+                },
+                "finishedAt": "2026-12-02T11:55:42.740Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:44.500Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 323
+                },
+                "finishedAt": "2026-12-02T11:55:44.823Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:46.500Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 369
+                },
+                "finishedAt": "2026-12-02T11:55:46.869Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 131.08497
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:55:48.493Z",
+            "elapsedMs": 15703.867,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-replay-mixed-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 606.469,
+            "p95": 1062.546,
+            "p99": 1238.308,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.015,
+                "p99": 0.063
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 194.481,
+                "p95": 468.056,
+                "p99": 509.951
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 371.652,
+                "p95": 795.342,
+                "p99": 882.37
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.918,
+              "p95": 1.76,
+              "p99": 3.529
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:48.493Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:55:48.564Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:55:50.493Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 93
+                },
+                "finishedAt": "2026-12-02T11:55:50.586Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:52.494Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 183
+                },
+                "finishedAt": "2026-12-02T11:55:52.677Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:54.493Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 848
+                },
+                "finishedAt": "2026-12-02T11:55:55.341Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:56.495Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 845
+                },
+                "finishedAt": "2026-12-02T11:55:57.339Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:55:58.494Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1303
+                },
+                "finishedAt": "2026-12-02T11:55:59.797Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:00.494Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1301
+                },
+                "finishedAt": "2026-12-02T11:56:01.795Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:02.495Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1568
+                },
+                "finishedAt": "2026-12-02T11:56:04.063Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 139.920525
+          },
+          "p95Ratio": 1.411790498031551
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:56:21.063Z",
+            "elapsedMs": 15085.885,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-mixed-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 177.614,
+            "p95": 284.786,
+            "p99": 432.421,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.013,
+                "p99": 0.054
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.028,
+                "p95": 0.047,
+                "p99": 0.164
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 174.844,
+                "p95": 281.916,
+                "p99": 429.708
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.473,
+              "p95": 1.762,
+              "p99": 3.751
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:56:21.063Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 73
+                },
+                "finishedAt": "2026-12-02T11:56:21.136Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:56:23.064Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 79
+                },
+                "finishedAt": "2026-12-02T11:56:23.143Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:25.063Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-02T11:56:25.136Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:27.063Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 139
+                },
+                "finishedAt": "2026-12-02T11:56:27.202Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:29.064Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:56:29.135Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:31.064Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 80
+                },
+                "finishedAt": "2026-12-02T11:56:31.145Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:33.064Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:56:33.134Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:35.063Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 77
+                },
+                "finishedAt": "2026-12-02T11:56:35.141Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 114.145
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "replay",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:56:04.814Z",
+            "elapsedMs": 15623.654,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-replay-mixed-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 585.944,
+            "p95": 1020.484,
+            "p99": 1185.81,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 0.008,
+                "p95": 0.019,
+                "p99": 0.077
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 209.345,
+                "p95": 383.59,
+                "p99": 417.438
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 356.433,
+                "p95": 807.936,
+                "p99": 925.51
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.741,
+              "p95": 1.982,
+              "p99": 5.067
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:56:04.814Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:56:04.886Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:56:06.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 95
+                },
+                "finishedAt": "2026-12-02T11:56:06.911Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:08.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 556
+                },
+                "finishedAt": "2026-12-02T11:56:09.372Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:10.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 727
+                },
+                "finishedAt": "2026-12-02T11:56:11.543Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:12.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 790
+                },
+                "finishedAt": "2026-12-02T11:56:13.606Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:14.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1085
+                },
+                "finishedAt": "2026-12-02T11:56:15.901Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:16.815Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1106
+                },
+                "finishedAt": "2026-12-02T11:56:17.921Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:56:18.816Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1396
+                },
+                "finishedAt": "2026-12-02T11:56:20.212Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 139.430456
+          },
+          "p95Ratio": 3.583336259507139
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "live",
+      "mixed": false,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 437.565,
+        "p95": 828.738,
+        "p99": 900.931,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 830.017,
+        "p95": 1238.929,
+        "p99": 1429.343,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.7139076567229425,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:56:36.773Z",
+            "elapsedMs": 15337.978,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-live-search-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 451.405,
+            "p95": 828.738,
+            "p99": 900.931,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.778,
+                "p95": 17.861,
+                "p99": 22.933
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 58.773,
+                "p95": 138.346,
+                "p99": 186.07
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 374.485,
+                "p95": 756.222,
+                "p99": 829.112
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.723,
+              "p95": 1.701,
+              "p99": 2.226
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 133.794912
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:56:52.785Z",
+            "elapsedMs": 16418.678,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-live-search-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 1175.079,
+            "p95": 1680.723,
+            "p99": 1939.071,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.788,
+                "p95": 18.263,
+                "p99": 23.553
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 795.827,
+                "p95": 1082.755,
+                "p99": 1138.911
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 379.428,
+                "p95": 852.487,
+                "p99": 985.224
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.697,
+              "p95": 1.49,
+              "p99": 3.225
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 144.383493
+          },
+          "p95Ratio": 2.028051084902587
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:57:26.202Z",
+            "elapsedMs": 15342.423,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-live-search-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 437.565,
+            "p95": 848.551,
+            "p99": 941.576,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.198,
+                "p95": 16.144,
+                "p99": 19.198
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 56.303,
+                "p95": 135.33,
+                "p99": 160.398
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 367.746,
+                "p95": 773.642,
+                "p99": 864.415
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.594,
+              "p95": 2.103,
+              "p99": 2.919
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 131.655355
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:57:09.860Z",
+            "elapsedMs": 15713.095,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-live-search-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 622.504,
+            "p95": 1074.107,
+            "p99": 1228.742,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 11.739,
+                "p95": 16.908,
+                "p99": 18.883
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 238.407,
+                "p95": 422.515,
+                "p99": 461.999
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 370.131,
+                "p95": 799.516,
+                "p99": 941.979
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.716,
+              "p95": 1.855,
+              "p99": 3.025
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 137.822167
+          },
+          "p95Ratio": 1.2658131332117928
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:57:42.208Z",
+            "elapsedMs": 15379.171,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-live-search-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 271.318,
+            "p95": 722.868,
+            "p99": 796.706,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 9.629,
+                "p95": 14.703,
+                "p99": 17.606
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.038,
+                "p95": 50.711,
+                "p99": 85.551
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 249.186,
+                "p95": 702.349,
+                "p99": 787.615
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.714,
+              "p95": 2.895,
+              "p99": 6.636
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 129.249037
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:57:58.229Z",
+            "elapsedMs": 16105.328,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-live-search-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 830.017,
+            "p95": 1238.929,
+            "p99": 1429.343,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.799,
+                "p95": 16.633,
+                "p99": 21.965
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 399.141,
+                "p95": 636.12,
+                "p99": 709.098
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 374.546,
+                "p95": 832.732,
+                "p99": 885.877
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.478,
+              "p95": 1.533,
+              "p99": 2.451
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 141.013173
+          },
+          "p95Ratio": 1.7139076567229425
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "live",
+      "mixed": true,
+      "warmupSec": 3,
+      "seconds": 12,
+      "trials": 3,
+      "A": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 316.744,
+        "p95": 718.303,
+        "p99": 774.669,
+        "submittedUpdates": 18,
+        "readyUpdates": 18,
+        "medianTimeToReadyMs": 95,
+        "worstFailureRate": 0
+      },
+      "B": {
+        "scheduled": 720,
+        "sent": 720,
+        "success": 720,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 670.182,
+        "p95": 1116.196,
+        "p99": 1254.432,
+        "submittedUpdates": 18,
+        "readyUpdates": 18,
+        "medianTimeToReadyMs": 1148,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 1.6992828931523325,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:58:31.505Z",
+            "elapsedMs": 15146.271,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-live-mixed-20-1-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 316.744,
+            "p95": 718.303,
+            "p99": 774.669,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 9.494,
+                "p95": 16.614,
+                "p99": 18.885
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.039,
+                "p95": 46.349,
+                "p99": 78.551
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 297.783,
+                "p95": 702.936,
+                "p99": 768.439
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.721,
+              "p95": 2.055,
+              "p99": 5.304
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:31.505Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 70
+                },
+                "finishedAt": "2026-12-02T11:58:31.575Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:33.506Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 153
+                },
+                "finishedAt": "2026-12-02T11:58:33.659Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:35.506Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 92
+                },
+                "finishedAt": "2026-12-02T11:58:35.598Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:37.507Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 160
+                },
+                "finishedAt": "2026-12-02T11:58:37.666Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:39.506Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 93
+                },
+                "finishedAt": "2026-12-02T11:58:39.599Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:41.506Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 88
+                },
+                "finishedAt": "2026-12-02T11:58:41.594Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:43.505Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 251
+                },
+                "finishedAt": "2026-12-02T11:58:43.757Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:45.507Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 208
+                },
+                "finishedAt": "2026-12-02T11:58:45.715Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 131.277398
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:58:14.929Z",
+            "elapsedMs": 15931.084,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 1,
+            "rawFile": "raw/100000-live-mixed-20-1-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 728.547,
+            "p95": 1220.6,
+            "p99": 1479.785,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 11.095,
+                "p95": 17.924,
+                "p99": 22.467
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 299.091,
+                "p95": 634.289,
+                "p99": 679.887
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 359.882,
+                "p95": 824.788,
+                "p99": 889.904
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.569,
+              "p95": 1.625,
+              "p99": 2.121
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:14.929Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-02T11:58:14.998Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:16.930Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 218
+                },
+                "finishedAt": "2026-12-02T11:58:17.149Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:18.929Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 430
+                },
+                "finishedAt": "2026-12-02T11:58:19.360Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:20.929Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 735
+                },
+                "finishedAt": "2026-12-02T11:58:21.664Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:22.929Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1240
+                },
+                "finishedAt": "2026-12-02T11:58:24.170Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:24.930Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1286
+                },
+                "finishedAt": "2026-12-02T11:58:26.217Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:26.929Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1755
+                },
+                "finishedAt": "2026-12-02T11:58:28.684Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:28.931Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1676
+                },
+                "finishedAt": "2026-12-02T11:58:30.607Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 138.868247
+          },
+          "p95Ratio": 1.6992828931523325
+        },
+        {
+          "trial": 2,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:58:47.275Z",
+            "elapsedMs": 15340.467,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-live-mixed-20-2-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 260.671,
+            "p95": 585.168,
+            "p99": 672.994,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 9.212,
+                "p95": 14.683,
+                "p99": 19.855
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.034,
+                "p95": 0.066,
+                "p99": 0.294
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 249.387,
+                "p95": 570.87,
+                "p99": 663.439
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.539,
+              "p95": 1.646,
+              "p99": 4.22
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:47.275Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-02T11:58:47.346Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:58:49.276Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 111
+                },
+                "finishedAt": "2026-12-02T11:58:49.387Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:51.276Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 81
+                },
+                "finishedAt": "2026-12-02T11:58:51.357Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:53.275Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 84
+                },
+                "finishedAt": "2026-12-02T11:58:53.359Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:55.277Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 147
+                },
+                "finishedAt": "2026-12-02T11:58:55.424Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:57.275Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 160
+                },
+                "finishedAt": "2026-12-02T11:58:57.435Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:58:59.276Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 97
+                },
+                "finishedAt": "2026-12-02T11:58:59.373Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:01.275Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 77
+                },
+                "finishedAt": "2026-12-02T11:59:01.352Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 126.574944
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:59:03.257Z",
+            "elapsedMs": 15830.817,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 2,
+            "rawFile": "raw/100000-live-mixed-20-2-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 650.818,
+            "p95": 1080.701,
+            "p99": 1239.302,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.447,
+                "p95": 17.303,
+                "p99": 19.514
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 253.666,
+                "p95": 447.309,
+                "p99": 498.017
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 345.177,
+                "p95": 800.787,
+                "p99": 883.451
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.634,
+              "p95": 2.521,
+              "p99": 3.266
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:03.257Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:59:03.328Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:05.259Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 183
+                },
+                "finishedAt": "2026-12-02T11:59:05.442Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:07.259Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 564
+                },
+                "finishedAt": "2026-12-02T11:59:07.824Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:09.261Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 875
+                },
+                "finishedAt": "2026-12-02T11:59:10.136Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:11.261Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 815
+                },
+                "finishedAt": "2026-12-02T11:59:12.077Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:13.260Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1399
+                },
+                "finishedAt": "2026-12-02T11:59:14.660Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:15.258Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1837
+                },
+                "finishedAt": "2026-12-02T11:59:17.097Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:17.257Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1471
+                },
+                "finishedAt": "2026-12-02T11:59:18.729Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 137.361479
+          },
+          "p95Ratio": 1.846821767424056
+        },
+        {
+          "trial": 3,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-02T11:59:36.153Z",
+            "elapsedMs": 15313.134,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-live-mixed-20-3-A.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 334.006,
+            "p95": 735.315,
+            "p99": 831.179,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.384,
+                "p95": 17.758,
+                "p99": 23.247
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 0.037,
+                "p95": 49.545,
+                "p99": 86.067
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 309.171,
+                "p95": 724.623,
+                "p99": 807.119
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.615,
+              "p95": 2,
+              "p99": 4.513
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:36.153Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-02T11:59:36.225Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:38.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 90
+                },
+                "finishedAt": "2026-12-02T11:59:38.243Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:40.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 78
+                },
+                "finishedAt": "2026-12-02T11:59:40.232Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:42.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 87
+                },
+                "finishedAt": "2026-12-02T11:59:42.241Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:44.153Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 91
+                },
+                "finishedAt": "2026-12-02T11:59:44.244Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:46.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 280
+                },
+                "finishedAt": "2026-12-02T11:59:46.434Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:48.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 132
+                },
+                "finishedAt": "2026-12-02T11:59:48.286Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:50.154Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 283
+                },
+                "finishedAt": "2026-12-02T11:59:50.438Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 130.325894
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-02T11:59:19.700Z",
+            "elapsedMs": 15813.065,
+            "warmupSec": 3,
+            "seconds": 12,
+            "trial": 3,
+            "rawFile": "raw/100000-live-mixed-20-3-B.jsonl.gz",
+            "scheduled": 240,
+            "sent": 240,
+            "success": 240,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 670.182,
+            "p95": 1116.196,
+            "p99": 1254.432,
+            "components": {
+              "embedMs": {
+                "n": 240,
+                "p50": 10.75,
+                "p95": 17.517,
+                "p99": 21.942
+              },
+              "poolMs": {
+                "n": 240,
+                "p50": 259.851,
+                "p95": 550.366,
+                "p99": 588.826
+              },
+              "sqlMs": {
+                "n": 240,
+                "p50": 386.156,
+                "p95": 789.61,
+                "p99": 896.161
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.504,
+              "p95": 1.801,
+              "p99": 3.359
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:19.700Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-02T11:59:19.771Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-02T11:59:21.701Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 171
+                },
+                "finishedAt": "2026-12-02T11:59:21.872Z"
+              },
+              {
+                "index": 2,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:23.700Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 273
+                },
+                "finishedAt": "2026-12-02T11:59:23.974Z"
+              },
+              {
+                "index": 3,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:25.701Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 654
+                },
+                "finishedAt": "2026-12-02T11:59:26.355Z"
+              },
+              {
+                "index": 4,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:27.700Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 772
+                },
+                "finishedAt": "2026-12-02T11:59:28.472Z"
+              },
+              {
+                "index": 5,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:29.704Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1056
+                },
+                "finishedAt": "2026-12-02T11:59:30.760Z"
+              },
+              {
+                "index": 6,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:31.701Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1497
+                },
+                "finishedAt": "2026-12-02T11:59:33.197Z"
+              },
+              {
+                "index": 7,
+                "phase": "measure",
+                "submittedAt": "2026-12-02T11:59:33.700Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1633
+                },
+                "finishedAt": "2026-12-02T11:59:35.333Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 138.582398
+          },
+          "p95Ratio": 1.5179834492700406
+        }
+      ]
+    }
+  ]
+}

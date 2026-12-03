@@ -1,0 +1,58 @@
+{
+  "started": "2026-12-02T12:06:08.406Z",
+  "node": "v24.23.0",
+  "embedder": "acceptance-fixed-v1",
+  "variants": {
+    "A": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    },
+    "B": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "finished": "2026-12-02T12:06:09.357Z"
+}

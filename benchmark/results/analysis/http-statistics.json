@@ -1,0 +1,126 @@
+{
+  "description": "One diagnostic AB sequence on the same restored read-only corpus, package B only, statistics absent then present. No search/embedding code, index or pool change. Same formal trace for trial 1. The original five-trial result remains separate.",
+  "profile": {
+    "rate": 20,
+    "warmupSec": 120,
+    "seconds": 300,
+    "trial": 1,
+    "count": 100000
+  },
+  "stats": [
+    "ANALYZE rag_document_versions(indexing)",
+    "ANALYZE rag_chunks(embedding)"
+  ],
+  "plus": [
+    "CREATE STATISTICS probe_model_dims (mcv, dependencies) ON (indexing->>'model'), (indexing->'dimensions') FROM rag_document_versions",
+    "CREATE STATISTICS probe_dimensions ON (vector_dims(embedding)) FROM rag_chunks"
+  ],
+  "runs": {
+    "baseline": {
+      "startedAt": "2026-12-03T10:41:43.905Z",
+      "elapsedMs": 424952.478,
+      "rate": 20,
+      "warmupSec": 120,
+      "seconds": 300,
+      "trial": 1,
+      "rawFile": "http-baseline.jsonl.gz",
+      "scheduled": 6000,
+      "sent": 6000,
+      "success": 20,
+      "errors": 0,
+      "timeouts": 5980,
+      "dropped": 0,
+      "failureRate": 0.9966666666666667,
+      "offeredRps": 20,
+      "sentRps": 20,
+      "successRps": 0.06666666666666667,
+      "p50": 4971.857,
+      "p95": 4997.426,
+      "p99": 4998.498,
+      "components": {
+        "embedMs": {
+          "n": 20,
+          "p50": 11.777,
+          "p95": 16.676,
+          "p99": 18.104
+        },
+        "poolMs": {
+          "n": 20,
+          "p50": 4758.318,
+          "p95": 4799.327,
+          "p99": 4804.493
+        },
+        "sqlMs": {
+          "n": 20,
+          "p50": 190.22,
+          "p95": 224.658,
+          "p99": 242.703
+        }
+      },
+      "dispatchLagMs": {
+        "p50": 0.691,
+        "p95": 2.123,
+        "p99": 3.434
+      },
+      "failedLatencyMs": {
+        "p50": 5001.242,
+        "p95": 5003.529,
+        "p99": 5005.658
+      },
+      "updates": []
+    },
+    "with-stats": {
+      "startedAt": "2026-12-03T10:48:49.262Z",
+      "elapsedMs": 420032.135,
+      "rate": 20,
+      "warmupSec": 120,
+      "seconds": 300,
+      "trial": 1,
+      "rawFile": "http-with-stats.jsonl.gz",
+      "scheduled": 6000,
+      "sent": 5999,
+      "success": 5963,
+      "errors": 36,
+      "timeouts": 0,
+      "dropped": 1,
+      "failureRate": 0.006166666666666667,
+      "offeredRps": 20,
+      "sentRps": 19.996666666666666,
+      "successRps": 19.876666666666665,
+      "p50": 92.743,
+      "p95": 227.371,
+      "p99": 502.108,
+      "components": {
+        "embedMs": {
+          "n": 5963,
+          "p50": 6.983,
+          "p95": 11.012,
+          "p99": 16.738
+        },
+        "poolMs": {
+          "n": 5963,
+          "p50": 0.026,
+          "p95": 0.07,
+          "p99": 95.407
+        },
+        "sqlMs": {
+          "n": 5963,
+          "p50": 83.695,
+          "p95": 208.332,
+          "p99": 411.108
+        }
+      },
+      "dispatchLagMs": {
+        "p50": 0.655,
+        "p95": 2.477,
+        "p99": 5.287
+      },
+      "failedLatencyMs": {
+        "p50": 130.131,
+        "p95": 694.463,
+        "p99": 716.812
+      },
+      "updates": []
+    }
+  }
+}

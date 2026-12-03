@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "name": "representative",
+    "warmupSec": 120,
+    "seconds": 300,
+    "trials": 1
+  },
+  "modelInfo": {
+    "repository": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+    "dimensions": 384,
+    "pooling": "attention-mask mean, L2 normalized",
+    "runtime": {
+      "provider": "CPUExecutionProvider",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.1",
+      "numpy": "2.3.5",
+      "python": "3.13.9",
+      "sha256": {
+        "model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "intraOpThreads": 2,
+      "interOpThreads": 1
+    }
+  },
+  "indexing": {
+    "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+    "dimensions": 384,
+    "chunkSize": 800
+  },
+  "startedAt": "2026-12-03T12:01:19.319Z",
+  "node": "v24.23.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1 Pro",
+  "logicalCpuCount": 10,
+  "totalHostMemory": 17179869184,
+  "db": {
+    "postgres": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.7"
+  },
+  "hashes": {
+    "../package-lock.json": "e94ac5c24bc52bf1f082103504825057bdc023d4f02d5fddd9a17f3abba52f57",
+    ".runtime/nestarc-rag-0.1.0.tgz": "13023a420757fecd7581d9efd8be02dd1965751979811cfbaaef957192faf216",
+    "run.mjs": "07c728fca883b7eefea42a2e8bdc8a5bc8a02d92dfd1102b1d86a77a63011be4",
+    "embedder.mjs": "ff55c6cde2b370b8f8744e49330dfd50451068558ab7e1b343856d85dc9c1d59",
+    "e5_worker.py": "d2189ad6637eae87a2acca6e0ad1ec57e9a0268fa28eb1d0ba3418cff398a064",
+    "host.mjs": "924daba6c66e0918be908f2706156e6595053fe011f5d6d1c7d1c749d57bfbe9",
+    "direct.mjs": "0178b6df841d3a8f359937286e7ec255363caa7914b8a1bbc6a9347e85ae7353",
+    "package-adapter.mjs": "9a6f80ae6e96fce41c355babede4c5750c9de2de2072f47197d2b0d2f33d2b7d",
+    "load.mjs": "436cd4e6aedcdf9903d7c0ac3f0d1babb360acc05a79b83f3d6b4034c426e36f",
+    "load-worker.mjs": "1b973535bc225719846a9add4abfde4e2a17e65e2a0c83b705d331aca7e2d529"
+  },
+  "repositoryHead": "916018af45188e41afc447b2e86655a878b83d8d",
+  "maxPool": 8,
+  "queueConcurrency": 2,
+  "traceRotationPerTrial": 73,
+  "finishedAt": "2026-12-03T12:38:52.134Z"
+}

@@ -1,0 +1,3679 @@
+{
+  "method": "100k matched formal snapshot. Single-client warmed SQL (EXPLAIN ANALYZE BUFFERS, TIMING OFF), rotating order, full scopes checked against exact package evidence. Diagnostic projection is an ephemeral fully materialized view of the active rows, without approximate vector indexing.",
+  "hash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+  "measurements": [
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "direct",
+      "executionMs": [
+        213.59,
+        231.833,
+        213.642,
+        215.465,
+        217.871
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 572167,
+        "Shared Read Blocks": 34502,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 572167,
+            "Shared Read Blocks": 34502,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 50000,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 572167,
+                "Shared Read Blocks": 34502,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 50000,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 397787,
+                    "Shared Read Blocks": 8882,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 397787,
+                        "Shared Read Blocks": 8882,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "direct_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "direct_documents_pkey",
+                            "Relation Name": "direct_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 397787,
+                            "Shared Read Blocks": 2215,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "direct_chunks_pkey",
+                    "Relation Name": "direct_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 50000,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 174380,
+                    "Shared Read Blocks": 25620,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n      SELECT d.id AS \"documentId\", d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n        d.source_id AS \"sourceId\", v.revision::float8 AS revision, v.title, c.content AS text,\n        json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n      FROM direct_documents d JOIN direct_versions v ON v.id=d.active_id AND v.document_id=d.id\n        JOIN direct_chunks c ON c.version_id=v.id\n      WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND v.indexing->>'model'=$3\n        AND (v.indexing->>'dimensions')::integer=$4 AND vector_dims(c.embedding)=$4\n      ORDER BY CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END, d.id, c.start_offset\n      LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "original",
+      "executionMs": [
+        215.574,
+        224.289,
+        218.384,
+        208.554,
+        215.209
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 572176,
+        "Shared Read Blocks": 34499,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 572176,
+            "Shared Read Blocks": 34499,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 50000,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 572176,
+                "Shared Read Blocks": 34499,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 50000,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 397795,
+                    "Shared Read Blocks": 8880,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 397795,
+                        "Shared Read Blocks": 8880,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 6,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 397789,
+                            "Shared Read Blocks": 2213,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 50000,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 174381,
+                    "Shared Read Blocks": 25619,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "bound",
+      "executionMs": [
+        208.616,
+        210.512,
+        207.051,
+        209.388,
+        209.342
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 575223,
+        "Shared Read Blocks": 31446,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 575223,
+            "Shared Read Blocks": 31446,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 50000,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 575223,
+                "Shared Read Blocks": 31446,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 50000,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400002,
+                    "Shared Read Blocks": 6667,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400002,
+                        "Shared Read Blocks": 6667,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 3,
+                            "Shared Read Blocks": 6664,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 399999,
+                            "Shared Read Blocks": 3,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 50000,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 175221,
+                    "Shared Read Blocks": 24779,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "integer",
+      "executionMs": [
+        214.265,
+        209.211,
+        213.077,
+        210.878,
+        207.677
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 573968,
+        "Shared Read Blocks": 32701,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 573968,
+            "Shared Read Blocks": 32701,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 50000,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 573968,
+                "Shared Read Blocks": 32701,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 50000,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 398863,
+                    "Shared Read Blocks": 7806,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 398863,
+                        "Shared Read Blocks": 7806,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 6,
+                            "Shared Read Blocks": 6661,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 398857,
+                            "Shared Read Blocks": 1145,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 50000,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 175105,
+                    "Shared Read Blocks": 24895,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND (v.indexing->>'dimensions')::integer=$4\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "head",
+      "executionMs": [
+        335.218,
+        332.124,
+        329.441,
+        332.53,
+        334.305
+      ],
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Sort Method": "quicksort",
+        "Shared Hit Blocks": 13412,
+        "Shared Read Blocks": 13907,
+        "Temp Written Blocks": 45888,
+        "Plans": [
+          {
+            "Node Type": "Limit",
+            "Plan Rows": 5,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 13369,
+            "Shared Read Blocks": 13890,
+            "Temp Written Blocks": 45888,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 124,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 13369,
+                "Shared Read Blocks": 13890,
+                "Temp Written Blocks": 45888,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 124,
+                    "Actual Rows": 4,
+                    "Actual Loops": 2,
+                    "Sort Method": "top-N heapsort",
+                    "Shared Hit Blocks": 13369,
+                    "Shared Read Blocks": 13890,
+                    "Temp Written Blocks": 45888,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Join Type": "Inner",
+                        "Plan Rows": 124,
+                        "Actual Rows": 25000,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 13328,
+                        "Shared Read Blocks": 13880,
+                        "Temp Written Blocks": 45888,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "probe_heads",
+                            "Plan Rows": 24792,
+                            "Actual Rows": 25000,
+                            "Actual Loops": 2,
+                            "Rows Removed by Filter": 25000,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 2176,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Plan Rows": 208,
+                            "Actual Rows": 50000,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 13304,
+                            "Shared Read Blocks": 11696,
+                            "Temp Written Blocks": 44828,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_chunks",
+                                "Plan Rows": 208,
+                                "Actual Rows": 50000,
+                                "Actual Loops": 2,
+                                "Rows Removed by Filter": 0,
+                                "Shared Hit Blocks": 13304,
+                                "Shared Read Blocks": 11696,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 6932,
+            "Shared Read Blocks": 7130,
+            "Temp Written Blocks": 22960,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 6914,
+                "Shared Read Blocks": 7128,
+                "Temp Written Blocks": 22960,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 1,
+                    "Actual Rows": 5,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 6905,
+                    "Shared Read Blocks": 7117,
+                    "Temp Written Blocks": 22960,
+                    "Plans": [
+                      {
+                        "Node Type": "CTE Scan",
+                        "Plan Rows": 5,
+                        "Actual Rows": 5,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 6889,
+                        "Shared Read Blocks": 7113,
+                        "Temp Written Blocks": 22960
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 5,
+                        "Shared Hit Blocks": 16,
+                        "Shared Read Blocks": 4,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_document_versions_pkey",
+                    "Relation Name": "rag_document_versions",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 5,
+                    "Shared Hit Blocks": 9,
+                    "Shared Read Blocks": 11,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_documents_pkey",
+                "Relation Name": "rag_documents",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Shared Hit Blocks": 18,
+                "Shared Read Blocks": 2,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "WITH winners AS MATERIALIZED (\n SELECT d.id,d.active_version_id,c.start_offset,CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END AS distance\n FROM probe_heads d JOIN rag_chunks c ON c.version_id=d.active_version_id\n WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND d.model=$3 AND d.dimensions=$4 AND vector_dims(c.embedding)=$4\n ORDER BY distance,d.id,c.start_offset LIMIT $6)\n SELECT d.tenant_id AS \"tenantId\",d.knowledge_base_id AS \"knowledgeBaseId\",d.id AS \"documentId\",d.source_id AS \"sourceId\",v.revision::float8 AS revision,v.title,c.content AS text,json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n FROM winners w JOIN rag_documents d ON d.id=w.id JOIN rag_document_versions v ON v.id=w.active_version_id AND v.document_id=d.id JOIN rag_chunks c ON c.version_id=v.id AND c.start_offset=w.start_offset\n ORDER BY w.distance,w.id,w.start_offset"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-wide",
+      "name": "projection",
+      "executionMs": [
+        76.358,
+        75.54,
+        78.147,
+        76.743,
+        78.618
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 141950,
+        "Shared Read Blocks": 27532,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 208,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 141950,
+            "Shared Read Blocks": 27532,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 104,
+                "Actual Rows": 4,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 141950,
+                "Shared Read Blocks": 27532,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "probe_active",
+                    "Plan Rows": 104,
+                    "Actual Rows": 16667,
+                    "Actual Loops": 3,
+                    "Rows Removed by Filter": 16667,
+                    "Shared Hit Blocks": 141819,
+                    "Shared Read Blocks": 27521,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "SELECT tenant_id AS \"tenantId\",knowledge_base_id AS \"knowledgeBaseId\",source_id AS \"sourceId\",document_id AS \"documentId\",revision::float8 AS revision,title,content AS text,json_build_object('start',start_offset,'end',end_offset) AS location\n FROM probe_active WHERE tenant_id=$1 AND knowledge_base_id=ANY($2::text[]) AND model=$3 AND dimensions=$4 AND vector_dims(embedding)=$4\n ORDER BY CASE WHEN vector_dims(embedding)=$4 THEN embedding <=> $5::vector END,document_id,start_offset LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "direct",
+      "executionMs": [
+        183.547,
+        171.625,
+        185.1,
+        181.8,
+        177.671
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 536861,
+        "Shared Read Blocks": 29756,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 536861,
+            "Shared Read Blocks": 29756,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 39987,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 536861,
+                "Shared Read Blocks": 29756,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 39987,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 397789,
+                    "Shared Read Blocks": 8880,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 397789,
+                        "Shared Read Blocks": 8880,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "direct_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "direct_documents_pkey",
+                            "Relation Name": "direct_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 397789,
+                            "Shared Read Blocks": 2213,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "direct_chunks_pkey",
+                    "Relation Name": "direct_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 39987,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 139072,
+                    "Shared Read Blocks": 20876,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n      SELECT d.id AS \"documentId\", d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n        d.source_id AS \"sourceId\", v.revision::float8 AS revision, v.title, c.content AS text,\n        json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n      FROM direct_documents d JOIN direct_versions v ON v.id=d.active_id AND v.document_id=d.id\n        JOIN direct_chunks c ON c.version_id=v.id\n      WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND v.indexing->>'model'=$3\n        AND (v.indexing->>'dimensions')::integer=$4 AND vector_dims(c.embedding)=$4\n      ORDER BY CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END, d.id, c.start_offset\n      LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "original",
+      "executionMs": [
+        181.281,
+        186.68,
+        177.329,
+        177.411,
+        178.62
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 536867,
+        "Shared Read Blocks": 29756,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 536867,
+            "Shared Read Blocks": 29756,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 39987,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 536867,
+                "Shared Read Blocks": 29756,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 39987,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 397795,
+                    "Shared Read Blocks": 8880,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 397795,
+                        "Shared Read Blocks": 8880,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 6,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 397789,
+                            "Shared Read Blocks": 2213,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 39987,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 139072,
+                    "Shared Read Blocks": 20876,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "bound",
+      "executionMs": [
+        171.541,
+        174.219,
+        170.505,
+        180.071,
+        173.746
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 539697,
+        "Shared Read Blocks": 26920,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 539697,
+            "Shared Read Blocks": 26920,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 39987,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 539697,
+                "Shared Read Blocks": 26920,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 39987,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400003,
+                    "Shared Read Blocks": 6666,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400003,
+                        "Shared Read Blocks": 6666,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 2,
+                            "Shared Read Blocks": 6665,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400001,
+                            "Shared Read Blocks": 1,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 39987,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 139694,
+                    "Shared Read Blocks": 20254,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "integer",
+      "executionMs": [
+        169.994,
+        174.287,
+        172.38,
+        174.488,
+        171.786
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 539695,
+        "Shared Read Blocks": 26922,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 539695,
+            "Shared Read Blocks": 26922,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 39987,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 539695,
+                "Shared Read Blocks": 26922,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 39987,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400002,
+                    "Shared Read Blocks": 6667,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400002,
+                        "Shared Read Blocks": 6667,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 1,
+                            "Shared Read Blocks": 6666,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400001,
+                            "Shared Read Blocks": 1,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 39987,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 139693,
+                    "Shared Read Blocks": 20255,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND (v.indexing->>'dimensions')::integer=$4\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "head",
+      "executionMs": [
+        332.609,
+        334.467,
+        338.553,
+        360.865,
+        329.734
+      ],
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Sort Method": "quicksort",
+        "Shared Hit Blocks": 13415,
+        "Shared Read Blocks": 13904,
+        "Temp Written Blocks": 45732,
+        "Plans": [
+          {
+            "Node Type": "Limit",
+            "Plan Rows": 5,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 13370,
+            "Shared Read Blocks": 13889,
+            "Temp Written Blocks": 45732,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 118,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 13370,
+                "Shared Read Blocks": 13889,
+                "Temp Written Blocks": 45732,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 118,
+                    "Actual Rows": 4,
+                    "Actual Loops": 2,
+                    "Sort Method": "top-N heapsort",
+                    "Shared Hit Blocks": 13370,
+                    "Shared Read Blocks": 13889,
+                    "Temp Written Blocks": 45732,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Join Type": "Inner",
+                        "Plan Rows": 118,
+                        "Actual Rows": 19994,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 13329,
+                        "Shared Read Blocks": 13879,
+                        "Temp Written Blocks": 45732,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "probe_heads",
+                            "Plan Rows": 23595,
+                            "Actual Rows": 19994,
+                            "Actual Loops": 2,
+                            "Rows Removed by Filter": 30006,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 2176,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Plan Rows": 208,
+                            "Actual Rows": 50000,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 13305,
+                            "Shared Read Blocks": 11695,
+                            "Temp Written Blocks": 44812,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_chunks",
+                                "Plan Rows": 208,
+                                "Actual Rows": 50000,
+                                "Actual Loops": 2,
+                                "Rows Removed by Filter": 0,
+                                "Shared Hit Blocks": 13305,
+                                "Shared Read Blocks": 11695,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 6987,
+            "Shared Read Blocks": 7252,
+            "Temp Written Blocks": 23152,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 6967,
+                "Shared Read Blocks": 7252,
+                "Temp Written Blocks": 23152,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 1,
+                    "Actual Rows": 5,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 6958,
+                    "Shared Read Blocks": 7241,
+                    "Temp Written Blocks": 23152,
+                    "Plans": [
+                      {
+                        "Node Type": "CTE Scan",
+                        "Plan Rows": 5,
+                        "Actual Rows": 5,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 6942,
+                        "Shared Read Blocks": 7237,
+                        "Temp Written Blocks": 23152
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 5,
+                        "Shared Hit Blocks": 16,
+                        "Shared Read Blocks": 4,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_document_versions_pkey",
+                    "Relation Name": "rag_document_versions",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 5,
+                    "Shared Hit Blocks": 9,
+                    "Shared Read Blocks": 11,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_documents_pkey",
+                "Relation Name": "rag_documents",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "WITH winners AS MATERIALIZED (\n SELECT d.id,d.active_version_id,c.start_offset,CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END AS distance\n FROM probe_heads d JOIN rag_chunks c ON c.version_id=d.active_version_id\n WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND d.model=$3 AND d.dimensions=$4 AND vector_dims(c.embedding)=$4\n ORDER BY distance,d.id,c.start_offset LIMIT $6)\n SELECT d.tenant_id AS \"tenantId\",d.knowledge_base_id AS \"knowledgeBaseId\",d.id AS \"documentId\",d.source_id AS \"sourceId\",v.revision::float8 AS revision,v.title,c.content AS text,json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n FROM winners w JOIN rag_documents d ON d.id=w.id JOIN rag_document_versions v ON v.id=w.active_version_id AND v.document_id=d.id JOIN rag_chunks c ON c.version_id=v.id AND c.start_offset=w.start_offset\n ORDER BY w.distance,w.id,w.start_offset"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-0-narrow",
+      "name": "projection",
+      "executionMs": [
+        67.189,
+        68.733,
+        76.418,
+        70.917,
+        66.793
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 112865,
+        "Shared Read Blocks": 27142,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 166,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 112865,
+            "Shared Read Blocks": 27142,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 83,
+                "Actual Rows": 5,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 112865,
+                "Shared Read Blocks": 27142,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Relation Name": "probe_active",
+                    "Plan Rows": 83,
+                    "Actual Rows": 13329,
+                    "Actual Loops": 3,
+                    "Rows Removed by Filter": 20004,
+                    "Shared Hit Blocks": 112734,
+                    "Shared Read Blocks": 27131,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "SELECT tenant_id AS \"tenantId\",knowledge_base_id AS \"knowledgeBaseId\",source_id AS \"sourceId\",document_id AS \"documentId\",revision::float8 AS revision,title,content AS text,json_build_object('start',start_offset,'end',end_offset) AS location\n FROM probe_active WHERE tenant_id=$1 AND knowledge_base_id=ANY($2::text[]) AND model=$3 AND dimensions=$4 AND vector_dims(embedding)=$4\n ORDER BY CASE WHEN vector_dims(embedding)=$4 THEN embedding <=> $5::vector END,document_id,start_offset LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "direct",
+      "executionMs": [
+        84.819,
+        77.618,
+        77.686,
+        77.537,
+        70.267
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 410722,
+        "Shared Read Blocks": 6475,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 410722,
+            "Shared Read Blocks": 6475,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2632,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 410722,
+                "Shared Read Blocks": 6475,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2632,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400194,
+                    "Shared Read Blocks": 6475,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 877,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400194,
+                        "Shared Read Blocks": 6475,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "direct_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 192,
+                            "Shared Read Blocks": 6475,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "direct_documents_pkey",
+                            "Relation Name": "direct_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "direct_chunks_pkey",
+                    "Relation Name": "direct_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2632,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 10528,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n      SELECT d.id AS \"documentId\", d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n        d.source_id AS \"sourceId\", v.revision::float8 AS revision, v.title, c.content AS text,\n        json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n      FROM direct_documents d JOIN direct_versions v ON v.id=d.active_id AND v.document_id=d.id\n        JOIN direct_chunks c ON c.version_id=v.id\n      WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND v.indexing->>'model'=$3\n        AND (v.indexing->>'dimensions')::integer=$4 AND vector_dims(c.embedding)=$4\n      ORDER BY CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END, d.id, c.start_offset\n      LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "original",
+      "executionMs": [
+        80.931,
+        85.716,
+        85.621,
+        87.082,
+        79.88
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 411072,
+        "Shared Read Blocks": 6131,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 411072,
+            "Shared Read Blocks": 6131,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2632,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 411072,
+                "Shared Read Blocks": 6131,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2632,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400544,
+                    "Shared Read Blocks": 6131,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 877,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400544,
+                        "Shared Read Blocks": 6131,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 542,
+                            "Shared Read Blocks": 6131,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2632,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 10528,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "bound",
+      "executionMs": [
+        79.445,
+        72.367,
+        77.643,
+        73.47,
+        76.783
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 411162,
+        "Shared Read Blocks": 6035,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 411162,
+            "Shared Read Blocks": 6035,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2632,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 411162,
+                "Shared Read Blocks": 6035,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2632,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400634,
+                    "Shared Read Blocks": 6035,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 877,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400634,
+                        "Shared Read Blocks": 6035,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 632,
+                            "Shared Read Blocks": 6035,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2632,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 10528,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "integer",
+      "executionMs": [
+        74.249,
+        72.874,
+        73.102,
+        72.742,
+        80.814
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 411258,
+        "Shared Read Blocks": 5939,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 411258,
+            "Shared Read Blocks": 5939,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2632,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 411258,
+                "Shared Read Blocks": 5939,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2632,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400730,
+                    "Shared Read Blocks": 5939,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 877,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400730,
+                        "Shared Read Blocks": 5939,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 728,
+                            "Shared Read Blocks": 5939,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2632,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 10528,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND (v.indexing->>'dimensions')::integer=$4\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "head",
+      "executionMs": [
+        10.997,
+        10.248,
+        10.749,
+        9.914,
+        14.084
+      ],
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Sort Method": "quicksort",
+        "Shared Hit Blocks": 10608,
+        "Shared Read Blocks": 1767,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Limit",
+            "Plan Rows": 5,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 10553,
+            "Shared Read Blocks": 1762,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 6,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 10553,
+                "Shared Read Blocks": 1762,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 6,
+                    "Actual Rows": 4,
+                    "Actual Loops": 2,
+                    "Sort Method": "top-N heapsort",
+                    "Shared Hit Blocks": 10553,
+                    "Shared Read Blocks": 1762,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 6,
+                        "Actual Rows": 1316,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 10534,
+                        "Shared Read Blocks": 1759,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "probe_heads",
+                            "Plan Rows": 1300,
+                            "Actual Rows": 1316,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 6,
+                            "Shared Read Blocks": 1758,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "probe_heads_tenant_id_knowledge_base_id_model_dimensions_idx",
+                                "Plan Rows": 2210,
+                                "Actual Rows": 2632,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 6,
+                                "Shared Read Blocks": 3,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2632,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 10528,
+                            "Shared Read Blocks": 1,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 6505,
+            "Shared Read Blocks": 1077,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 6485,
+                "Shared Read Blocks": 1077,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 1,
+                    "Actual Rows": 5,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 6470,
+                    "Shared Read Blocks": 1072,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "CTE Scan",
+                        "Plan Rows": 5,
+                        "Actual Rows": 5,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 6450,
+                        "Shared Read Blocks": 1072,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 5,
+                        "Shared Hit Blocks": 20,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_document_versions_pkey",
+                    "Relation Name": "rag_document_versions",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 5,
+                    "Shared Hit Blocks": 15,
+                    "Shared Read Blocks": 5,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_documents_pkey",
+                "Relation Name": "rag_documents",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "WITH winners AS MATERIALIZED (\n SELECT d.id,d.active_version_id,c.start_offset,CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END AS distance\n FROM probe_heads d JOIN rag_chunks c ON c.version_id=d.active_version_id\n WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND d.model=$3 AND d.dimensions=$4 AND vector_dims(c.embedding)=$4\n ORDER BY distance,d.id,c.start_offset LIMIT $6)\n SELECT d.tenant_id AS \"tenantId\",d.knowledge_base_id AS \"knowledgeBaseId\",d.id AS \"documentId\",d.source_id AS \"sourceId\",v.revision::float8 AS revision,v.title,c.content AS text,json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n FROM winners w JOIN rag_documents d ON d.id=w.id JOIN rag_document_versions v ON v.id=w.active_version_id AND v.document_id=d.id JOIN rag_chunks c ON c.version_id=v.id AND c.start_offset=w.start_offset\n ORDER BY w.distance,w.id,w.start_offset"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-wide",
+      "name": "projection",
+      "executionMs": [
+        8.477,
+        12.2,
+        15.734,
+        11.991,
+        8.437
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 8542,
+        "Shared Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 14,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 8542,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Relation Name": "probe_active",
+                "Plan Rows": 14,
+                "Actual Rows": 2632,
+                "Actual Loops": 1,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 8542,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Index Name": "probe_active_tenant_id_knowledge_base_id_model_dimensions_idx",
+                    "Plan Rows": 2767,
+                    "Actual Rows": 2632,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 6,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "SELECT tenant_id AS \"tenantId\",knowledge_base_id AS \"knowledgeBaseId\",source_id AS \"sourceId\",document_id AS \"documentId\",revision::float8 AS revision,title,content AS text,json_build_object('start',start_offset,'end',end_offset) AS location\n FROM probe_active WHERE tenant_id=$1 AND knowledge_base_id=ANY($2::text[]) AND model=$3 AND dimensions=$4 AND vector_dims(embedding)=$4\n ORDER BY CASE WHEN vector_dims(embedding)=$4 THEN embedding <=> $5::vector END,document_id,start_offset LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "direct",
+      "executionMs": [
+        72.237,
+        82.1,
+        71.218,
+        85.95,
+        65.837
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 408614,
+        "Shared Read Blocks": 6475,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 408614,
+            "Shared Read Blocks": 6475,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2105,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 408614,
+                "Shared Read Blocks": 6475,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2105,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 400194,
+                    "Shared Read Blocks": 6475,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 702,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 400194,
+                        "Shared Read Blocks": 6475,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "direct_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 192,
+                            "Shared Read Blocks": 6475,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "direct_documents_pkey",
+                            "Relation Name": "direct_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "direct_chunks_pkey",
+                    "Relation Name": "direct_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2105,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 8420,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n      SELECT d.id AS \"documentId\", d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n        d.source_id AS \"sourceId\", v.revision::float8 AS revision, v.title, c.content AS text,\n        json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n      FROM direct_documents d JOIN direct_versions v ON v.id=d.active_id AND v.document_id=d.id\n        JOIN direct_chunks c ON c.version_id=v.id\n      WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND v.indexing->>'model'=$3\n        AND (v.indexing->>'dimensions')::integer=$4 AND vector_dims(c.embedding)=$4\n      ORDER BY CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END, d.id, c.start_offset\n      LIMIT $6"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "original",
+      "executionMs": [
+        85.157,
+        80.883,
+        82.088,
+        86.04,
+        90.851
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 410589,
+        "Shared Read Blocks": 4506,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 410589,
+            "Shared Read Blocks": 4506,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2105,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 410589,
+                "Shared Read Blocks": 4506,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2105,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 402169,
+                    "Shared Read Blocks": 4506,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 702,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 402169,
+                        "Shared Read Blocks": 4506,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 2167,
+                            "Shared Read Blocks": 4506,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2105,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 8420,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "bound",
+      "executionMs": [
+        69.332,
+        75.924,
+        75.522,
+        71.464,
+        81.451
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 410679,
+        "Shared Read Blocks": 4410,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 410679,
+            "Shared Read Blocks": 4410,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2105,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 410679,
+                "Shared Read Blocks": 4410,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2105,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 402259,
+                    "Shared Read Blocks": 4410,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 702,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 402259,
+                        "Shared Read Blocks": 4410,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 2257,
+                            "Shared Read Blocks": 4410,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2105,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 8420,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "integer",
+      "executionMs": [
+        73.124,
+        76.259,
+        70.075,
+        68.228,
+        67.835
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 410775,
+        "Shared Read Blocks": 4314,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 410775,
+            "Shared Read Blocks": 4314,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 2105,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 410775,
+                "Shared Read Blocks": 4314,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Gather",
+                    "Plan Rows": 1,
+                    "Actual Rows": 2105,
+                    "Actual Loops": 1,
+                    "Workers Launched": 2,
+                    "Shared Hit Blocks": 402355,
+                    "Shared Read Blocks": 4314,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1,
+                        "Actual Rows": 702,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 402355,
+                        "Shared Read Blocks": 4314,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 1,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 2353,
+                            "Shared Read Blocks": 4314,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_documents_pkey",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1,
+                            "Actual Rows": 0,
+                            "Actual Loops": 100000,
+                            "Rows Removed by Filter": 1,
+                            "Shared Hit Blocks": 400002,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_chunks_pkey",
+                    "Relation Name": "rag_chunks",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 2105,
+                    "Rows Removed by Filter": 0,
+                    "Shared Hit Blocks": 8420,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND (v.indexing->>'dimensions')::integer=$4\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "head",
+      "executionMs": [
+        7.042,
+        9.017,
+        8.917,
+        7.103,
+        10.428
+      ],
+      "plan": {
+        "Node Type": "Sort",
+        "Plan Rows": 1,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Sort Method": "quicksort",
+        "Shared Hit Blocks": 9270,
+        "Shared Read Blocks": 782,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Limit",
+            "Plan Rows": 5,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Shared Hit Blocks": 9215,
+            "Shared Read Blocks": 777,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 6,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 9215,
+                "Shared Read Blocks": 777,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 6,
+                    "Actual Rows": 4,
+                    "Actual Loops": 2,
+                    "Sort Method": "top-N heapsort",
+                    "Shared Hit Blocks": 9215,
+                    "Shared Read Blocks": 777,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 6,
+                        "Actual Rows": 1052,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 9193,
+                        "Shared Read Blocks": 777,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "probe_heads",
+                            "Plan Rows": 1237,
+                            "Actual Rows": 1052,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 772,
+                            "Shared Read Blocks": 777,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "probe_heads_tenant_id_knowledge_base_id_model_dimensions_idx",
+                                "Plan Rows": 2103,
+                                "Actual Rows": 2105,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 5,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2105,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 8421,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 1,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 6612,
+            "Shared Read Blocks": 416,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Nested Loop",
+                "Join Type": "Inner",
+                "Plan Rows": 1,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Rows Removed by Join Filter": 0,
+                "Shared Hit Blocks": 6592,
+                "Shared Read Blocks": 416,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 1,
+                    "Actual Rows": 5,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 6577,
+                    "Shared Read Blocks": 411,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "CTE Scan",
+                        "Plan Rows": 5,
+                        "Actual Rows": 5,
+                        "Actual Loops": 1,
+                        "Shared Hit Blocks": 6557,
+                        "Shared Read Blocks": 411,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 5,
+                        "Shared Hit Blocks": 20,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  },
+                  {
+                    "Node Type": "Index Scan",
+                    "Index Name": "rag_document_versions_pkey",
+                    "Relation Name": "rag_document_versions",
+                    "Plan Rows": 1,
+                    "Actual Rows": 1,
+                    "Actual Loops": 5,
+                    "Shared Hit Blocks": 15,
+                    "Shared Read Blocks": 5,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_documents_pkey",
+                "Relation Name": "rag_documents",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "WITH winners AS MATERIALIZED (\n SELECT d.id,d.active_version_id,c.start_offset,CASE WHEN vector_dims(c.embedding)=$4 THEN c.embedding <=> $5::vector END AS distance\n FROM probe_heads d JOIN rag_chunks c ON c.version_id=d.active_version_id\n WHERE d.tenant_id=$1 AND d.knowledge_base_id=ANY($2::text[]) AND d.model=$3 AND d.dimensions=$4 AND vector_dims(c.embedding)=$4\n ORDER BY distance,d.id,c.start_offset LIMIT $6)\n SELECT d.tenant_id AS \"tenantId\",d.knowledge_base_id AS \"knowledgeBaseId\",d.id AS \"documentId\",d.source_id AS \"sourceId\",v.revision::float8 AS revision,v.title,c.content AS text,json_build_object('start',c.start_offset,'end',c.end_offset) AS location\n FROM winners w JOIN rag_documents d ON d.id=w.id JOIN rag_document_versions v ON v.id=w.active_version_id AND v.document_id=d.id JOIN rag_chunks c ON c.version_id=v.id AND c.start_offset=w.start_offset\n ORDER BY w.distance,w.id,w.start_offset"
+    },
+    {
+      "phase": "original schema",
+      "token": "load-1-narrow",
+      "name": "projection",
+      "executionMs": [
+        6.544,
+        9.32,
+        6.778,
+        9.56,
+        8.975
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 6231,
+        "Shared Read Blocks": 599,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Sort",
+            "Plan Rows": 11,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Sort Method": "top-N heapsort",
+            "Shared Hit Blocks": 6231,
+            "Shared Read Blocks": 599,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Bitmap Heap Scan",
+                "Relation Name": "probe_active",
+                "Plan Rows": 11,
+                "Actual Rows": 2105,
+                "Actual Loops": 1,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 6231,
+                "Shared Read Blocks": 599,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Index Scan",
+                    "Index Name": "probe_active_tenant_id_knowledge_base_id_model_dimensions_idx",
+                    "Plan Rows": 2216,
+                    "Actual Rows": 2105,
+                    "Actual Loops": 1,
+                    "Shared Hit Blocks": 5,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "SELECT tenant_id AS \"tenantId\",knowledge_base_id AS \"knowledgeBaseId\",source_id AS \"sourceId\",document_id AS \"documentId\",revision::float8 AS revision,title,content AS text,json_build_object('start',start_offset,'end',end_offset) AS location\n FROM probe_active WHERE tenant_id=$1 AND knowledge_base_id=ANY($2::text[]) AND model=$3 AND dimensions=$4 AND vector_dims(embedding)=$4\n ORDER BY CASE WHEN vector_dims(embedding)=$4 THEN embedding <=> $5::vector END,document_id,start_offset LIMIT $6"
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-0-wide",
+      "name": "original",
+      "executionMs": [
+        102.048,
+        100.514,
+        101.56,
+        103.323,
+        92.172
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9919,
+        "Shared Read Blocks": 24374,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 41544,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 9919,
+            "Shared Read Blocks": 24374,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 20772,
+                "Actual Rows": 4,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 9919,
+                "Shared Read Blocks": 24374,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 20772,
+                    "Actual Rows": 16667,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 9817,
+                    "Shared Read Blocks": 24374,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 41667,
+                        "Actual Rows": 33333,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 3481,
+                        "Shared Read Blocks": 21519,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 20772,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 6272,
+                        "Shared Read Blocks": 2855,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Join Type": "Inner",
+                            "Plan Rows": 20772,
+                            "Actual Rows": 16667,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 6272,
+                            "Shared Read Blocks": 2855,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_document_versions",
+                                "Plan Rows": 41667,
+                                "Actual Rows": 33333,
+                                "Actual Loops": 3,
+                                "Rows Removed by Filter": 0,
+                                "Shared Hit Blocks": 3812,
+                                "Shared Read Blocks": 2855,
+                                "Temp Written Blocks": 0
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Plan Rows": 29325,
+                                "Actual Rows": 16667,
+                                "Actual Loops": 3,
+                                "Shared Hit Blocks": 2460,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "rag_documents",
+                                    "Plan Rows": 29325,
+                                    "Actual Rows": 16667,
+                                    "Actual Loops": 3,
+                                    "Rows Removed by Filter": 16667,
+                                    "Shared Hit Blocks": 2460,
+                                    "Shared Read Blocks": 0,
+                                    "Temp Written Blocks": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-0-wide",
+      "name": "bound",
+      "executionMs": [
+        144.953,
+        83.954,
+        85.857,
+        86.966,
+        85.388
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9727,
+        "Shared Read Blocks": 24566,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 41544,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 9727,
+            "Shared Read Blocks": 24566,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 20772,
+                "Actual Rows": 4,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 9727,
+                "Shared Read Blocks": 24566,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Hash Join",
+                    "Join Type": "Inner",
+                    "Plan Rows": 20772,
+                    "Actual Rows": 16667,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 9625,
+                    "Shared Read Blocks": 24566,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Seq Scan",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 41667,
+                        "Actual Rows": 33333,
+                        "Actual Loops": 3,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 3385,
+                        "Shared Read Blocks": 21615,
+                        "Temp Written Blocks": 0
+                      },
+                      {
+                        "Node Type": "Hash",
+                        "Plan Rows": 20772,
+                        "Actual Rows": 16667,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 6176,
+                        "Shared Read Blocks": 2951,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Hash Join",
+                            "Join Type": "Inner",
+                            "Plan Rows": 20772,
+                            "Actual Rows": 16667,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 6176,
+                            "Shared Read Blocks": 2951,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_document_versions",
+                                "Plan Rows": 41667,
+                                "Actual Rows": 33333,
+                                "Actual Loops": 3,
+                                "Rows Removed by Filter": 0,
+                                "Shared Hit Blocks": 3716,
+                                "Shared Read Blocks": 2951,
+                                "Temp Written Blocks": 0
+                              },
+                              {
+                                "Node Type": "Hash",
+                                "Plan Rows": 29325,
+                                "Actual Rows": 16667,
+                                "Actual Loops": 3,
+                                "Shared Hit Blocks": 2460,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0,
+                                "Plans": [
+                                  {
+                                    "Node Type": "Seq Scan",
+                                    "Relation Name": "rag_documents",
+                                    "Plan Rows": 29325,
+                                    "Actual Rows": 16667,
+                                    "Actual Loops": 3,
+                                    "Rows Removed by Filter": 16667,
+                                    "Shared Hit Blocks": 2460,
+                                    "Shared Read Blocks": 0,
+                                    "Temp Written Blocks": 0
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-0-narrow",
+      "name": "original",
+      "executionMs": [
+        117.067,
+        116.76,
+        124.459,
+        115.001,
+        114.893
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 139789,
+        "Shared Read Blocks": 29396,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 33152,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 139789,
+            "Shared Read Blocks": 29396,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 16576,
+                "Actual Rows": 5,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 139789,
+                "Shared Read Blocks": 29396,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 16576,
+                    "Actual Rows": 13329,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 139748,
+                    "Shared Read Blocks": 29393,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Join Type": "Inner",
+                        "Plan Rows": 16576,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 56,
+                        "Shared Read Blocks": 9135,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 41667,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Plan Rows": 23402,
+                            "Actual Rows": 13329,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 2460,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_documents",
+                                "Plan Rows": 23402,
+                                "Actual Rows": 13329,
+                                "Actual Loops": 3,
+                                "Rows Removed by Filter": 20004,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 2460,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 39987,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 139692,
+                        "Shared Read Blocks": 20258,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-0-narrow",
+      "name": "bound",
+      "executionMs": [
+        108.164,
+        110.274,
+        114.225,
+        111.219,
+        112.824
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 139789,
+        "Shared Read Blocks": 29396,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Gather Merge",
+            "Plan Rows": 33152,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Workers Launched": 2,
+            "Shared Hit Blocks": 139789,
+            "Shared Read Blocks": 29396,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Plan Rows": 16576,
+                "Actual Rows": 4,
+                "Actual Loops": 3,
+                "Sort Method": "top-N heapsort",
+                "Shared Hit Blocks": 139789,
+                "Shared Read Blocks": 29396,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Join Type": "Inner",
+                    "Plan Rows": 16576,
+                    "Actual Rows": 13329,
+                    "Actual Loops": 3,
+                    "Shared Hit Blocks": 139748,
+                    "Shared Read Blocks": 29393,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Hash Join",
+                        "Join Type": "Inner",
+                        "Plan Rows": 16576,
+                        "Actual Rows": 13329,
+                        "Actual Loops": 3,
+                        "Shared Hit Blocks": 56,
+                        "Shared Read Blocks": 9135,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Seq Scan",
+                            "Relation Name": "rag_document_versions",
+                            "Plan Rows": 41667,
+                            "Actual Rows": 33333,
+                            "Actual Loops": 3,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 6667,
+                            "Temp Written Blocks": 0
+                          },
+                          {
+                            "Node Type": "Hash",
+                            "Plan Rows": 23402,
+                            "Actual Rows": 13329,
+                            "Actual Loops": 3,
+                            "Shared Hit Blocks": 0,
+                            "Shared Read Blocks": 2460,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Seq Scan",
+                                "Relation Name": "rag_documents",
+                                "Plan Rows": 23402,
+                                "Actual Rows": 13329,
+                                "Actual Loops": 3,
+                                "Rows Removed by Filter": 20004,
+                                "Shared Hit Blocks": 0,
+                                "Shared Read Blocks": 2460,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Index Name": "rag_chunks_pkey",
+                        "Relation Name": "rag_chunks",
+                        "Plan Rows": 1,
+                        "Actual Rows": 1,
+                        "Actual Loops": 39987,
+                        "Rows Removed by Filter": 0,
+                        "Shared Hit Blocks": 139692,
+                        "Shared Read Blocks": 20258,
+                        "Temp Written Blocks": 0
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-1-wide",
+      "name": "original",
+      "executionMs": [
+        11.209,
+        10.856,
+        11.548,
+        11.569,
+        10.902
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 12037,
+        "Shared Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 2587,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 12037,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 2587,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 12017,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 1522,
+                    "Actual Rows": 24,
+                    "Actual Loops": 2,
+                    "Sort Method": "quicksort",
+                    "Shared Hit Blocks": 12017,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1522,
+                        "Actual Rows": 1316,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 11995,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1522,
+                            "Actual Rows": 1316,
+                            "Actual Loops": 2,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 1466,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "rag_documents_tenant_id_knowledge_base_id_source_id_key",
+                                "Plan Rows": 2587,
+                                "Actual Rows": 2632,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 36,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2632,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 10529,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_document_versions_pkey",
+                "Relation Name": "rag_document_versions",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-1-wide",
+      "name": "bound",
+      "executionMs": [
+        10.165,
+        9.552,
+        11.366,
+        11.58,
+        9.849
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 12037,
+        "Shared Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 2587,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 12037,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 2587,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 12017,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 1522,
+                    "Actual Rows": 20,
+                    "Actual Loops": 2,
+                    "Sort Method": "quicksort",
+                    "Shared Hit Blocks": 12017,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1522,
+                        "Actual Rows": 1316,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 11995,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1522,
+                            "Actual Rows": 1316,
+                            "Actual Loops": 2,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 1466,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "rag_documents_tenant_id_knowledge_base_id_source_id_key",
+                                "Plan Rows": 2587,
+                                "Actual Rows": 2632,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 36,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2632,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 10529,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_document_versions_pkey",
+                "Relation Name": "rag_document_versions",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-1-narrow",
+      "name": "original",
+      "executionMs": [
+        8.413,
+        9.699,
+        9.104,
+        9.49,
+        8.703
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9922,
+        "Shared Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 2064,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 9922,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 2064,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 9902,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 1214,
+                    "Actual Rows": 20,
+                    "Actual Loops": 2,
+                    "Sort Method": "quicksort",
+                    "Shared Hit Blocks": 9902,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1214,
+                        "Actual Rows": 1052,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 9880,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1214,
+                            "Actual Rows": 1052,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 1459,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "rag_documents_tenant_id_knowledge_base_id_source_id_key",
+                                "Plan Rows": 2064,
+                                "Actual Rows": 2105,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 30,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2105,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 8421,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_document_versions_pkey",
+                "Relation Name": "rag_document_versions",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = to_jsonb($4::integer)\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    },
+    {
+      "phase": "expression statistics",
+      "token": "load-1-narrow",
+      "name": "bound",
+      "executionMs": [
+        9.72,
+        8.917,
+        9.501,
+        10.82,
+        9.922
+      ],
+      "plan": {
+        "Node Type": "Limit",
+        "Plan Rows": 5,
+        "Actual Rows": 5,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 9922,
+        "Shared Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Nested Loop",
+            "Join Type": "Inner",
+            "Plan Rows": 2064,
+            "Actual Rows": 5,
+            "Actual Loops": 1,
+            "Rows Removed by Join Filter": 0,
+            "Shared Hit Blocks": 9922,
+            "Shared Read Blocks": 0,
+            "Temp Written Blocks": 0,
+            "Plans": [
+              {
+                "Node Type": "Gather Merge",
+                "Plan Rows": 2064,
+                "Actual Rows": 5,
+                "Actual Loops": 1,
+                "Workers Launched": 1,
+                "Shared Hit Blocks": 9902,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Plan Rows": 1214,
+                    "Actual Rows": 24,
+                    "Actual Loops": 2,
+                    "Sort Method": "quicksort",
+                    "Shared Hit Blocks": 9902,
+                    "Shared Read Blocks": 0,
+                    "Temp Written Blocks": 0,
+                    "Plans": [
+                      {
+                        "Node Type": "Nested Loop",
+                        "Join Type": "Inner",
+                        "Plan Rows": 1214,
+                        "Actual Rows": 1052,
+                        "Actual Loops": 2,
+                        "Shared Hit Blocks": 9880,
+                        "Shared Read Blocks": 0,
+                        "Temp Written Blocks": 0,
+                        "Plans": [
+                          {
+                            "Node Type": "Bitmap Heap Scan",
+                            "Relation Name": "rag_documents",
+                            "Plan Rows": 1214,
+                            "Actual Rows": 1052,
+                            "Actual Loops": 2,
+                            "Shared Hit Blocks": 1459,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0,
+                            "Plans": [
+                              {
+                                "Node Type": "Bitmap Index Scan",
+                                "Index Name": "rag_documents_tenant_id_knowledge_base_id_source_id_key",
+                                "Plan Rows": 2064,
+                                "Actual Rows": 2105,
+                                "Actual Loops": 1,
+                                "Shared Hit Blocks": 30,
+                                "Shared Read Blocks": 0,
+                                "Temp Written Blocks": 0
+                              }
+                            ]
+                          },
+                          {
+                            "Node Type": "Index Scan",
+                            "Index Name": "rag_chunks_pkey",
+                            "Relation Name": "rag_chunks",
+                            "Plan Rows": 1,
+                            "Actual Rows": 1,
+                            "Actual Loops": 2105,
+                            "Rows Removed by Filter": 0,
+                            "Shared Hit Blocks": 8421,
+                            "Shared Read Blocks": 0,
+                            "Temp Written Blocks": 0
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Node Type": "Index Scan",
+                "Index Name": "rag_document_versions_pkey",
+                "Relation Name": "rag_document_versions",
+                "Plan Rows": 1,
+                "Actual Rows": 1,
+                "Actual Loops": 5,
+                "Rows Removed by Filter": 0,
+                "Shared Hit Blocks": 20,
+                "Shared Read Blocks": 0,
+                "Temp Written Blocks": 0
+              }
+            ]
+          }
+        ]
+      },
+      "sql": "\n    SELECT d.tenant_id AS \"tenantId\", d.knowledge_base_id AS \"knowledgeBaseId\",\n           d.source_id AS \"sourceId\", d.id AS \"documentId\",\n           v.revision::double precision AS revision, v.title, c.content AS text,\n           json_build_object('start', c.start_offset, 'end', c.end_offset) AS location\n      FROM rag_documents d\n      JOIN rag_document_versions v ON v.id = d.active_version_id AND v.document_id = d.id\n      JOIN rag_chunks c ON c.version_id = v.id\n     WHERE d.tenant_id = $1 AND d.knowledge_base_id = ANY($2::text[])\n       AND v.indexing->>'model' = $3 AND v.indexing->'dimensions' = $7::jsonb\n       AND vector_dims(c.embedding) = $4\n     ORDER BY CASE WHEN vector_dims(c.embedding) = $4 THEN c.embedding <=> $5::vector END,\n              d.id, c.start_offset\n     LIMIT $6\n  "
+    }
+  ],
+  "ranksChecked": 32
+}

@@ -1,0 +1,6 @@
+.runtime/
+__pycache__/
+
+# Per-request load traces and temporary files from report generation
+/results/*/raw/
+/results/**/*.tmp

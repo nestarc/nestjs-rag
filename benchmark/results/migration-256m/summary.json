@@ -1,0 +1,5062 @@
+{
+  "metadata": {
+    "profile": {
+      "name": "representative",
+      "warmupSec": 120,
+      "seconds": 300,
+      "trials": 1
+    },
+    "modelInfo": {
+      "repository": "Xenova/multilingual-e5-small",
+      "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+      "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+      "dimensions": 384,
+      "pooling": "attention-mask mean, L2 normalized",
+      "runtime": {
+        "provider": "CPUExecutionProvider",
+        "onnxruntime": "1.23.2",
+        "tokenizers": "0.22.1",
+        "numpy": "2.3.5",
+        "python": "3.13.9",
+        "sha256": {
+          "model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+          "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        "intraOpThreads": 2,
+        "interOpThreads": 1
+      }
+    },
+    "indexing": {
+      "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+      "dimensions": 384,
+      "chunkSize": 800
+    },
+    "startedAt": "2026-12-03T12:01:19.319Z",
+    "node": "v24.23.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "logicalCpuCount": 10,
+    "totalHostMemory": 17179869184,
+    "db": {
+      "postgres": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "pgvector": "0.8.7"
+    },
+    "hashes": {
+      "../package-lock.json": "e94ac5c24bc52bf1f082103504825057bdc023d4f02d5fddd9a17f3abba52f57",
+      ".runtime/nestarc-rag-0.1.0.tgz": "13023a420757fecd7581d9efd8be02dd1965751979811cfbaaef957192faf216",
+      "run.mjs": "07c728fca883b7eefea42a2e8bdc8a5bc8a02d92dfd1102b1d86a77a63011be4",
+      "embedder.mjs": "ff55c6cde2b370b8f8744e49330dfd50451068558ab7e1b343856d85dc9c1d59",
+      "e5_worker.py": "d2189ad6637eae87a2acca6e0ad1ec57e9a0268fa28eb1d0ba3418cff398a064",
+      "host.mjs": "924daba6c66e0918be908f2706156e6595053fe011f5d6d1c7d1c749d57bfbe9",
+      "direct.mjs": "0178b6df841d3a8f359937286e7ec255363caa7914b8a1bbc6a9347e85ae7353",
+      "package-adapter.mjs": "9a6f80ae6e96fce41c355babede4c5750c9de2de2072f47197d2b0d2f33d2b7d",
+      "load.mjs": "436cd4e6aedcdf9903d7c0ac3f0d1babb360acc05a79b83f3d6b4034c426e36f",
+      "load-worker.mjs": "1b973535bc225719846a9add4abfde4e2a17e65e2a0c83b705d331aca7e2d529"
+    },
+    "repositoryHead": "916018af45188e41afc447b2e86655a878b83d8d",
+    "maxPool": 8,
+    "queueConcurrency": 2,
+    "traceRotationPerTrial": 73,
+    "finishedAt": "2026-12-03T12:38:52.134Z",
+    "snapshots": {
+      "a100000": {
+        "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 10013
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 39987
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          }
+        ],
+        "prototypes": 128,
+        "count": 100000
+      },
+      "b100000": {
+        "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+        "groups": [
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "restricted",
+            "chunks": 10013
+          },
+          {
+            "tenant_id": "bench-load-0",
+            "knowledge_base_id": "support",
+            "chunks": 39987
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-1",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-10",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-11",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-12",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-13",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-14",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-15",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-16",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-17",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-18",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-19",
+            "knowledge_base_id": "support",
+            "chunks": 2104
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-2",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-3",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-4",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-5",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-6",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-7",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-8",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "restricted",
+            "chunks": 527
+          },
+          {
+            "tenant_id": "bench-load-9",
+            "knowledge_base_id": "support",
+            "chunks": 2105
+          }
+        ],
+        "prototypes": 128,
+        "count": 100000
+      }
+    },
+    "qualityFixtureSha256": "96f21f00b999c586da38bf5051b4ba05c16395dfbc1654ceabcabdb38b7d0676",
+    "qualitySource": "Fictional Korean support policies, authored queries, and contemporaneously assigned answer spans. No real tickets or independent human labels."
+  },
+  "costs": {
+    "A": {
+      "lines": 225,
+      "agentSeconds": 80,
+      "initialImplementationUtc": [
+        "2026-12-02T11:23:51Z",
+        "2026-12-02T11:25:11Z"
+      ],
+      "scope": "215 physical lines in direct.mjs, plus the seven-line Nest factory and three exclusive imports in host.mjs. The recorded agent interval covers direct.mjs through its syntax check only."
+    },
+    "B": {
+      "lines": 16,
+      "agentSeconds": 16,
+      "initialImplementationUtc": [
+        "2026-12-02T11:24:43Z",
+        "2026-12-02T11:24:59Z"
+      ],
+      "scope": "15 physical lines in package-adapter.mjs and one exclusive import in host.mjs. The recorded agent interval covers package-adapter.mjs through its syntax check only."
+    },
+    "commonHostLines": 171,
+    "humanHours": null,
+    "note": "Parallel AI implementations with access to the repository. The shared queue, test suite, troubleshooting, fixture preparation, integration and review are outside the two initial intervals. This is not a blinded human labor-cost study."
+  },
+  "acceptance": {
+    "A": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    },
+    "B": {
+      "passed": true,
+      "checks": [
+        {
+          "id": "tenant-and-knowledge-base-scopes-and-citations",
+          "passed": true
+        },
+        {
+          "id": "idempotent-submission-and-queue-dispatch-recovery",
+          "passed": true
+        },
+        {
+          "id": "failed-replacement-keeps-complete-active-version-and-explicit-retry",
+          "passed": true
+        },
+        {
+          "id": "superseded-delivery-cannot-replace-newer-revision",
+          "passed": true
+        },
+        {
+          "id": "deletion-survives-late-completion-and-redelivery",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "quality": {
+    "A": {
+      "answerable": 60,
+      "hits": 53,
+      "hitAt5": 0.8833333333333333,
+      "unanswerable": 16,
+      "unanswerableNonempty": 16,
+      "emptyGrant": 2,
+      "emptyCorrect": 2,
+      "compound": 4,
+      "compoundHits": 3,
+      "violations": 0,
+      "errors": 0,
+      "bySplit": {
+        "development": {
+          "answerable": 20,
+          "hits": 19,
+          "hitAt5": 0.95,
+          "unanswerable": 4,
+          "unanswerableNonempty": 4,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "final": {
+          "answerable": 60,
+          "hits": 53,
+          "hitAt5": 0.8833333333333333,
+          "unanswerable": 16,
+          "unanswerableNonempty": 16,
+          "emptyGrant": 2,
+          "emptyCorrect": 2,
+          "compound": 4,
+          "compoundHits": 3,
+          "violations": 0,
+          "errors": 0
+        }
+      },
+      "byTopic": {
+        "refund": {
+          "answerable": 12,
+          "hits": 9,
+          "hitAt5": 0.75,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "shipping": {
+          "answerable": 12,
+          "hits": 12,
+          "hitAt5": 1,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "plan": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "account": {
+          "answerable": 12,
+          "hits": 10,
+          "hitAt5": 0.8333333333333334,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "billing": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        }
+      }
+    },
+    "B": {
+      "answerable": 60,
+      "hits": 53,
+      "hitAt5": 0.8833333333333333,
+      "unanswerable": 16,
+      "unanswerableNonempty": 16,
+      "emptyGrant": 2,
+      "emptyCorrect": 2,
+      "compound": 4,
+      "compoundHits": 3,
+      "violations": 0,
+      "errors": 0,
+      "bySplit": {
+        "development": {
+          "answerable": 20,
+          "hits": 19,
+          "hitAt5": 0.95,
+          "unanswerable": 4,
+          "unanswerableNonempty": 4,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "final": {
+          "answerable": 60,
+          "hits": 53,
+          "hitAt5": 0.8833333333333333,
+          "unanswerable": 16,
+          "unanswerableNonempty": 16,
+          "emptyGrant": 2,
+          "emptyCorrect": 2,
+          "compound": 4,
+          "compoundHits": 3,
+          "violations": 0,
+          "errors": 0
+        }
+      },
+      "byTopic": {
+        "refund": {
+          "answerable": 12,
+          "hits": 9,
+          "hitAt5": 0.75,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "shipping": {
+          "answerable": 12,
+          "hits": 12,
+          "hitAt5": 1,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "plan": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        },
+        "account": {
+          "answerable": 12,
+          "hits": 10,
+          "hitAt5": 0.8333333333333334,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 1,
+          "compoundHits": 1,
+          "violations": 0,
+          "errors": 0
+        },
+        "billing": {
+          "answerable": 12,
+          "hits": 11,
+          "hitAt5": 0.9166666666666666,
+          "unanswerable": 0,
+          "unanswerableNonempty": 0,
+          "emptyGrant": 0,
+          "emptyCorrect": 0,
+          "compound": 0,
+          "compoundHits": 0,
+          "violations": 0,
+          "errors": 0
+        }
+      }
+    }
+  },
+  "pairedQuality": {
+    "total": 60,
+    "bothHit": [
+      "refund/gift",
+      "refund/bank",
+      "refund/defect",
+      "refund/digital",
+      "refund/custom",
+      "refund/sale",
+      "refund/points",
+      "refund/pickup",
+      "refund/window",
+      "shipping/address",
+      "shipping/island",
+      "shipping/tracking",
+      "shipping/weekend",
+      "shipping/combine",
+      "shipping/split",
+      "shipping/missing",
+      "shipping/recipient",
+      "shipping/intl",
+      "shipping/change",
+      "shipping/military",
+      "shipping/gate",
+      "plan/upgrade",
+      "plan/downgrade",
+      "plan/seat",
+      "plan/family",
+      "plan/legacy",
+      "plan/appstore",
+      "plan/owner",
+      "plan/carry",
+      "plan/suspend",
+      "plan/student",
+      "plan/cancel",
+      "account/otp",
+      "account/email",
+      "account/lock",
+      "account/session",
+      "account/transfer",
+      "account/merge",
+      "account/nickname",
+      "account/phone",
+      "account/rejoin",
+      "account/mail",
+      "billing/invoice",
+      "billing/cash",
+      "billing/duplicate",
+      "billing/tax",
+      "billing/saved",
+      "billing/giftcard",
+      "billing/vatname",
+      "billing/limit",
+      "billing/proof",
+      "billing/date",
+      "billing/noauth"
+    ],
+    "onlyA": [],
+    "onlyB": [],
+    "neitherHit": [
+      "refund/annual",
+      "refund/opened",
+      "refund/postage",
+      "plan/pause",
+      "account/reset",
+      "account/backup",
+      "billing/instalment"
+    ],
+    "sameFinalRanks": 82,
+    "totalFinalQuestions": 82,
+    "difference": 0,
+    "tangoOneSided95Lower": -0.043146798593270294,
+    "confidenceIntervalScope": "Synthetic final fixture only; generalisation to real support traffic requires independent labelled inquiries."
+  },
+  "performance": [
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "live",
+      "mixed": false,
+      "warmupSec": 120,
+      "seconds": 300,
+      "trials": 1,
+      "A": {
+        "scheduled": 6000,
+        "sent": 6000,
+        "success": 4311,
+        "errors": 0,
+        "timeouts": 1689,
+        "dropped": 0,
+        "p50": 2621.342,
+        "p95": 4807.429,
+        "p99": 4982.988,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0.2815
+      },
+      "B": {
+        "scheduled": 6000,
+        "sent": 5999,
+        "success": 5999,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 1,
+        "p50": 113.536,
+        "p95": 155.332,
+        "p99": 181.992,
+        "submittedUpdates": 0,
+        "readyUpdates": 0,
+        "medianTimeToReadyMs": null,
+        "worstFailureRate": 0.00016666666666666666
+      },
+      "medianPairedP95Ratio": 0.03231082559929642,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-03T12:10:38.029Z",
+            "elapsedMs": 424951.978,
+            "warmupSec": 120,
+            "seconds": 300,
+            "trial": 1,
+            "rawFile": "raw/100000-live-search-20-1-A.jsonl.gz",
+            "scheduled": 6000,
+            "sent": 6000,
+            "success": 4311,
+            "errors": 0,
+            "timeouts": 1689,
+            "dropped": 0,
+            "failureRate": 0.2815,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 14.37,
+            "p50": 2621.342,
+            "p95": 4807.429,
+            "p99": 4982.988,
+            "components": {
+              "embedMs": {
+                "n": 4311,
+                "p50": 10.998,
+                "p95": 24.241,
+                "p99": 35.837
+              },
+              "poolMs": {
+                "n": 4311,
+                "p50": 2258.774,
+                "p95": 4505.125,
+                "p99": 4750.912
+              },
+              "sqlMs": {
+                "n": 4311,
+                "p50": 367.065,
+                "p95": 790.77,
+                "p99": 900.97
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.6,
+              "p95": 2.468,
+              "p99": 4.839
+            },
+            "failedLatencyMs": {
+              "p50": 5001.41,
+              "p95": 5005.443,
+              "p99": 5010.921
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 3646.221394
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": false,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-03T12:17:44.140Z",
+            "elapsedMs": 420021.876,
+            "warmupSec": 120,
+            "seconds": 300,
+            "trial": 1,
+            "rawFile": "raw/100000-live-search-20-1-B.jsonl.gz",
+            "scheduled": 6000,
+            "sent": 5999,
+            "success": 5999,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 1,
+            "failureRate": 0.00016666666666666666,
+            "offeredRps": 20,
+            "sentRps": 19.996666666666666,
+            "successRps": 19.996666666666666,
+            "p50": 113.536,
+            "p95": 155.332,
+            "p99": 181.992,
+            "components": {
+              "embedMs": {
+                "n": 5999,
+                "p50": 6.654,
+                "p95": 10.889,
+                "p99": 15.868
+              },
+              "poolMs": {
+                "n": 5999,
+                "p50": 0.023,
+                "p95": 0.038,
+                "p99": 0.066
+              },
+              "sqlMs": {
+                "n": 5999,
+                "p50": 106.639,
+                "p95": 144.449,
+                "p99": 170.212
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.687,
+              "p95": 3.76,
+              "p99": 6.946
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [],
+            "pgContainerCpuSeconds": 1676.204127
+          },
+          "p95Ratio": 0.03231082559929642
+        }
+      ]
+    },
+    {
+      "count": 100000,
+      "rate": 20,
+      "mode": "live",
+      "mixed": true,
+      "warmupSec": 120,
+      "seconds": 300,
+      "trials": 1,
+      "A": {
+        "scheduled": 6000,
+        "sent": 6000,
+        "success": 6,
+        "errors": 0,
+        "timeouts": 5994,
+        "dropped": 0,
+        "p50": 4984.586,
+        "p95": 5000.581,
+        "p99": 5000.581,
+        "submittedUpdates": 150,
+        "readyUpdates": 26,
+        "medianTimeToReadyMs": 32763,
+        "worstFailureRate": 0.999
+      },
+      "B": {
+        "scheduled": 6000,
+        "sent": 6000,
+        "success": 6000,
+        "errors": 0,
+        "timeouts": 0,
+        "dropped": 0,
+        "p50": 101.085,
+        "p95": 158.431,
+        "p99": 194.51,
+        "submittedUpdates": 150,
+        "readyUpdates": 150,
+        "medianTimeToReadyMs": 64,
+        "worstFailureRate": 0
+      },
+      "medianPairedP95Ratio": 0.03168251849135131,
+      "pairs": [
+        {
+          "trial": 1,
+          "A": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "A",
+            "startedAt": "2026-12-03T12:31:46.091Z",
+            "elapsedMs": 424928.648,
+            "warmupSec": 120,
+            "seconds": 300,
+            "trial": 1,
+            "rawFile": "raw/100000-live-mixed-20-1-A.jsonl.gz",
+            "scheduled": 6000,
+            "sent": 6000,
+            "success": 6,
+            "errors": 0,
+            "timeouts": 5994,
+            "dropped": 0,
+            "failureRate": 0.999,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 0.02,
+            "p50": 4984.586,
+            "p95": 5000.581,
+            "p99": 5000.581,
+            "components": {
+              "embedMs": {
+                "n": 6,
+                "p50": 7.683,
+                "p95": 34.906,
+                "p99": 34.906
+              },
+              "poolMs": {
+                "n": 6,
+                "p50": 4773.425,
+                "p95": 4812.7,
+                "p99": 4812.7
+              },
+              "sqlMs": {
+                "n": 6,
+                "p50": 183.885,
+                "p95": 219.532,
+                "p99": 219.532
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.633,
+              "p95": 1.778,
+              "p99": 5.268
+            },
+            "failedLatencyMs": {
+              "p50": 5001.168,
+              "p95": 5004.153,
+              "p99": 5007.432
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:46.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 77
+                },
+                "finishedAt": "2026-12-03T12:31:46.169Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:48.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 594
+                },
+                "finishedAt": "2026-12-03T12:31:48.686Z"
+              },
+              {
+                "index": 2,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:50.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 1449
+                },
+                "finishedAt": "2026-12-03T12:31:51.541Z"
+              },
+              {
+                "index": 3,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:52.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 3773
+                },
+                "finishedAt": "2026-12-03T12:31:55.864Z"
+              },
+              {
+                "index": 4,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:54.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 4005
+                },
+                "finishedAt": "2026-12-03T12:31:58.098Z"
+              },
+              {
+                "index": 5,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:56.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 3100
+                },
+                "finishedAt": "2026-12-03T12:31:59.195Z"
+              },
+              {
+                "index": 6,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:31:58.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 3298
+                },
+                "finishedAt": "2026-12-03T12:32:01.392Z"
+              },
+              {
+                "index": 7,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:00.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 5768
+                },
+                "finishedAt": "2026-12-03T12:32:05.860Z"
+              },
+              {
+                "index": 8,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:02.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 4891
+                },
+                "finishedAt": "2026-12-03T12:32:06.984Z"
+              },
+              {
+                "index": 9,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:04.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 7956
+                },
+                "finishedAt": "2026-12-03T12:32:12.048Z"
+              },
+              {
+                "index": 10,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:06.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 8483
+                },
+                "finishedAt": "2026-12-03T12:32:14.575Z"
+              },
+              {
+                "index": 11,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:08.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 6513
+                },
+                "finishedAt": "2026-12-03T12:32:14.606Z"
+              },
+              {
+                "index": 12,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:10.094Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 9418
+                },
+                "finishedAt": "2026-12-03T12:32:19.512Z"
+              },
+              {
+                "index": 13,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:12.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 9786
+                },
+                "finishedAt": "2026-12-03T12:32:21.878Z"
+              },
+              {
+                "index": 14,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:14.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 10405
+                },
+                "finishedAt": "2026-12-03T12:32:24.497Z"
+              },
+              {
+                "index": 15,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:16.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 10964
+                },
+                "finishedAt": "2026-12-03T12:32:27.057Z"
+              },
+              {
+                "index": 16,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:18.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 11649
+                },
+                "finishedAt": "2026-12-03T12:32:29.741Z"
+              },
+              {
+                "index": 17,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:20.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 12552
+                },
+                "finishedAt": "2026-12-03T12:32:32.645Z"
+              },
+              {
+                "index": 18,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:22.094Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 17294
+                },
+                "finishedAt": "2026-12-03T12:32:39.388Z"
+              },
+              {
+                "index": 19,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:24.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 18004
+                },
+                "finishedAt": "2026-12-03T12:32:42.097Z"
+              },
+              {
+                "index": 20,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:26.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 18717
+                },
+                "finishedAt": "2026-12-03T12:32:44.810Z"
+              },
+              {
+                "index": 21,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:28.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 24080
+                },
+                "finishedAt": "2026-12-03T12:32:52.172Z"
+              },
+              {
+                "index": 22,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:30.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 24970
+                },
+                "finishedAt": "2026-12-03T12:32:55.063Z"
+              },
+              {
+                "index": 23,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:32.092Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:53.023Z"
+              },
+              {
+                "index": 24,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:34.092Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 31738
+                },
+                "finishedAt": "2026-12-03T12:33:05.830Z"
+              },
+              {
+                "index": 25,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:36.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:53.467Z"
+              },
+              {
+                "index": 26,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:38.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:56.282Z"
+              },
+              {
+                "index": 27,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:40.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:53.504Z"
+              },
+              {
+                "index": 28,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:42.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:11.078Z"
+              },
+              {
+                "index": 29,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:44.093Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 44284
+                },
+                "finishedAt": "2026-12-03T12:33:28.378Z"
+              },
+              {
+                "index": 30,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:46.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:55.735Z"
+              },
+              {
+                "index": 31,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:48.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:13.060Z"
+              },
+              {
+                "index": 32,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:50.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:09.971Z"
+              },
+              {
+                "index": 33,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:52.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:32:57.100Z"
+              },
+              {
+                "index": 34,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:54.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:09.106Z"
+              },
+              {
+                "index": 35,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:56.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:11.046Z"
+              },
+              {
+                "index": 36,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:32:58.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:13.001Z"
+              },
+              {
+                "index": 37,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:00.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:04.972Z"
+              },
+              {
+                "index": 38,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:02.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:17.120Z"
+              },
+              {
+                "index": 39,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:04.092Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:29.115Z"
+              },
+              {
+                "index": 40,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:06.092Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:11.096Z"
+              },
+              {
+                "index": 41,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:08.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:13.095Z"
+              },
+              {
+                "index": 42,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:10.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:55.085Z"
+              },
+              {
+                "index": 43,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:12.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:17.096Z"
+              },
+              {
+                "index": 44,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:14.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:39.009Z"
+              },
+              {
+                "index": 45,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:16.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69755
+                },
+                "finishedAt": "2026-12-03T12:34:25.851Z"
+              },
+              {
+                "index": 46,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:18.092Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:33.032Z"
+              },
+              {
+                "index": 47,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:20.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:55.076Z"
+              },
+              {
+                "index": 48,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:22.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:01.829Z"
+              },
+              {
+                "index": 49,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:24.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:39.019Z"
+              },
+              {
+                "index": 50,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:26.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:50.930Z"
+              },
+              {
+                "index": 51,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:28.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:38.085Z"
+              },
+              {
+                "index": 52,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:30.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:55.082Z"
+              },
+              {
+                "index": 53,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:32.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:01.834Z"
+              },
+              {
+                "index": 54,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:34.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:39.095Z"
+              },
+              {
+                "index": 55,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:36.094Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 94572
+                },
+                "finishedAt": "2026-12-03T12:35:10.667Z"
+              },
+              {
+                "index": 56,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:38.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:33:52.965Z"
+              },
+              {
+                "index": 57,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:40.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:04.972Z"
+              },
+              {
+                "index": 58,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:42.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:06.854Z"
+              },
+              {
+                "index": 59,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:33:44.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:43.970Z"
+              },
+              {
+                "index": 60,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:46.094Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 104409
+                },
+                "finishedAt": "2026-12-03T12:35:30.503Z"
+              },
+              {
+                "index": 61,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:48.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:27.924Z"
+              },
+              {
+                "index": 62,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:50.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:10.119Z"
+              },
+              {
+                "index": 63,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:52.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:06.870Z"
+              },
+              {
+                "index": 64,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:54.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:43.965Z"
+              },
+              {
+                "index": 65,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:56.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:20.719Z"
+              },
+              {
+                "index": 66,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:33:58.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:27.925Z"
+              },
+              {
+                "index": 67,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:00.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:10.059Z"
+              },
+              {
+                "index": 68,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:02.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:06.849Z"
+              },
+              {
+                "index": 69,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:04.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:09.094Z"
+              },
+              {
+                "index": 70,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:06.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:56.063Z"
+              },
+              {
+                "index": 71,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:08.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:27.924Z"
+              },
+              {
+                "index": 72,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:10.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:15.098Z"
+              },
+              {
+                "index": 73,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:12.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:27.023Z"
+              },
+              {
+                "index": 74,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:14.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:43.963Z"
+              },
+              {
+                "index": 75,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:16.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:21.095Z"
+              },
+              {
+                "index": 76,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:18.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:27.925Z"
+              },
+              {
+                "index": 77,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:20.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:25.096Z"
+              },
+              {
+                "index": 78,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:22.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:42.132Z"
+              },
+              {
+                "index": 79,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:24.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:43.974Z"
+              },
+              {
+                "index": 80,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:26.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:15.940Z"
+              },
+              {
+                "index": 81,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:28.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:38.035Z"
+              },
+              {
+                "index": 82,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:30.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:49.965Z"
+              },
+              {
+                "index": 83,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:32.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:47.089Z"
+              },
+              {
+                "index": 84,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:34.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:54.117Z"
+              },
+              {
+                "index": 85,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:36.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:16.064Z"
+              },
+              {
+                "index": 86,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:38.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:18.011Z"
+              },
+              {
+                "index": 87,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:40.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:44.970Z"
+              },
+              {
+                "index": 88,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:42.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:34:47.096Z"
+              },
+              {
+                "index": 89,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:44.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:03.917Z"
+              },
+              {
+                "index": 90,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:46.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:15.949Z"
+              },
+              {
+                "index": 91,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:48.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:17.990Z"
+              },
+              {
+                "index": 92,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:50.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:44.970Z"
+              },
+              {
+                "index": 93,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:52.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.082Z"
+              },
+              {
+                "index": 94,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:54.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:29.120Z"
+              },
+              {
+                "index": 95,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:56.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:15.939Z"
+              },
+              {
+                "index": 96,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:34:58.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:07.962Z"
+              },
+              {
+                "index": 97,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:00.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:44.975Z"
+              },
+              {
+                "index": 98,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:02.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.091Z"
+              },
+              {
+                "index": 99,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:04.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:09.064Z"
+              },
+              {
+                "index": 100,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:06.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:50.811Z"
+              },
+              {
+                "index": 101,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:08.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:48.009Z"
+              },
+              {
+                "index": 102,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:10.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:44.978Z"
+              },
+              {
+                "index": 103,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:12.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.091Z"
+              },
+              {
+                "index": 104,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:14.093Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:09.064Z"
+              },
+              {
+                "index": 105,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:16.099Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:50.811Z"
+              },
+              {
+                "index": 106,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:18.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:47.958Z"
+              },
+              {
+                "index": 107,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:20.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:50.032Z"
+              },
+              {
+                "index": 108,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:22.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.093Z"
+              },
+              {
+                "index": 109,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:24.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:09.064Z"
+              },
+              {
+                "index": 110,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:26.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:10.873Z"
+              },
+              {
+                "index": 111,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:28.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:38.099Z"
+              },
+              {
+                "index": 112,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:30.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:44.963Z"
+              },
+              {
+                "index": 113,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:32.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.106Z"
+              },
+              {
+                "index": 114,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:34.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:09.064Z"
+              },
+              {
+                "index": 115,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:36.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:06.073Z"
+              },
+              {
+                "index": 116,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:38.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:43.096Z"
+              },
+              {
+                "index": 117,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:40.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:35:50.071Z"
+              },
+              {
+                "index": 118,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:42.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.106Z"
+              },
+              {
+                "index": 119,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:44.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:18.828Z"
+              },
+              {
+                "index": 120,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:46.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:06.074Z"
+              },
+              {
+                "index": 121,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:48.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:03.060Z"
+              },
+              {
+                "index": 122,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:50.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:00.114Z"
+              },
+              {
+                "index": 123,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:52.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.078Z"
+              },
+              {
+                "index": 124,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:54.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:14.131Z"
+              },
+              {
+                "index": 125,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:56.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:11.065Z"
+              },
+              {
+                "index": 126,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:35:58.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:28.173Z"
+              },
+              {
+                "index": 127,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:00.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:15.074Z"
+              },
+              {
+                "index": 128,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:02.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.083Z"
+              },
+              {
+                "index": 129,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:04.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:14.116Z"
+              },
+              {
+                "index": 130,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:06.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:11.097Z"
+              },
+              {
+                "index": 131,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:08.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:23.063Z"
+              },
+              {
+                "index": 132,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:10.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:15.096Z"
+              },
+              {
+                "index": 133,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:12.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:22.078Z"
+              },
+              {
+                "index": 134,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:14.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:28.987Z"
+              },
+              {
+                "index": 135,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:16.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:21.099Z"
+              },
+              {
+                "index": 136,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:18.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:23.098Z"
+              },
+              {
+                "index": 137,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:20.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:45.109Z"
+              },
+              {
+                "index": 138,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:22.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:37.021Z"
+              },
+              {
+                "index": 139,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:24.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:44.031Z"
+              },
+              {
+                "index": 140,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:26.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:45.980Z"
+              },
+              {
+                "index": 141,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:28.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:38.131Z"
+              },
+              {
+                "index": 142,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:30.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:00.068Z"
+              },
+              {
+                "index": 143,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:32.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:17.216Z"
+              },
+              {
+                "index": 144,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:34.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:44.020Z"
+              },
+              {
+                "index": 145,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:36.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:01.112Z"
+              },
+              {
+                "index": 146,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:38.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:48.087Z"
+              },
+              {
+                "index": 147,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:40.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:00.069Z"
+              },
+              {
+                "index": 148,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:42.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:17.211Z"
+              },
+              {
+                "index": 149,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:44.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:14.016Z"
+              },
+              {
+                "index": 150,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:46.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:01.112Z"
+              },
+              {
+                "index": 151,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:48.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:36:58.056Z"
+              },
+              {
+                "index": 152,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:50.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:00.041Z"
+              },
+              {
+                "index": 153,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:52.097Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:17.197Z"
+              },
+              {
+                "index": 154,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:54.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:14.005Z"
+              },
+              {
+                "index": 155,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:56.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:01.099Z"
+              },
+              {
+                "index": 156,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:36:58.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:03.096Z"
+              },
+              {
+                "index": 157,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:00.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:05.096Z"
+              },
+              {
+                "index": 158,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:02.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:12.121Z"
+              },
+              {
+                "index": 159,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:04.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:14.062Z"
+              },
+              {
+                "index": 160,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:06.094Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:15.963Z"
+              },
+              {
+                "index": 161,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:08.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:23.052Z"
+              },
+              {
+                "index": 162,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:10.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:15.101Z"
+              },
+              {
+                "index": 163,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:12.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:32.221Z"
+              },
+              {
+                "index": 164,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:14.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:24.025Z"
+              },
+              {
+                "index": 165,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:16.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:46.228Z"
+              },
+              {
+                "index": 166,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:18.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:23.099Z"
+              },
+              {
+                "index": 167,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:20.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:25.097Z"
+              },
+              {
+                "index": 168,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:22.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:27.101Z"
+              },
+              {
+                "index": 169,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:24.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:34.098Z"
+              },
+              {
+                "index": 170,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:26.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:36.073Z"
+              },
+              {
+                "index": 171,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:28.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:13.063Z"
+              },
+              {
+                "index": 172,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:30.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:35.101Z"
+              },
+              {
+                "index": 173,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:32.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:42.148Z"
+              },
+              {
+                "index": 174,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:34.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:59.035Z"
+              },
+              {
+                "index": 175,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:36.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:41.098Z"
+              },
+              {
+                "index": 176,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:38.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:13.060Z"
+              },
+              {
+                "index": 177,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:40.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71569
+                },
+                "finishedAt": "2026-12-03T12:38:51.666Z"
+              },
+              {
+                "index": 178,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:42.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:52.045Z"
+              },
+              {
+                "index": 179,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:44.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:59.034Z"
+              },
+              {
+                "index": 180,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:46.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:51.097Z"
+              },
+              {
+                "index": 181,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:48.098Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63596
+                },
+                "finishedAt": "2026-12-03T12:38:51.694Z"
+              },
+              {
+                "index": 182,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:50.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:37:55.099Z"
+              },
+              {
+                "index": 183,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:52.097Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 59596
+                },
+                "finishedAt": "2026-12-03T12:38:51.694Z"
+              },
+              {
+                "index": 184,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:54.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:04.184Z"
+              },
+              {
+                "index": 185,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:56.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 55668
+                },
+                "finishedAt": "2026-12-03T12:38:51.764Z"
+              },
+              {
+                "index": 186,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:37:58.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:13.058Z"
+              },
+              {
+                "index": 187,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:00.096Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:05.100Z"
+              },
+              {
+                "index": 188,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:02.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 49674
+                },
+                "finishedAt": "2026-12-03T12:38:51.770Z"
+              },
+              {
+                "index": 189,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:04.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 47672
+                },
+                "finishedAt": "2026-12-03T12:38:51.768Z"
+              },
+              {
+                "index": 190,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:06.095Z",
+                "ok": false,
+                "error": "{\"code\":\"INTERNAL_ERROR\",\"message\":\"timeout exceeded when trying to connect\"}",
+                "finishedAt": "2026-12-03T12:38:16.117Z"
+              },
+              {
+                "index": 191,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:08.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 43701
+                },
+                "finishedAt": "2026-12-03T12:38:51.797Z"
+              },
+              {
+                "index": 192,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:10.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 41723
+                },
+                "finishedAt": "2026-12-03T12:38:51.818Z"
+              },
+              {
+                "index": 193,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:12.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 39727
+                },
+                "finishedAt": "2026-12-03T12:38:51.822Z"
+              },
+              {
+                "index": 194,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:14.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 37717
+                },
+                "finishedAt": "2026-12-03T12:38:51.812Z"
+              },
+              {
+                "index": 195,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:16.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 35725
+                },
+                "finishedAt": "2026-12-03T12:38:51.821Z"
+              },
+              {
+                "index": 196,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:18.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 33755
+                },
+                "finishedAt": "2026-12-03T12:38:51.850Z"
+              },
+              {
+                "index": 197,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:20.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 31771
+                },
+                "finishedAt": "2026-12-03T12:38:51.867Z"
+              },
+              {
+                "index": 198,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:22.098Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 29776
+                },
+                "finishedAt": "2026-12-03T12:38:51.874Z"
+              },
+              {
+                "index": 199,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:24.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 27777
+                },
+                "finishedAt": "2026-12-03T12:38:51.873Z"
+              },
+              {
+                "index": 200,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:26.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 25777
+                },
+                "finishedAt": "2026-12-03T12:38:51.873Z"
+              },
+              {
+                "index": 201,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:28.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 23807
+                },
+                "finishedAt": "2026-12-03T12:38:51.902Z"
+              },
+              {
+                "index": 202,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:30.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 21820
+                },
+                "finishedAt": "2026-12-03T12:38:51.915Z"
+              },
+              {
+                "index": 203,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:32.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 19829
+                },
+                "finishedAt": "2026-12-03T12:38:51.926Z"
+              },
+              {
+                "index": 204,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:34.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 17820
+                },
+                "finishedAt": "2026-12-03T12:38:51.916Z"
+              },
+              {
+                "index": 205,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:36.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 15829
+                },
+                "finishedAt": "2026-12-03T12:38:51.926Z"
+              },
+              {
+                "index": 206,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:38.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 13858
+                },
+                "finishedAt": "2026-12-03T12:38:51.953Z"
+              },
+              {
+                "index": 207,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:40.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 11880
+                },
+                "finishedAt": "2026-12-03T12:38:51.976Z"
+              },
+              {
+                "index": 208,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:42.096Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 9857
+                },
+                "finishedAt": "2026-12-03T12:38:51.952Z"
+              },
+              {
+                "index": 209,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:38:44.095Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 7872
+                },
+                "finishedAt": "2026-12-03T12:38:51.967Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 3701.100575
+          },
+          "B": {
+            "count": 100000,
+            "rate": 20,
+            "mixed": true,
+            "mode": "live",
+            "variant": "B",
+            "startedAt": "2026-12-03T12:24:45.126Z",
+            "elapsedMs": 420026.991,
+            "warmupSec": 120,
+            "seconds": 300,
+            "trial": 1,
+            "rawFile": "raw/100000-live-mixed-20-1-B.jsonl.gz",
+            "scheduled": 6000,
+            "sent": 6000,
+            "success": 6000,
+            "errors": 0,
+            "timeouts": 0,
+            "dropped": 0,
+            "failureRate": 0,
+            "offeredRps": 20,
+            "sentRps": 20,
+            "successRps": 20,
+            "p50": 101.085,
+            "p95": 158.431,
+            "p99": 194.51,
+            "components": {
+              "embedMs": {
+                "n": 6000,
+                "p50": 6.85,
+                "p95": 10.396,
+                "p99": 13.684
+              },
+              "poolMs": {
+                "n": 6000,
+                "p50": 0.022,
+                "p95": 0.032,
+                "p99": 0.06
+              },
+              "sqlMs": {
+                "n": 6000,
+                "p50": 86.648,
+                "p95": 148.471,
+                "p99": 182.889
+              }
+            },
+            "dispatchLagMs": {
+              "p50": 0.737,
+              "p95": 3.249,
+              "p99": 5.61
+            },
+            "failedLatencyMs": {
+              "p50": null,
+              "p95": null,
+              "p99": null
+            },
+            "updates": [
+              {
+                "index": 0,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:45.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 91
+                },
+                "finishedAt": "2026-12-03T12:24:45.217Z"
+              },
+              {
+                "index": 1,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:47.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-03T12:24:47.199Z"
+              },
+              {
+                "index": 2,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:49.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:24:49.191Z"
+              },
+              {
+                "index": 3,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:51.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:24:51.189Z"
+              },
+              {
+                "index": 4,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:53.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:24:53.193Z"
+              },
+              {
+                "index": 5,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:55.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:24:55.190Z"
+              },
+              {
+                "index": 6,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:57.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:24:57.193Z"
+              },
+              {
+                "index": 7,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:24:59.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:24:59.191Z"
+              },
+              {
+                "index": 8,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:01.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:01.189Z"
+              },
+              {
+                "index": 9,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:03.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:03.189Z"
+              },
+              {
+                "index": 10,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:05.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:05.190Z"
+              },
+              {
+                "index": 11,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:07.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:07.192Z"
+              },
+              {
+                "index": 12,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:09.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:09.189Z"
+              },
+              {
+                "index": 13,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:11.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 86
+                },
+                "finishedAt": "2026-12-03T12:25:11.215Z"
+              },
+              {
+                "index": 14,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:13.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:13.190Z"
+              },
+              {
+                "index": 15,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:15.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:15.191Z"
+              },
+              {
+                "index": 16,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:17.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:17.189Z"
+              },
+              {
+                "index": 17,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:19.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:25:19.191Z"
+              },
+              {
+                "index": 18,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:21.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:25:21.187Z"
+              },
+              {
+                "index": 19,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:23.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:25:23.188Z"
+              },
+              {
+                "index": 20,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:25.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:25.190Z"
+              },
+              {
+                "index": 21,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:27.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:27.190Z"
+              },
+              {
+                "index": 22,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:29.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:25:29.188Z"
+              },
+              {
+                "index": 23,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:31.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:25:31.196Z"
+              },
+              {
+                "index": 24,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:33.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:33.189Z"
+              },
+              {
+                "index": 25,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:35.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:25:35.189Z"
+              },
+              {
+                "index": 26,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:37.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:25:37.187Z"
+              },
+              {
+                "index": 27,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:39.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:39.190Z"
+              },
+              {
+                "index": 28,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:41.126Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:25:41.188Z"
+              },
+              {
+                "index": 29,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:43.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:43.190Z"
+              },
+              {
+                "index": 30,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:45.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:45.190Z"
+              },
+              {
+                "index": 31,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:47.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:47.190Z"
+              },
+              {
+                "index": 32,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:49.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:25:49.192Z"
+              },
+              {
+                "index": 33,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:51.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:25:51.189Z"
+              },
+              {
+                "index": 34,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:53.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:25:53.190Z"
+              },
+              {
+                "index": 35,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:55.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:25:55.194Z"
+              },
+              {
+                "index": 36,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:57.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 78
+                },
+                "finishedAt": "2026-12-03T12:25:57.205Z"
+              },
+              {
+                "index": 37,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:25:59.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:25:59.192Z"
+              },
+              {
+                "index": 38,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:01.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:26:01.195Z"
+              },
+              {
+                "index": 39,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:03.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 70
+                },
+                "finishedAt": "2026-12-03T12:26:03.200Z"
+              },
+              {
+                "index": 40,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:05.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:26:05.192Z"
+              },
+              {
+                "index": 41,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:07.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:26:07.190Z"
+              },
+              {
+                "index": 42,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:09.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 73
+                },
+                "finishedAt": "2026-12-03T12:26:09.200Z"
+              },
+              {
+                "index": 43,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:11.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:26:11.190Z"
+              },
+              {
+                "index": 44,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:13.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:26:13.194Z"
+              },
+              {
+                "index": 45,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:15.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:26:15.191Z"
+              },
+              {
+                "index": 46,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:17.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:17.189Z"
+              },
+              {
+                "index": 47,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:19.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:26:19.192Z"
+              },
+              {
+                "index": 48,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:21.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:26:21.189Z"
+              },
+              {
+                "index": 49,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:23.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:26:23.188Z"
+              },
+              {
+                "index": 50,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:25.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:26:25.195Z"
+              },
+              {
+                "index": 51,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:27.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 81
+                },
+                "finishedAt": "2026-12-03T12:26:27.209Z"
+              },
+              {
+                "index": 52,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:29.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:26:29.190Z"
+              },
+              {
+                "index": 53,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:31.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 70
+                },
+                "finishedAt": "2026-12-03T12:26:31.197Z"
+              },
+              {
+                "index": 54,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:33.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:26:33.192Z"
+              },
+              {
+                "index": 55,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:35.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:26:35.195Z"
+              },
+              {
+                "index": 56,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:37.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:26:37.190Z"
+              },
+              {
+                "index": 57,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:39.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:26:39.193Z"
+              },
+              {
+                "index": 58,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:41.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:26:41.194Z"
+              },
+              {
+                "index": 59,
+                "phase": "warmup",
+                "submittedAt": "2026-12-03T12:26:43.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:43.188Z"
+              },
+              {
+                "index": 60,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:45.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:26:45.194Z"
+              },
+              {
+                "index": 61,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:47.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:26:47.192Z"
+              },
+              {
+                "index": 62,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:49.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:26:49.189Z"
+              },
+              {
+                "index": 63,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:51.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:51.188Z"
+              },
+              {
+                "index": 64,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:53.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:53.188Z"
+              },
+              {
+                "index": 65,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:55.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:55.188Z"
+              },
+              {
+                "index": 66,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:57.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:26:57.193Z"
+              },
+              {
+                "index": 67,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:26:59.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:26:59.188Z"
+              },
+              {
+                "index": 68,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:01.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:01.191Z"
+              },
+              {
+                "index": 69,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:03.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:03.190Z"
+              },
+              {
+                "index": 70,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:05.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-03T12:27:05.200Z"
+              },
+              {
+                "index": 71,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:07.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:27:07.188Z"
+              },
+              {
+                "index": 72,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:09.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:27:09.196Z"
+              },
+              {
+                "index": 73,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:11.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:27:11.194Z"
+              },
+              {
+                "index": 74,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:13.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:13.191Z"
+              },
+              {
+                "index": 75,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:15.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:15.191Z"
+              },
+              {
+                "index": 76,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:17.138Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:27:17.201Z"
+              },
+              {
+                "index": 77,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:19.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:19.191Z"
+              },
+              {
+                "index": 78,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:21.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:27:21.197Z"
+              },
+              {
+                "index": 79,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:23.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:27:23.189Z"
+              },
+              {
+                "index": 80,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:25.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:25.191Z"
+              },
+              {
+                "index": 81,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:27.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:27:27.187Z"
+              },
+              {
+                "index": 82,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:29.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:29.192Z"
+              },
+              {
+                "index": 83,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:31.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:27:31.193Z"
+              },
+              {
+                "index": 84,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:33.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:27:33.190Z"
+              },
+              {
+                "index": 85,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:35.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:27:35.190Z"
+              },
+              {
+                "index": 86,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:37.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:27:37.190Z"
+              },
+              {
+                "index": 87,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:39.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 76
+                },
+                "finishedAt": "2026-12-03T12:27:39.206Z"
+              },
+              {
+                "index": 88,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:41.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 95
+                },
+                "finishedAt": "2026-12-03T12:27:41.223Z"
+              },
+              {
+                "index": 89,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:43.127Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:27:43.195Z"
+              },
+              {
+                "index": 90,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:45.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:45.192Z"
+              },
+              {
+                "index": 91,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:47.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 118
+                },
+                "finishedAt": "2026-12-03T12:27:47.246Z"
+              },
+              {
+                "index": 92,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:49.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:49.192Z"
+              },
+              {
+                "index": 93,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:51.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:51.192Z"
+              },
+              {
+                "index": 94,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:53.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:53.192Z"
+              },
+              {
+                "index": 95,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:55.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:55.193Z"
+              },
+              {
+                "index": 96,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:57.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-03T12:27:57.199Z"
+              },
+              {
+                "index": 97,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:27:59.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:27:59.192Z"
+              },
+              {
+                "index": 98,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:01.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:01.191Z"
+              },
+              {
+                "index": 99,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:03.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:03.194Z"
+              },
+              {
+                "index": 100,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:05.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:28:05.190Z"
+              },
+              {
+                "index": 101,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:07.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:28:07.195Z"
+              },
+              {
+                "index": 102,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:09.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:09.193Z"
+              },
+              {
+                "index": 103,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:11.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:28:11.195Z"
+              },
+              {
+                "index": 104,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:13.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:28:13.191Z"
+              },
+              {
+                "index": 105,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:15.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:28:15.190Z"
+              },
+              {
+                "index": 106,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:17.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:17.194Z"
+              },
+              {
+                "index": 107,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:19.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:28:19.195Z"
+              },
+              {
+                "index": 108,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:21.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:21.195Z"
+              },
+              {
+                "index": 109,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:23.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:23.193Z"
+              },
+              {
+                "index": 110,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:25.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:25.193Z"
+              },
+              {
+                "index": 111,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:27.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:28:27.194Z"
+              },
+              {
+                "index": 112,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:29.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 73
+                },
+                "finishedAt": "2026-12-03T12:28:29.202Z"
+              },
+              {
+                "index": 113,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:31.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:31.193Z"
+              },
+              {
+                "index": 114,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:33.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:28:33.196Z"
+              },
+              {
+                "index": 115,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:35.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:28:35.191Z"
+              },
+              {
+                "index": 116,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:37.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:28:37.192Z"
+              },
+              {
+                "index": 117,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:39.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:39.192Z"
+              },
+              {
+                "index": 118,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:41.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:28:41.190Z"
+              },
+              {
+                "index": 119,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:43.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:43.194Z"
+              },
+              {
+                "index": 120,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:45.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:28:45.192Z"
+              },
+              {
+                "index": 121,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:47.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:28:47.197Z"
+              },
+              {
+                "index": 122,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:49.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:49.193Z"
+              },
+              {
+                "index": 123,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:51.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:28:51.190Z"
+              },
+              {
+                "index": 124,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:53.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:28:53.193Z"
+              },
+              {
+                "index": 125,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:55.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:28:55.194Z"
+              },
+              {
+                "index": 126,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:57.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:28:57.192Z"
+              },
+              {
+                "index": 127,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:28:59.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:28:59.195Z"
+              },
+              {
+                "index": 128,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:01.134Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 73
+                },
+                "finishedAt": "2026-12-03T12:29:01.207Z"
+              },
+              {
+                "index": 129,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:03.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:29:03.191Z"
+              },
+              {
+                "index": 130,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:05.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:29:05.190Z"
+              },
+              {
+                "index": 131,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:07.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:07.191Z"
+              },
+              {
+                "index": 132,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:09.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:29:09.198Z"
+              },
+              {
+                "index": 133,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:11.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 70
+                },
+                "finishedAt": "2026-12-03T12:29:11.199Z"
+              },
+              {
+                "index": 134,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:13.133Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 325
+                },
+                "finishedAt": "2026-12-03T12:29:13.457Z"
+              },
+              {
+                "index": 135,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:15.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:29:15.196Z"
+              },
+              {
+                "index": 136,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:17.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:29:17.193Z"
+              },
+              {
+                "index": 137,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:19.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:29:19.191Z"
+              },
+              {
+                "index": 138,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:21.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:29:21.190Z"
+              },
+              {
+                "index": 139,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:23.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:23.191Z"
+              },
+              {
+                "index": 140,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:25.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:25.191Z"
+              },
+              {
+                "index": 141,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:27.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 71
+                },
+                "finishedAt": "2026-12-03T12:29:27.200Z"
+              },
+              {
+                "index": 142,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:29.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:29.192Z"
+              },
+              {
+                "index": 143,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:31.128Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:29:31.194Z"
+              },
+              {
+                "index": 144,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:33.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:29:33.195Z"
+              },
+              {
+                "index": 145,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:35.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:29:35.197Z"
+              },
+              {
+                "index": 146,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:37.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:29:37.199Z"
+              },
+              {
+                "index": 147,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:39.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:29:39.192Z"
+              },
+              {
+                "index": 148,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:41.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:29:41.193Z"
+              },
+              {
+                "index": 149,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:43.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:29:43.193Z"
+              },
+              {
+                "index": 150,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:45.135Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:45.197Z"
+              },
+              {
+                "index": 151,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:47.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:29:47.194Z"
+              },
+              {
+                "index": 152,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:49.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:29:49.194Z"
+              },
+              {
+                "index": 153,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:51.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:29:51.192Z"
+              },
+              {
+                "index": 154,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:53.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:29:53.193Z"
+              },
+              {
+                "index": 155,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:55.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:29:55.197Z"
+              },
+              {
+                "index": 156,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:57.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:29:57.197Z"
+              },
+              {
+                "index": 157,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:29:59.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:29:59.193Z"
+              },
+              {
+                "index": 158,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:01.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:30:01.190Z"
+              },
+              {
+                "index": 159,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:03.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:30:03.197Z"
+              },
+              {
+                "index": 160,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:05.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:30:05.196Z"
+              },
+              {
+                "index": 161,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:07.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:30:07.199Z"
+              },
+              {
+                "index": 162,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:09.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:09.192Z"
+              },
+              {
+                "index": 163,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:11.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:30:11.195Z"
+              },
+              {
+                "index": 164,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:13.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:30:13.191Z"
+              },
+              {
+                "index": 165,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:15.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:15.193Z"
+              },
+              {
+                "index": 166,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:17.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:30:17.197Z"
+              },
+              {
+                "index": 167,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:19.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 60
+                },
+                "finishedAt": "2026-12-03T12:30:19.190Z"
+              },
+              {
+                "index": 168,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:21.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:30:21.191Z"
+              },
+              {
+                "index": 169,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:23.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:30:23.191Z"
+              },
+              {
+                "index": 170,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:25.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:30:25.194Z"
+              },
+              {
+                "index": 171,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:27.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:27.193Z"
+              },
+              {
+                "index": 172,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:29.132Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 89
+                },
+                "finishedAt": "2026-12-03T12:30:29.221Z"
+              },
+              {
+                "index": 173,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:31.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:30:31.196Z"
+              },
+              {
+                "index": 174,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:33.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:33.192Z"
+              },
+              {
+                "index": 175,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:35.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 67
+                },
+                "finishedAt": "2026-12-03T12:30:35.198Z"
+              },
+              {
+                "index": 176,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:37.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:30:37.191Z"
+              },
+              {
+                "index": 177,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:39.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:39.193Z"
+              },
+              {
+                "index": 178,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:41.132Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 69
+                },
+                "finishedAt": "2026-12-03T12:30:41.201Z"
+              },
+              {
+                "index": 179,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:43.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 70
+                },
+                "finishedAt": "2026-12-03T12:30:43.200Z"
+              },
+              {
+                "index": 180,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:45.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:30:45.194Z"
+              },
+              {
+                "index": 181,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:47.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 61
+                },
+                "finishedAt": "2026-12-03T12:30:47.191Z"
+              },
+              {
+                "index": 182,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:49.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:30:49.195Z"
+              },
+              {
+                "index": 183,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:51.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:30:51.192Z"
+              },
+              {
+                "index": 184,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:53.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:30:53.191Z"
+              },
+              {
+                "index": 185,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:55.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:30:55.192Z"
+              },
+              {
+                "index": 186,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:57.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:30:57.194Z"
+              },
+              {
+                "index": 187,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:30:59.136Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:30:59.198Z"
+              },
+              {
+                "index": 188,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:01.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:31:01.192Z"
+              },
+              {
+                "index": 189,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:03.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:31:03.193Z"
+              },
+              {
+                "index": 190,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:05.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 77
+                },
+                "finishedAt": "2026-12-03T12:31:05.207Z"
+              },
+              {
+                "index": 191,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:07.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:07.192Z"
+              },
+              {
+                "index": 192,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:09.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:09.193Z"
+              },
+              {
+                "index": 193,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:11.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:11.193Z"
+              },
+              {
+                "index": 194,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:13.137Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:31:13.198Z"
+              },
+              {
+                "index": 195,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:15.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:31:15.193Z"
+              },
+              {
+                "index": 196,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:17.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 72
+                },
+                "finishedAt": "2026-12-03T12:31:17.201Z"
+              },
+              {
+                "index": 197,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:19.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:19.192Z"
+              },
+              {
+                "index": 198,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:21.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:21.194Z"
+              },
+              {
+                "index": 199,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:23.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 74
+                },
+                "finishedAt": "2026-12-03T12:31:23.205Z"
+              },
+              {
+                "index": 200,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:25.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:25.194Z"
+              },
+              {
+                "index": 201,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:27.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 63
+                },
+                "finishedAt": "2026-12-03T12:31:27.193Z"
+              },
+              {
+                "index": 202,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:29.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 64
+                },
+                "finishedAt": "2026-12-03T12:31:29.194Z"
+              },
+              {
+                "index": 203,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:31.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:31:31.198Z"
+              },
+              {
+                "index": 204,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:33.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 66
+                },
+                "finishedAt": "2026-12-03T12:31:33.195Z"
+              },
+              {
+                "index": 205,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:35.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 62
+                },
+                "finishedAt": "2026-12-03T12:31:35.192Z"
+              },
+              {
+                "index": 206,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:37.129Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 96
+                },
+                "finishedAt": "2026-12-03T12:31:37.225Z"
+              },
+              {
+                "index": 207,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:39.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 68
+                },
+                "finishedAt": "2026-12-03T12:31:39.198Z"
+              },
+              {
+                "index": 208,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:41.130Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 74
+                },
+                "finishedAt": "2026-12-03T12:31:41.204Z"
+              },
+              {
+                "index": 209,
+                "phase": "measure",
+                "submittedAt": "2026-12-03T12:31:43.131Z",
+                "ok": true,
+                "result": {
+                  "readyMs": 65
+                },
+                "finishedAt": "2026-12-03T12:31:43.196Z"
+              }
+            ],
+            "pgContainerCpuSeconds": 1701.601995
+          },
+          "p95Ratio": 0.03168251849135131
+        }
+      ]
+    }
+  ]
+}

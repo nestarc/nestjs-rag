@@ -1,0 +1,90 @@
+{
+  "condition": "100000 chunks, 20 RPS, live E5, search only. Each minute includes 5 trials. Component p95 refers to successful requests with timings. CPU spans warmup, measurement, drain and sampling overhead.",
+  "A": {
+    "minute": [
+      {
+        "ok": 6000
+      },
+      {
+        "ok": 6000
+      },
+      {
+        "ok": 6000
+      },
+      {
+        "ok": 6000
+      },
+      {
+        "ok": 6000
+      }
+    ],
+    "firstWarmMinuteMeanSqlMs": [
+      374.67,
+      234.92,
+      276.86,
+      153.95,
+      255.03
+    ],
+    "size": {
+      "large": {
+        "ok": 15000
+      },
+      "others": {
+        "ok": 15000
+      }
+    },
+    "effectiveDbCores": 8.91,
+    "p95MedianComponentsMs": {
+      "poolMs": 127.337,
+      "embedMs": 11.098,
+      "sqlMs": 757.073
+    }
+  },
+  "B": {
+    "minute": [
+      {
+        "ok": 5986,
+        "timeout": 14
+      },
+      {
+        "ok": 3333,
+        "timeout": 2667
+      },
+      {
+        "timeout": 5995,
+        "ok": 5
+      },
+      {
+        "timeout": 5996,
+        "ok": 4
+      },
+      {
+        "timeout": 5996,
+        "ok": 4
+      }
+    ],
+    "firstWarmMinuteMeanSqlMs": [
+      405.47,
+      403.56,
+      404.61,
+      401.7,
+      405.26
+    ],
+    "size": {
+      "large": {
+        "ok": 4455,
+        "timeout": 10545
+      },
+      "others": {
+        "ok": 4877,
+        "timeout": 10123
+      }
+    },
+    "effectiveDbCores": 9.16,
+    "p95MedianComponentsMs": {
+      "poolMs": 4542.99,
+      "embedMs": 11.386,
+      "sqlMs": 790.523
+    }
+  }
+}

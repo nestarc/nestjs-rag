@@ -1,0 +1,20 @@
+[
+  {
+    "tablename": "rag_chunks",
+    "statistics_name": "rag_chunks_embedding_dims_stats",
+    "expr": "vector_dims(embedding)",
+    "n_distinct": 1
+  },
+  {
+    "tablename": "rag_document_versions",
+    "statistics_name": "rag_versions_embedding_space_stats",
+    "expr": "(indexing -> 'dimensions'::text)",
+    "n_distinct": 1
+  },
+  {
+    "tablename": "rag_document_versions",
+    "statistics_name": "rag_versions_embedding_space_stats",
+    "expr": "(indexing ->> 'model'::text)",
+    "n_distinct": 1
+  }
+]

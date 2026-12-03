@@ -1,0 +1,830 @@
+{
+  "a10000": {
+    "snapshotHash": "59a1bb71d9cf89e585a3c88083352a82a64d6f22296a3ed4e30a9a7afac86a20",
+    "groups": [
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "restricted",
+        "chunks": 1007
+      },
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "support",
+        "chunks": 3993
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      }
+    ],
+    "prototypes": 128,
+    "count": 10000
+  },
+  "b10000": {
+    "snapshotHash": "59a1bb71d9cf89e585a3c88083352a82a64d6f22296a3ed4e30a9a7afac86a20",
+    "groups": [
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "restricted",
+        "chunks": 1007
+      },
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "support",
+        "chunks": 3993
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "support",
+        "chunks": 211
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "restricted",
+        "chunks": 53
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "support",
+        "chunks": 210
+      }
+    ],
+    "prototypes": 128,
+    "count": 10000
+  },
+  "a100000": {
+    "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+    "groups": [
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "restricted",
+        "chunks": 10013
+      },
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "support",
+        "chunks": 39987
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      }
+    ],
+    "prototypes": 128,
+    "count": 100000
+  },
+  "b100000": {
+    "snapshotHash": "3264092d7a6f9e72a73e975f68dcd07fd8899fee86f48aa554ffd03b82a21200",
+    "groups": [
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "restricted",
+        "chunks": 10013
+      },
+      {
+        "tenant_id": "bench-load-0",
+        "knowledge_base_id": "support",
+        "chunks": 39987
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-1",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-10",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-11",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-12",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-13",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-14",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-15",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-16",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-17",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-18",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-19",
+        "knowledge_base_id": "support",
+        "chunks": 2104
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-2",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-3",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-4",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-5",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-6",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-7",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-8",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "restricted",
+        "chunks": 527
+      },
+      {
+        "tenant_id": "bench-load-9",
+        "knowledge_base_id": "support",
+        "chunks": 2105
+      }
+    ],
+    "prototypes": 128,
+    "count": 100000
+  }
+}

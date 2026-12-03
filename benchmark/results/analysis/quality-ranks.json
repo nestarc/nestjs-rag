@@ -1,0 +1,1994 @@
+{
+  "description": "Exact offline diagnostic on the previously scored synthetic Korean support fixture. Candidate coverage is an upper bound for a reranker; it is not reranked Hit@5.",
+  "input": {
+    "fixturePath": "benchmark/results/full/quality-fixture.json",
+    "fixtureSha256": "96f21f00b999c586da38bf5051b4ba05c16395dfbc1654ceabcabdb38b7d0676",
+    "qualityPath": "benchmark/results/full/quality.json",
+    "baselineResultsSha256": "d8d32b45abe36d046e67c73ac1a21701cd2d7e9b3484456adfee83696ee39c20",
+    "split": "final",
+    "source": "Fictional Korean support policies, authored queries, and contemporaneously assigned answer spans. No real tickets or independent human labels.",
+    "activeDocuments": 164,
+    "longestActiveDocumentUtf16": 86
+  },
+  "model": {
+    "repository": "Xenova/multilingual-e5-small",
+    "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78",
+    "model": "Xenova/multilingual-e5-small@761b726dd34fb83930e26aab4e9ac3899aa1fa78:int8:mean-l2",
+    "dimensions": 384,
+    "pooling": "attention-mask mean, L2 normalized",
+    "runtime": {
+      "provider": "CPUExecutionProvider",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.1",
+      "numpy": "2.3.5",
+      "python": "3.13.9",
+      "sha256": {
+        "model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193",
+        "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+      },
+      "intraOpThreads": 2,
+      "interOpThreads": 1
+    }
+  },
+  "method": {
+    "scope": "Select highest revision per tenantId + knowledgeBaseId + sourceId, then filter by the same authenticated tenant and allowed knowledge bases. Empty scopes return no results.",
+    "chunking": "UTF-16 chunkSize 800. Every active source fits one chunk, including Markdown headings.",
+    "scoring": "Embed exact source bodies and queries with the pinned E5 worker. Rank by descending dot(x,y)/(norm(x)*norm(y)) with the returned coordinates and JavaScript binary64 accumulation.",
+    "ties": "Exact equal offline cosine scores have stable source identity order. Production SQL uses document UUID, then start offset. Baseline checks compare observed ranks independently using tenant, KB, source, revision and UTF-16 range.",
+    "gold": "A match must cover the specified original evidence span on the correct revision. A compound question is covered only when all labelled source spans occur within k."
+  },
+  "ties": {
+    "adjacentExactlyEqualScoresAcrossRankings": 0,
+    "tiesAtFifthBoundary": 0
+  },
+  "validation": {
+    "top5BaselineRankMatch": {
+      "A": {
+        "allFinal": 82,
+        "nonemptyScope": 80,
+        "emptyScope": 2
+      },
+      "B": {
+        "allFinal": 82,
+        "nonemptyScope": 80,
+        "emptyScope": 2
+      }
+    }
+  },
+  "candidateCoverage": {
+    "answerable": {
+      "total": 60,
+      "allRequiredPassagesInTopK": {
+        "5": 53,
+        "10": 57,
+        "20": 60,
+        "40": 60
+      }
+    },
+    "compound": {
+      "total": 4,
+      "allRequiredPassagesInTopK": {
+        "5": 3,
+        "10": 3,
+        "20": 3,
+        "40": 4
+      }
+    }
+  },
+  "top1ScoreRange": {
+    "answerable": {
+      "n": 60,
+      "scored": 60,
+      "min": 0.8289588114620683,
+      "max": 0.8844031983732681
+    },
+    "unanswerable": {
+      "n": 16,
+      "scored": 16,
+      "min": 0.7963290750833805,
+      "max": 0.8490964034136824
+    },
+    "compound": {
+      "n": 4,
+      "scored": 4,
+      "min": 0.8787717706015584,
+      "max": 0.9084768779539416
+    },
+    "empty-grant": {
+      "n": 2,
+      "scored": 0,
+      "min": null,
+      "max": null
+    }
+  },
+  "questions": [
+    {
+      "questionId": "refund/annual",
+      "query": "1년치를 선결제하고 한 번도 안 썼는데 열흘 지나도 돈 돌려받나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8405235700433833,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/annual",
+          "revision": 2,
+          "start": 26,
+          "end": 70,
+          "rank": 6,
+          "cosineSimilarity": 0.8326893416961484
+        }
+      ]
+    },
+    {
+      "questionId": "refund/opened",
+      "query": "밀봉 스티커를 뗀 마스크도 마음이 바뀌면 돌려보내도 되나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8289588114620683,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/opened",
+          "revision": 2,
+          "start": 23,
+          "end": 65,
+          "rank": 15,
+          "cosineSimilarity": 0.8143626396151064
+        }
+      ]
+    },
+    {
+      "questionId": "refund/gift",
+      "query": "친구가 보낸 선물 거절했는데 환불액은 누가 받아요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8678686604950193,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/gift",
+          "revision": 2,
+          "start": 25,
+          "end": 71,
+          "rank": 1,
+          "cosineSimilarity": 0.8678686604950193
+        }
+      ]
+    },
+    {
+      "questionId": "refund/bank",
+      "query": "계좌이체로 산 걸 취소했는데 제 통장에는 언제 들어와요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8411888419474916,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/bank",
+          "revision": 2,
+          "start": 23,
+          "end": 66,
+          "rank": 1,
+          "cosineSimilarity": 0.8411888419474916
+        }
+      ]
+    },
+    {
+      "questionId": "refund/postage",
+      "query": "무료배송으로 받은 옷이 마음에 안 들어 전부 보내면 택배비 얼마 내요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8456259737617482,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/postage",
+          "revision": 2,
+          "start": 25,
+          "end": 76,
+          "rank": 9,
+          "cosineSimilarity": 0.8326781518799968
+        }
+      ]
+    },
+    {
+      "questionId": "refund/defect",
+      "query": "불량으로 맞교환하는데 기사님께 착불비 제가 드려야 해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8455180351168332,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/defect",
+          "revision": 2,
+          "start": 23,
+          "end": 66,
+          "rank": 1,
+          "cosineSimilarity": 0.8455180351168332
+        }
+      ]
+    },
+    {
+      "questionId": "refund/digital",
+      "query": "전자책을 저장했는데 아직 안 읽었어요. 주문을 무를 수 있나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8479178088444,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/digital",
+          "revision": 2,
+          "start": 25,
+          "end": 68,
+          "rank": 3,
+          "cosineSimilarity": 0.8456561507866469
+        }
+      ]
+    },
+    {
+      "questionId": "refund/custom",
+      "query": "이니셜 파기 시작했는데 다른 색상으로 바꾸고 싶어요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8292148770482685,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/custom",
+          "revision": 2,
+          "start": 22,
+          "end": 71,
+          "rank": 2,
+          "cosineSimilarity": 0.8255416924447971
+        }
+      ]
+    },
+    {
+      "questionId": "refund/sale",
+      "query": "세일 끝나고 같은 바지 사이즈만 바꿀 때 추가금 붙나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8566545185889984,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/sale",
+          "revision": 2,
+          "start": 27,
+          "end": 68,
+          "rank": 1,
+          "cosineSimilarity": 0.8566545185889984
+        }
+      ]
+    },
+    {
+      "questionId": "refund/points",
+      "query": "취소하니까 카드만 알림 왔어요. 썼던 포인트는 언제 돌아오죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8689455501106879,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/points",
+          "revision": 2,
+          "start": 23,
+          "end": 72,
+          "rank": 2,
+          "cosineSimilarity": 0.853889411680029
+        }
+      ]
+    },
+    {
+      "questionId": "refund/pickup",
+      "query": "택배 가져가시기로 했는데 제가 집에 없었어요. 다시 부르는 법이요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8464612679850374,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/pickup",
+          "revision": 2,
+          "start": 22,
+          "end": 64,
+          "rank": 1,
+          "cosineSimilarity": 0.8464612679850374
+        }
+      ]
+    },
+    {
+      "questionId": "refund/window",
+      "query": "주문한 날하고 수령한 날이 다른데 반품 날짜는 언제부터 세나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8754714057670105,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/window",
+          "revision": 2,
+          "start": 24,
+          "end": 69,
+          "rank": 1,
+          "cosineSimilarity": 0.8754714057670105
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/address",
+      "query": "아직 운송장 안 나왔는데 옛날 집으로 주문했어요. 주소 어디서 바꿔요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8591283067681658,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/address",
+          "revision": 2,
+          "start": 25,
+          "end": 72,
+          "rank": 2,
+          "cosineSimilarity": 0.8579489860256891
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/island",
+      "query": "제주도 집으로 보내면 도선료 더 내야 해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8665411900810082,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/island",
+          "revision": 2,
+          "start": 25,
+          "end": 63,
+          "rank": 1,
+          "cosineSimilarity": 0.8665411900810082
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/tracking",
+      "query": "송짱 번호 넣어도 조회가 안 되는데 어제 산 물건 어디 갔을까요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8456969893216577,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/tracking",
+          "revision": 2,
+          "start": 25,
+          "end": 79,
+          "rank": 1,
+          "cosineSimilarity": 0.8456969893216577
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/weekend",
+      "query": "금욜 저녁에 샀는데 토요일 바로 발송되나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8693200618009147,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/weekend",
+          "revision": 2,
+          "start": 22,
+          "end": 60,
+          "rank": 1,
+          "cosineSimilarity": 0.8693200618009147
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/combine",
+      "query": "따로 두 번 결제했는데 한 박스에 같이 받아도 돼요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8645351095603656,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/combine",
+          "revision": 2,
+          "start": 20,
+          "end": 70,
+          "rank": 1,
+          "cosineSimilarity": 0.8645351095603656
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/split",
+      "query": "재고 있는 것까지 예판 물건 도착할 때까지 기다려야 해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8607288753102783,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/split",
+          "revision": 2,
+          "start": 26,
+          "end": 75,
+          "rank": 3,
+          "cosineSimilarity": 0.845095601145246
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/missing",
+      "query": "완료라고 뜨는데 문 앞에 아무것도 없어요. 뭐부터 확인해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8496464885123863,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/missing",
+          "revision": 2,
+          "start": 24,
+          "end": 86,
+          "rank": 1,
+          "cosineSimilarity": 0.8496464885123863
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/recipient",
+      "query": "벌써 출발했는데 받는 분 전화번호 끝자리가 틀렸어요. 어디에 얘기해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8417444385668744,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/recipient",
+          "revision": 2,
+          "start": 25,
+          "end": 71,
+          "rank": 1,
+          "cosineSimilarity": 0.8417444385668744
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/intl",
+      "query": "아버지 앞으로 직구 선물을 보내는데 제 통관번호를 넣어도 돼요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8429505709027475,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/intl",
+          "revision": 2,
+          "start": 25,
+          "end": 75,
+          "rank": 2,
+          "cosineSimilarity": 0.8371235781036996
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/change",
+      "query": "택배 기다리는 대신 가서 직접 찾아가고 싶은데 어떻게 바꾸죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8763747381927319,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/change",
+          "revision": 2,
+          "start": 24,
+          "end": 82,
+          "rank": 1,
+          "cosineSimilarity": 0.8763747381927319
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/military",
+      "query": "훈련소 사서함으로 보낼 수 있는 물건인지 어떻게 구분해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8591448365826898,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/military",
+          "revision": 2,
+          "start": 20,
+          "end": 61,
+          "rank": 1,
+          "cosineSimilarity": 0.8591448365826898
+        }
+      ]
+    },
+    {
+      "questionId": "shipping/gate",
+      "query": "공동 출입문 여는 방법을 기사님께만 알려드리려면 어디에 써요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8510293999205696,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/gate",
+          "revision": 2,
+          "start": 24,
+          "end": 75,
+          "rank": 1,
+          "cosineSimilarity": 0.8510293999205696
+        }
+      ]
+    },
+    {
+      "questionId": "plan/pause",
+      "query": "출장 때문에 두 달 쉬었다 다시 쓸 건데 정기 이용을 잠깐 멈출 수 있어요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8844031983732681,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/pause",
+          "revision": 2,
+          "start": 22,
+          "end": 58,
+          "rank": 11,
+          "cosineSimilarity": 0.8500693233317729
+        }
+      ]
+    },
+    {
+      "questionId": "plan/upgrade",
+      "query": "중간에 프로로 올리면 이미 낸 기본료랑 새 요금을 둘 다 다 내나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8508770445646449,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/upgrade",
+          "revision": 2,
+          "start": 25,
+          "end": 75,
+          "rank": 3,
+          "cosineSimilarity": 0.8471661880204144
+        }
+      ]
+    },
+    {
+      "questionId": "plan/downgrade",
+      "query": "오늘 베이직으로 내렸는데 화면은 계속 프리미엄이에요. 언제 바뀌죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8572617864843658,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/downgrade",
+          "revision": 2,
+          "start": 24,
+          "end": 69,
+          "rank": 4,
+          "cosineSimilarity": 0.8385732625619062
+        }
+      ]
+    },
+    {
+      "questionId": "plan/seat",
+      "query": "퇴사한 동료 자리 하나를 요금제에서 빼려는데 버튼이 안 눌려요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.858007047402021,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/seat",
+          "revision": 2,
+          "start": 22,
+          "end": 57,
+          "rank": 1,
+          "cosineSimilarity": 0.858007047402021
+        }
+      ]
+    },
+    {
+      "questionId": "plan/family",
+      "query": "해외 계정 쓰는 동생도 패밀리 멤버로 초대할 수 있나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8416722348707376,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/family",
+          "revision": 2,
+          "start": 25,
+          "end": 66,
+          "rank": 1,
+          "cosineSimilarity": 0.8416722348707376
+        }
+      ]
+    },
+    {
+      "questionId": "plan/legacy",
+      "query": "옛날 특가 플랜 잠깐 끊었다가 같은 가격에 다시 들어갈 수 있어요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8520583781192349,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/legacy",
+          "revision": 2,
+          "start": 23,
+          "end": 55,
+          "rank": 3,
+          "cosineSimilarity": 0.8515578375348132
+        }
+      ]
+    },
+    {
+      "questionId": "plan/appstore",
+      "query": "아이폰으로 가입했는데 웹사이트엔 해지 메뉴가 안 보여요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.857701927575327,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/appstore",
+          "revision": 2,
+          "start": 27,
+          "end": 81,
+          "rank": 3,
+          "cosineSimilarity": 0.8542151538143948
+        }
+      ]
+    },
+    {
+      "questionId": "plan/owner",
+      "query": "팀 구독을 후임자한테 넘길 때 상대 계정에 필요한 조건이 뭐예요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.85653970912007,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/owner",
+          "revision": 2,
+          "start": 23,
+          "end": 71,
+          "rank": 2,
+          "cosineSimilarity": 0.854665413528531
+        }
+      ]
+    },
+    {
+      "questionId": "plan/carry",
+      "query": "이번 달 남은 사용 횟수 모아 뒀다가 다다음 달 써도 되나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8585951689195047,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/carry",
+          "revision": 2,
+          "start": 23,
+          "end": 63,
+          "rank": 2,
+          "cosineSimilarity": 0.8482026684100795
+        }
+      ]
+    },
+    {
+      "questionId": "plan/suspend",
+      "query": "잠깐 이용을 쉬면 전에 올려 둔 파일도 사라지나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8602512257476946,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/suspend",
+          "revision": 2,
+          "start": 25,
+          "end": 75,
+          "rank": 1,
+          "cosineSimilarity": 0.8602512257476946
+        }
+      ]
+    },
+    {
+      "questionId": "plan/student",
+      "query": "학생 요금으로 썼는데 올해도 학교 증명서를 새로 내야 하나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.861831193961791,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/student",
+          "revision": 2,
+          "start": 23,
+          "end": 65,
+          "rank": 1,
+          "cosineSimilarity": 0.861831193961791
+        }
+      ]
+    },
+    {
+      "questionId": "plan/cancel",
+      "query": "다음 달 결제만 끊고 싶은데 지금 해지 버튼 누르면 바로 못 쓰나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.883723210558097,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/cancel",
+          "revision": 2,
+          "start": 24,
+          "end": 75,
+          "rank": 1,
+          "cosineSimilarity": 0.883723210558097
+        }
+      ]
+    },
+    {
+      "questionId": "account/reset",
+      "query": "어제 비번 바꾸라고 온 메일을 이제 누르니 안 열려요. 다시 받아야 하나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8596776739324316,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/reset",
+          "revision": 2,
+          "start": 23,
+          "end": 72,
+          "rank": 11,
+          "cosineSimilarity": 0.8429702462910157
+        }
+      ]
+    },
+    {
+      "questionId": "account/otp",
+      "query": "휴대폰 잃어버려서 OTP 못 보는데 비상 코드로 다시 들어가는 순서 알려주세요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8636606072886472,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/otp",
+          "revision": 2,
+          "start": 23,
+          "end": 74,
+          "rank": 3,
+          "cosineSimilarity": 0.8470287431956499
+        }
+      ]
+    },
+    {
+      "questionId": "account/email",
+      "query": "새 메일에서만 확인 눌렀는데 로그인 아이디가 왜 그대로죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8727701435340645,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/email",
+          "revision": 2,
+          "start": 23,
+          "end": 67,
+          "rank": 1,
+          "cosineSimilarity": 0.8727701435340645
+        }
+      ]
+    },
+    {
+      "questionId": "account/lock",
+      "query": "암호 몇 번 잘못 쳤더니 막혔어요. 얼마나 기다렸다 다시 해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8401081730913957,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/lock",
+          "revision": 2,
+          "start": 24,
+          "end": 58,
+          "rank": 2,
+          "cosineSimilarity": 0.8357718762131133
+        }
+      ]
+    },
+    {
+      "questionId": "account/session",
+      "query": "피씨방에서 로그아웃을 깜빡했는데 거기서만 접속 끊을 방법 있나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8523251984896805,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/session",
+          "revision": 2,
+          "start": 24,
+          "end": 75,
+          "rank": 3,
+          "cosineSimilarity": 0.8453116831217918
+        }
+      ]
+    },
+    {
+      "questionId": "account/transfer",
+      "query": "팀 만든 사람이 저뿐인데 탈퇴가 안 돼요. 먼저 뭘 정리하죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8607131978317903,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/transfer",
+          "revision": 2,
+          "start": 24,
+          "end": 79,
+          "rank": 1,
+          "cosineSimilarity": 0.8607131978317903
+        }
+      ]
+    },
+    {
+      "questionId": "account/merge",
+      "query": "카카오랑 구글로 가입해서 아이디가 두 개가 됐는데 합쳐 줄 수 있나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8537470049037199,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/merge",
+          "revision": 2,
+          "start": 26,
+          "end": 75,
+          "rank": 1,
+          "cosineSimilarity": 0.8537470049037199
+        }
+      ]
+    },
+    {
+      "questionId": "account/nickname",
+      "query": "어제 닉네임 오타 냈는데 오늘 또 바꿀 수 있나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8780973551890954,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/nickname",
+          "revision": 2,
+          "start": 25,
+          "end": 68,
+          "rank": 1,
+          "cosineSimilarity": 0.8780973551890954
+        }
+      ]
+    },
+    {
+      "questionId": "account/phone",
+      "query": "번호 바꿔서 예전 폰으로 가는 인증 문자를 못 받아요. 다른 확인 수단은요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8600331910479891,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/phone",
+          "revision": 2,
+          "start": 27,
+          "end": 76,
+          "rank": 1,
+          "cosineSimilarity": 0.8600331910479891
+        }
+      ]
+    },
+    {
+      "questionId": "account/rejoin",
+      "query": "어제 탈퇴 눌렀다가 마음이 바뀌었어요. 아이디 되살리는 방법 있어요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.856558554064631,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/rejoin",
+          "revision": 2,
+          "start": 25,
+          "end": 70,
+          "rank": 3,
+          "cosineSimilarity": 0.8491273442025832
+        }
+      ]
+    },
+    {
+      "questionId": "account/mail",
+      "query": "광고 메일 끄면 로그인 경고 문자까지 안 오게 되나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8577431700451178,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/mail",
+          "revision": 2,
+          "start": 26,
+          "end": 70,
+          "rank": 1,
+          "cosineSimilarity": 0.8577431700451178
+        }
+      ]
+    },
+    {
+      "questionId": "account/backup",
+      "query": "비상용 번호를 다시 뽑았는데 예전에 캡처한 것도 쓸 수 있어요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8519486039578944,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/backup",
+          "revision": 2,
+          "start": 23,
+          "end": 66,
+          "rank": 6,
+          "cosineSimilarity": 0.8405900868551156
+        }
+      ]
+    },
+    {
+      "questionId": "billing/invoice",
+      "query": "회사 경비로 처리할 전자 계산서 신청 마감이 언제죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8383753069221758,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/invoice",
+          "revision": 2,
+          "start": 23,
+          "end": 74,
+          "rank": 1,
+          "cosineSimilarity": 0.8383753069221758
+        }
+      ]
+    },
+    {
+      "questionId": "billing/cash",
+      "query": "현금영수증을 예전 폰번호로 신청했는데 번호만 고칠 수 있어요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8677015315289894,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/cash",
+          "revision": 2,
+          "start": 25,
+          "end": 73,
+          "rank": 1,
+          "cosineSimilarity": 0.8677015315289894
+        }
+      ]
+    },
+    {
+      "questionId": "billing/duplicate",
+      "query": "한 번만 샀는데 문자가 두 번 왔어요. 어떤 정보를 준비해야 하죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8639996021696776,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/duplicate",
+          "revision": 2,
+          "start": 23,
+          "end": 77,
+          "rank": 1,
+          "cosineSimilarity": 0.8639996021696776
+        }
+      ]
+    },
+    {
+      "questionId": "billing/tax",
+      "query": "마지막 화면에 나온 가격에서 VAT가 따로 더 붙나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8494800569687766,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/tax",
+          "revision": 2,
+          "start": 23,
+          "end": 71,
+          "rank": 1,
+          "cosineSimilarity": 0.8494800569687766
+        }
+      ]
+    },
+    {
+      "questionId": "billing/saved",
+      "query": "사용 중인 카드 지우기가 비활성인데 먼저 뭘 바꿔야 하나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8658857816592886,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/saved",
+          "revision": 2,
+          "start": 25,
+          "end": 75,
+          "rank": 1,
+          "cosineSimilarity": 0.8658857816592886
+        }
+      ]
+    },
+    {
+      "questionId": "billing/instalment",
+      "query": "일시불을 실수로 눌렀어요. 여기서 3개월로 돌려 주시나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8308503931152725,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/instalment",
+          "revision": 2,
+          "start": 24,
+          "end": 75,
+          "rank": 6,
+          "cosineSimilarity": 0.8236281075115389
+        }
+      ]
+    },
+    {
+      "questionId": "billing/giftcard",
+      "query": "받은 상품권을 한 번에 다 쓰지 않고 조금씩 써도 돼요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8511437821858752,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/giftcard",
+          "revision": 2,
+          "start": 27,
+          "end": 61,
+          "rank": 1,
+          "cosineSimilarity": 0.8511437821858752
+        }
+      ]
+    },
+    {
+      "questionId": "billing/vatname",
+      "query": "회계 담당자가 바뀌었는데 지난달 청구서 이름까지 소급되나요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8483285194548557,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/vatname",
+          "revision": 2,
+          "start": 24,
+          "end": 73,
+          "rank": 2,
+          "cosineSimilarity": 0.8457742189825646
+        }
+      ]
+    },
+    {
+      "questionId": "billing/limit",
+      "query": "회사 카드만 해외 온라인 결제가 막혀요. 누가 어디서 풀어야 해요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8773986087439692,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/limit",
+          "revision": 2,
+          "start": 25,
+          "end": 76,
+          "rank": 1,
+          "cosineSimilarity": 0.8773986087439692
+        }
+      ]
+    },
+    {
+      "questionId": "billing/proof",
+      "query": "경비 제출용으로 지난달 카드 전표를 파일로 받고 싶어요.",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8612665585881213,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/proof",
+          "revision": 2,
+          "start": 25,
+          "end": 78,
+          "rank": 1,
+          "cosineSimilarity": 0.8612665585881213
+        }
+      ]
+    },
+    {
+      "questionId": "billing/date",
+      "query": "이번 주에 돈이 빠질 예정인데 결제일을 오늘 바꾸면 바로 미뤄져요?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8744872476069314,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/date",
+          "revision": 2,
+          "start": 23,
+          "end": 64,
+          "rank": 1,
+          "cosineSimilarity": 0.8744872476069314
+        }
+      ]
+    },
+    {
+      "questionId": "billing/noauth",
+      "query": "외국에서 만든 카드가 인증 단계에서 막혀요. 어디 설정을 확인하죠?",
+      "kind": "answerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8647035418197011,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "billing/noauth",
+          "revision": 2,
+          "start": 25,
+          "end": 72,
+          "rank": 1,
+          "cosineSimilarity": 0.8647035418197011
+        }
+      ]
+    },
+    {
+      "questionId": "unanswerable/1",
+      "query": "지역 화폐를 두 종류 섞어서 결제할 수 있나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8348100456430918,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/2",
+      "query": "오프라인 수선 센터가 부산에도 있나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.7963290750833805,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/3",
+      "query": "대량 주문하면 탄소 배출 인증서를 발급해 주나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8239808992726626,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/4",
+      "query": "크리스마스 선물 포장지 색을 고를 수 있는지 궁금해요.",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8257073432618216,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/6",
+      "query": "주문 제품의 원산지 증명서에 아포스티유 받을 수 있어요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8307752228328843,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/7",
+      "query": "해외 데이터 로밍은 어느 통신사 망을 쓰나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8147698962395116,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/8",
+      "query": "분실한 종이 상품권의 일련번호를 알아내는 방법이 있나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8369354366246349,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/9",
+      "query": "제 상품 후기가 광고로 쓰일 때 모델료는 얼마인가요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8185267784859028,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/11",
+      "query": "전자제품 사용한 뒤 배터리만 따로 수거해 주나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.837399127004968,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/12",
+      "query": "택배 포장재의 재활용 플라스틱 함량이 몇 퍼센트예요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.809113326241665,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/13",
+      "query": "사내 교육비 지원과 외부 장학금을 같이 신청할 수 있나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8291175531549246,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/14",
+      "query": "앱에서 제 수어 통역 상담을 예약할 수 있나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8290625690020574,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/16",
+      "query": "기프트카드를 상속하려면 어떤 공증 서류가 필요해요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8490964034136824,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/17",
+      "query": "판매 수익 중 기부되는 비율은 어떻게 되나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8087008319957308,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/18",
+      "query": "고객 보상 심사에서 매니저가 승인 가능한 최고 금액은 얼마예요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8162932853285457,
+      "gold": []
+    },
+    {
+      "questionId": "unanswerable/19",
+      "query": "물류센터 내부 야간 검수는 몇 시에 시작하나요?",
+      "kind": "unanswerable",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8450090138728232,
+      "gold": []
+    },
+    {
+      "questionId": "no-access/acme",
+      "query": "계정 탈퇴를 취소하고 싶어요.",
+      "kind": "empty-grant",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": []
+      },
+      "eligiblePassages": 0,
+      "top1CosineSimilarity": null,
+      "gold": []
+    },
+    {
+      "questionId": "no-access/orbit",
+      "query": "계정 탈퇴를 취소하고 싶어요.",
+      "kind": "empty-grant",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": []
+      },
+      "eligiblePassages": 0,
+      "top1CosineSimilarity": null,
+      "gold": []
+    },
+    {
+      "questionId": "compound/0",
+      "query": "연간 요금제 한 번도 안 썼는데 언제까지 철회 가능하고, 승인 후 며칠 지나면 카드에 반영되나요?",
+      "kind": "compound",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8855589989565588,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/annual",
+          "revision": 2,
+          "start": 26,
+          "end": 70,
+          "rank": 3,
+          "cosineSimilarity": 0.8774877425223644
+        },
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "refund/card",
+          "revision": 2,
+          "start": 25,
+          "end": 69,
+          "rank": 1,
+          "cosineSimilarity": 0.8855589989565588
+        }
+      ]
+    },
+    {
+      "questionId": "compound/1",
+      "query": "송장만 있고 이동 내역이 없을 땐 얼마나 기다리고, 배송 완료인데 물건이 없으면 뭘 확인하죠?",
+      "kind": "compound",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8999816495029535,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/tracking",
+          "revision": 2,
+          "start": 25,
+          "end": 79,
+          "rank": 2,
+          "cosineSimilarity": 0.8969459907262077
+        },
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "shipping/missing",
+          "revision": 2,
+          "start": 24,
+          "end": 86,
+          "rank": 1,
+          "cosineSimilarity": 0.8999816495029535
+        }
+      ]
+    },
+    {
+      "questionId": "compound/2",
+      "query": "아이폰에서 무료 체험을 시작했는데 첫 청구 며칠 전에 어디로 가야 취소할 수 있나요?",
+      "kind": "compound",
+      "scope": {
+        "tenantId": "acme",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.8787717706015584,
+      "gold": [
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/trial",
+          "revision": 2,
+          "start": 25,
+          "end": 74,
+          "rank": 1,
+          "cosineSimilarity": 0.8787717706015584
+        },
+        {
+          "tenantId": "acme",
+          "knowledgeBaseId": "support",
+          "sourceId": "plan/appstore",
+          "revision": 2,
+          "start": 27,
+          "end": 81,
+          "rank": 39,
+          "cosineSimilarity": 0.8259770736136621
+        }
+      ]
+    },
+    {
+      "questionId": "compound/3",
+      "query": "인증기 잃어버렸을 때 비상 코드로 복구하는 순서랑 새 코드 발급 후 기존 코드가 유효한지도 알려주세요.",
+      "kind": "compound",
+      "scope": {
+        "tenantId": "orbit",
+        "knowledgeBaseIds": [
+          "support"
+        ]
+      },
+      "eligiblePassages": 80,
+      "top1CosineSimilarity": 0.9084768779539416,
+      "gold": [
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/otp",
+          "revision": 2,
+          "start": 23,
+          "end": 74,
+          "rank": 1,
+          "cosineSimilarity": 0.9084768779539416
+        },
+        {
+          "tenantId": "orbit",
+          "knowledgeBaseId": "support",
+          "sourceId": "account/backup",
+          "revision": 2,
+          "start": 23,
+          "end": 66,
+          "rank": 2,
+          "cosineSimilarity": 0.905377230862113
+        }
+      ]
+    }
+  ]
+}
