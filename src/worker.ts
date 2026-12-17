@@ -47,13 +47,16 @@ export class RagWorker {
     this.embedder = embedder
   }
 
-  async process(job: RagJob): Promise<void> {
+  /** A queue that will automatically redeliver this attempt can keep its status pending. */
+  process(job: RagJob, willRetry: (error: unknown) => boolean): Promise<void>
+  process(job: RagJob): Promise<void>
+  async process({ id }: RagJob, willRetry?: (error: unknown) => boolean): Promise<void> {
     const version = await transaction(this.pool, async client => {
-      if (!await lockUnpublishedVersion(client, job.id)) return
+      if (!await lockUnpublishedVersion(client, id)) return
       const { rows } = await client.query<SourceVersion>(`
         UPDATE rag_document_versions SET state = 'processing'
         WHERE id = $1 RETURNING body, indexing
-      `, [job.id])
+      `, [id])
       return rows[0]
     })
     if (!version) return
@@ -61,14 +64,17 @@ export class RagWorker {
     try {
       const batches: EmbeddedBatch[] = []
       for (const chunks of chunkBatches(version.body, version.indexing.chunkSize)) {
-        const embeddings = await this.embedder.embedDocuments(chunks.map(chunk => chunk.text), version.indexing)
+        // Keep the persisted settings independent of any changes made by the host adapter.
+        const embeddings = await this.embedder.embedDocuments(chunks.map(chunk => chunk.text), { ...version.indexing })
         if (!Array.isArray(embeddings) || embeddings.length !== chunks.length) {
           throw new RagError('INVALID_EMBEDDING', 'The embedder must return one vector per document chunk')
         }
-        batches.push({ chunks, vectors: embeddings.map(value => vectorLiteral(value, version.indexing.dimensions)) })
+        // Iterate the chunks so holes in a sparse response also go through validation.
+        const vectors = chunks.map((_, i) => vectorLiteral(embeddings[i], version.indexing.dimensions))
+        batches.push({ chunks, vectors })
       }
       await transaction(this.pool, async client => {
-        const documentId = await lockUnpublishedVersion(client, job.id)
+        const documentId = await lockUnpublishedVersion(client, id)
         if (!documentId) return
         for (const { chunks, vectors } of batches) {
           await client.query(`
@@ -76,15 +82,16 @@ export class RagWorker {
             SELECT $1, start_offset, end_offset, content, embedding::vector
             FROM unnest($2::integer[], $3::integer[], $4::text[], $5::text[])
               AS batch(start_offset, end_offset, content, embedding)
-          `, [job.id, chunks.map(c => c.start), chunks.map(c => c.end), chunks.map(c => c.text), vectors])
+          `, [id, chunks.map(c => c.start), chunks.map(c => c.end), chunks.map(c => c.text), vectors])
         }
-        await client.query("UPDATE rag_document_versions SET state = 'ready' WHERE id = $1", [job.id])
-        await client.query('UPDATE rag_documents SET active_version_id = $2 WHERE id = $1', [documentId, job.id])
+        await client.query("UPDATE rag_document_versions SET state = 'ready' WHERE id = $1", [id])
+        await client.query('UPDATE rag_documents SET active_version_id = $2 WHERE id = $1', [documentId, id])
       })
     } catch (error) {
+      const retrying = typeof willRetry === 'function' && willRetry(error) === true
       const stillCurrent = await transaction(this.pool, async client => {
-        if (!await lockUnpublishedVersion(client, job.id)) return false
-        await client.query("UPDATE rag_document_versions SET state = 'failed' WHERE id = $1", [job.id])
+        if (!await lockUnpublishedVersion(client, id)) return false
+        await client.query('UPDATE rag_document_versions SET state = $2 WHERE id = $1', [id, retrying ? 'pending' : 'failed'])
         return true
       })
       if (stillCurrent) throw error

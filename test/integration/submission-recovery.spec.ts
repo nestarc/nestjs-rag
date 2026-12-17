@@ -8,6 +8,51 @@ const write = scope('A', ['support'])
 const read = scope('A', ['support'], false)
 const query = { scope: read, query: 'refund', topK: 5 }
 
+test('a failed dispatch preserves the explicit retry flag until the queue accepts the job', async t => {
+  const { rag, peer, queue, embedder } = await createFixture(t)
+  const request = { scope: write, ...input(target, 1, 'Refund policy') }
+  const status = () => peer.getDocumentStatus({ scope: read, ...target })
+  const submission = await rag.upsertDocument(request)
+  embedder.failNext()
+  await assert.rejects(queue.deliver(submission.jobId))
+
+  const enqueue = t.mock.method(queue, 'enqueue')
+  enqueue.mock.mockImplementationOnce(async () => { throw new Error('Queue unavailable') })
+  await assert.rejects(rag.upsertDocument(request), /Queue unavailable/)
+  assert.equal((await status())?.state, 'failed')
+  assert.deepEqual(await rag.upsertDocument(request), submission)
+  assert.deepEqual(enqueue.mock.calls.map(call => call.arguments), [
+    [{ id: submission.jobId }, true], [{ id: submission.jobId }, true],
+  ])
+  assert.equal((await status())?.state, 'pending')
+  await queue.drain()
+  assert.equal((await status())?.state, 'ready')
+})
+
+test('a late enqueue response cannot overwrite a newer failure or success of the same job', async t => {
+  const { rag, peer, queue, embedder } = await createFixture(t)
+  const request = { scope: write, ...input(target, 1, 'Refund policy') }
+  const submission = await rag.upsertDocument(request)
+  embedder.failNext()
+  await assert.rejects(queue.deliver(submission.jobId))
+
+  // Both deliveries finish before their enqueue calls return to the submitter.
+  const enqueue = t.mock.method(queue, 'enqueue')
+  enqueue.mock.mockImplementationOnce(async job => {
+    embedder.failNext()
+    await assert.rejects(queue.redeliver(job.id), /Injected document embedding failure/)
+    return job.id
+  })
+  assert.deepEqual(await rag.upsertDocument(request), submission)
+  assert.equal((await peer.getDocumentStatus(request))?.state, 'failed')
+  enqueue.mock.mockImplementationOnce(async job => {
+    await queue.redeliver(job.id)
+    return job.id
+  })
+  assert.deepEqual(await rag.upsertDocument(request), submission)
+  assert.equal((await peer.getDocumentStatus(request))?.state, 'ready')
+})
+
 test('resubmission recovers the committed version after enqueue fails', async t => {
   const { rag, peer, queue, inspect } = await createFixture(t)
   const request = { scope: write, ...input(target, 1, 'Refund policy') }

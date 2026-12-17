@@ -21,6 +21,7 @@ async function waitUntilReady(rag, target, jobId) {
     const status = await rag.getDocumentStatus(target)
     if (status?.jobId !== jobId) throw new Error(`Indexing job ${jobId} is no longer current`)
     if (status.state === 'ready') return
+    // The built-in BullMQ adapter reports pending between automatic attempts.
     if (status.state === 'failed') throw new Error(`Indexing job ${jobId} failed`)
     await delay(50)
   }

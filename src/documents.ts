@@ -17,7 +17,7 @@ export async function upsertDocument(
 ): Promise<Submission> {
   const { tenantId, knowledgeBaseId, sourceId, revision, title, format, text } = input
   const indexing = JSON.stringify(input.indexing)
-  const { documentId, jobId, state } = await transaction(pool, async client => {
+  const { documentId, jobId, state, failedXmin } = await transaction(pool, async client => {
     // Both the insert and the conflict path lock this identity until the new
     // head is committed. A concurrent submitter then sees the winning version.
     const { rows: [document] } = await client.query<{ id: string; latest_version_id: string | null }>(`
@@ -32,10 +32,11 @@ export async function upsertDocument(
       const { rows: [head] } = await client.query<{
         revision: number
         state: DocumentStatus['state']
+        row_version: string
         same_source: boolean
         same_indexing: boolean
       }>(`
-        SELECT revision::double precision AS revision, state,
+        SELECT revision::double precision AS revision, state, xmin::text AS row_version,
                body = $2 AND title = $3 AND format = $4 AS same_source,
                indexing = $5::jsonb AS same_indexing
         FROM rag_document_versions WHERE id = $1
@@ -47,6 +48,7 @@ export async function upsertDocument(
         return {
           documentId: document.id, jobId: document.latest_version_id,
           state: head.state,
+          failedXmin: head.state === 'failed' ? head.row_version : undefined,
         }
       }
     }
@@ -63,6 +65,14 @@ export async function upsertDocument(
   // A worker can now read the committed body. Retrying a submission after a
   // queue outage redispatches this same version, including its stable job ID.
   if (state !== 'ready') await queue.enqueue({ id: jobId }, state === 'failed')
+  if (failedXmin !== undefined) {
+    // Preserve the retry signal if enqueue throws. A fast worker can even fail again
+    // before enqueue returns, so only reset the exact failed row we observed.
+    await pool.query(`
+      UPDATE rag_document_versions SET state = 'pending'
+      WHERE id = $1 AND state = 'failed' AND xmin = $2::xid
+    `, [jobId, failedXmin])
+  }
   return { documentId, jobId }
 }
 

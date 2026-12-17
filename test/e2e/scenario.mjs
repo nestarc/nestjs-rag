@@ -44,7 +44,11 @@ async function index(rag, tenantId, revision, text) {
   await waitFor(
     `${tenantId} revision ${revision} to become searchable`,
     () => rag.getDocumentStatus({ scope: write, ...target }),
-    status => status?.state === 'ready' && status.revision === revision,
+    status => {
+      assert.equal(status?.jobId, submitted.jobId)
+      assert.notEqual(status.state, 'failed')
+      return status.state === 'ready' && status.revision === revision
+    },
   )
   return submitted
 }

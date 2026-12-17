@@ -59,4 +59,24 @@ test('migration collects retrieval statistics for existing data once in the appl
   `)
   await migrateRag(pool)
   assert.deepEqual(await expressionValues(), collected)
+
+  // Repair each missing object without refreshing the other table's statistics.
+  await pool.query('DROP STATISTICS rag_chunks_embedding_dims_stats')
+  await migrateRag(pool)
+  assert.deepEqual(await expressionValues(), [
+    { name: 'rag_chunks_embedding_dims_stats', values: '{2}' },
+    { name: 'rag_versions_embedding_space_stats', values: '{3}' },
+    { name: 'rag_versions_embedding_space_stats', values: '{fixture}' },
+  ])
+
+  await pool.query(`
+    UPDATE rag_chunks SET embedding = '[1]';
+    DROP STATISTICS rag_versions_embedding_space_stats;
+  `)
+  await migrateRag(pool)
+  assert.deepEqual(await expressionValues(), [
+    { name: 'rag_chunks_embedding_dims_stats', values: '{2}' },
+    { name: 'rag_versions_embedding_space_stats', values: '{2}' },
+    { name: 'rag_versions_embedding_space_stats', values: '{updated}' },
+  ])
 })

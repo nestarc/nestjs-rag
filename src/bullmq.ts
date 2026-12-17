@@ -1,9 +1,15 @@
 import { Logger, type OnApplicationBootstrap, type OnModuleDestroy } from '@nestjs/common'
-import { Queue, Worker } from 'bullmq'
-import type { BullQueueOptions, RagJob, RagQueue } from './types.js'
+import { Queue, UnrecoverableError, Worker } from 'bullmq'
+import { RagError, type BullQueueOptions, type RagJob, type RagQueue } from './types.js'
 import type { RagWorker } from './worker.js'
 
 const producerTimeoutMs = 10_000
+
+// BullMQ also recognizes the error by name across module and realm boundaries.
+function isUnrecoverable(error: unknown): boolean {
+  return error instanceof UnrecoverableError ||
+    (typeof error === 'object' && error !== null && 'name' in error && error.name === 'UnrecoverableError')
+}
 
 export class BullRagQueue implements RagQueue, OnApplicationBootstrap, OnModuleDestroy {
   private readonly producer: Queue<RagJob>
@@ -58,9 +64,23 @@ export class BullRagQueue implements RagQueue, OnApplicationBootstrap, OnModuleD
 
   onApplicationBootstrap(): void {
     const { name, prefix, url } = this.options
-    this.consumer = new Worker<RagJob>(name, job => this.indexer.process(job.data), {
-      prefix,
-      connection: { url },
+    this.consumer = new Worker<RagJob>(name, job => {
+      // BullMQ increments attemptsMade after the processor throws. Use the producer's
+      // per-job budget, including when workers have different deployment settings.
+      const attemptsLeft = job.attemptsMade + 1 < (job.opts.attempts ?? 1)
+      return this.indexer.process(job.data, error => attemptsLeft && !isUnrecoverable(error))
+    }, { prefix, connection: { url } })
+    this.consumer.on('failed', (job, error) => {
+      // Host exceptions can include source content. Log only known diagnostics.
+      const entry = {
+        event: 'rag.indexing.failed',
+        jobId: job?.data.id,
+        attempt: job?.attemptsMade,
+        attempts: job?.opts.attempts,
+        code: error instanceof RagError ? error.code : 'INDEXING_FAILED',
+      }
+      if (job && job.finishedOn == null) this.logger.warn(entry)
+      else this.logger.error(entry)
     })
     this.consumer.on('error', error => this.logger.error(error.message))
   }

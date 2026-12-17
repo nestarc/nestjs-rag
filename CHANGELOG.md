@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-17
 
+### Fixed
+
+- Indexing validates every chunk against the stored dimensions, even if an embedder modifies its options or skips an array entry. Invalid batches leave the previous revision searchable.
+- BullMQ reports `pending` between automatic attempts and `failed` when retries stop. An accepted retry of a failed submission keeps its job ID and clears the old failure without overwriting a newer attempt's result.
+
+### Operations
+
+- The BullMQ worker logs the indexing job ID, attempt count, and error code for each failed attempt. It omits document text and host exception messages from these logs.
 - On PostgreSQL 14 and later, `migrateRag` installs planner statistics for the embedding model, configured dimensions, and stored vector dimensions used in retrieval. Rerun the migration on existing databases to collect them.
 
 ## 0.1.0 — 2026-12-01

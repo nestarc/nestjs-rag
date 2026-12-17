@@ -37,7 +37,7 @@ When you're done, run `npm run test:services:down` to remove the disposable Post
 From this checkout, run `npm ci` and `npm pack`. The second command builds the package and prints the tarball name. In your NestJS 11 application, install that file alongside the PostgreSQL driver and BullMQ. Replace the example path with the one on your machine.
 
 ```sh
-npm install /path/to/nestjs-rag/nestarc-rag-0.1.0.tgz pg@8 'bullmq@^5.76.2'
+npm install /path/to/nestjs-rag/nestarc-rag-0.1.1.tgz pg@8 'bullmq@^5.76.2'
 ```
 
 ### Configure PostgreSQL, embeddings, and background indexing
@@ -84,6 +84,8 @@ const submission = await rag.upsertDocument({
 
 Indexing runs in the background. To show progress, call `rag.getDocumentStatus({ ...target, scope: readScope })`. It reports the **latest submission**. To confirm this particular update is searchable, check that its `jobId` matches `submission.jobId` and its state is `ready`. The [quickstart](examples/quickstart.mjs) shows how to wait with a timeout.
 
+BullMQ reports `pending` while a job awaits delivery or an automatic retry and `processing` during an attempt. An unrecoverable error or an exhausted attempt budget leaves the job `failed`. Resubmitting a failed version returns the same job ID. Once the queue accepts the retry, the status returns to `pending` unless the worker has already advanced it.
+
 In a search handler, pass the reader's current scope with the question.
 
 ```ts
@@ -107,6 +109,8 @@ Each hit contains `text`, `title`, `tenantId`, `knowledgeBaseId`, `documentId`, 
 
 To use your own queue, pass a `RagQueue` to `RagModule.register`. Implement `enqueue({ id }, retryFailed?)` and deliver each job to the worker with `app.get(RagWorker).process({ id })`. Your adapter owns durable delivery and retries. When `retryFailed` is true, preserve that retry even if the queue is still acknowledging the failed attempt.
 
+By default, a custom worker delivery that throws records `failed`. If your queue automatically retries, call `worker.process({ id }, willRetry)` with a synchronous predicate that returns `true` only when the queue will retry that error. The worker records `pending` in that case and still throws the error to the queue.
+
 ## Troubleshooting
 
 | Symptom | What to check |
@@ -115,7 +119,7 @@ To use your own queue, pass a `RagQueue` to `RagModule.register`. Implement `enq
 | PostgreSQL or Redis refuses the connection | Run `npm run test:services:up` with Docker running. The demo uses local ports `55432` for PostgreSQL and `56379` for Redis. |
 | `SCOPE_REQUIRED` or `FORBIDDEN` | Supply a server-derived scope. Check that the target tenant and knowledge base are granted and that writes have `writable: true`. |
 | The first search returns `[]` | Check that the submitted job is `ready`, the reader has access to its knowledge base, and the query model and dimensions match the index. |
-| Indexing reports `failed` | Check the worker error. For `INVALID_EMBEDDING`, verify the vector count, dimensions, and values. After fixing the embedder, resubmit the same document. |
+| Indexing reports `failed` | Look up `rag.indexing.failed` by `jobId` in the Nest logs. BullMQ logs a warning for each retryable failure and an error for the last failure, with `attempt`, `attempts`, and `code`. For `INVALID_EMBEDDING`, verify the vector count, dimensions, and values. For `INDEXING_FAILED`, check your application diagnostics. Resubmit the same document after fixing the cause. |
 
 ## Run the tests
 
